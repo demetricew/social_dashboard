@@ -113,6 +113,19 @@ h2{font-size:16px;margin:0 0 12px;font-weight:600}
 .gate{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;background:var(--panel2);font-size:14px}.gate.warn{border-color:var(--gold);background:var(--gt)}.gate ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}.gate li{color:var(--mute)}.gate li.ok{color:var(--goldk);font-weight:600}.tag.mcb{background:var(--panel);margin-left:4px}.tag.ser{margin-top:6px;background:var(--gt);border-color:var(--gold);color:var(--goldk);font-weight:600}
 
 
+
+.mk{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.mk span{font-size:13px;font-weight:700;color:var(--goldk);margin-right:2px}
+.how2 p{font-size:14.5px;margin:0 0 10px}.how2 ol{margin:0;padding-left:20px;font-size:14.5px}.how2 li{margin:5px 0}
+.rday{border:2px solid var(--gold);border-radius:24px;padding:18px;margin-bottom:18px;background:#fff}
+.prog{height:10px;border-radius:10px;background:var(--gt);overflow:hidden;margin:2px 0 14px}.prog i{display:block;height:100%;background:var(--gold);border-radius:10px;transition:width .5s}
+.rrow{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,auto);gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.rnum{width:34px;height:34px;border-radius:50%;background:var(--gt);color:var(--goldk);font-weight:800;display:grid;place-items:center}
+.rt{display:block;font-size:16px;margin:6px 0 2px}.rmain q{display:block;font-size:14.5px;color:var(--mute);quotes:none;border-left:3px solid var(--gold);padding-left:10px;margin:4px 0}
+.rmain details{font-size:14px;margin-top:4px}.rmain summary{cursor:pointer;color:var(--goldk);font-weight:700}
+.rchk{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:470px}
+.rk{display:inline-flex;align-items:center;gap:6px;margin:0;border:1.5px solid var(--line);border-radius:999px;padding:0 12px;min-height:38px;font-size:13.5px;color:var(--ink);cursor:pointer;background:#fff}
+.rk input{width:16px;height:16px;min-height:0;accent-color:var(--gold)}.rk.on{background:var(--gt);border-color:var(--gold);font-weight:700}.rk.fixed{cursor:default}
+@media(max-width:820px){.rrow{grid-template-columns:34px minmax(0,1fr)}.rchk{grid-column:1/-1;justify-content:flex-start}}
 .todaybar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:2px solid var(--gold);border-radius:999px;padding:12px 22px;margin-bottom:14px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 4px 16px #c9a13b1f}
 .todaybar .k{background:var(--gold);color:var(--onGold);font-weight:800;border-radius:20px;padding:2px 12px;font-size:13px}.todaybar b{font-size:16px}.todaybar .go{margin-left:auto;color:var(--goldk);font-weight:700;font-size:14px}
 .today-hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
@@ -224,6 +237,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <button class="me" id="me" type="button"><div class="av" id="meav">D</div><div><b id="mename">@demetricemwilliams</b><small>Instagram · YouTube</small></div></button>
   <div class="ng">Plan</div>
   <a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Today</a>
+  <a href="#record" data-v="record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-3v10l-6-3"/></svg>Record<span class="cnt" id="reccnt"></span></a>
   <a href="#trends" data-v="trends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg>Trends</a>
   <div class="ng">Analytics</div>
   <a href="#overview" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Overview</a>
@@ -256,10 +270,10 @@ const stg=x=>x.ps!=null&&x.ps!==''?+x.ps:x.stage!=null&&x.stage!==''?(OLD[+x.sta
 const CK=[['script','Script'],['film','Filmed'],['edit','Edited'],['thumb','Cover'],['att','In Metricool']];
 /* what must be done in each stage before a post can move to the next one */
 const ckl=x=>/Carousel|Photo/.test(x.ty||'')?[['script','Slide text written'],['film','Slides designed'],['edit','Proofread']]:/Story/.test(x.ty||'')?[['script','Frames planned'],['film','Recorded'],['edit','Ready to post']]:[['script','Script written'],['film','Filmed'],['edit','Edited'],['thumb',x.p=='yt'?'Thumbnail made':'Cover made']];
-const ATT=['att','Real video and cover added to the Metricool draft'];
+const ATT=['att','Real video and cover added to the Metricool draft'],ATTY=['att','Scheduled as a Premiere in YouTube Studio'];const direct=x=>!!x.mc||x.p=='yt';
 function need(x,s){const c=chk(x),cap=!!String(x.cap||'').trim(),st=/Story/.test(x.ty||'');return s==0?[{l:'Post date picked',ok:!!x.d},{l:'Format chosen',ok:!!x.ty},{l:'Hook or notes written',ok:!!(x.hook||String(x.c||'').trim())}]
  :s==1?[...ckl(x).map(([k2,l])=>({l,ok:!!c[k2]})),...(st?[]:[{l:'Caption written',ok:cap}])]
- :s==2&&x.mc?[{l:ATT[1],ok:!!c.att}]:s==2?[...(st?[]:[{l:'Caption written',ok:cap}]),{l:'Video or image link added',ok:/^https:\/\//.test(x.media||'')},{l:'Post time set',ok:!!x.tm}]:[]}
+ :s==2&&direct(x)?[{l:(x.mc?ATT:ATTY)[1],ok:!!c.att}]:s==2?[...(st?[]:[{l:'Caption written',ok:cap}]),{l:'Video or image link added',ok:/^https:\/\//.test(x.media||'')},{l:'Post time set',ok:!!x.tm}]:[]}
 const missing=(x,from,to)=>{let m=[];for(let i=from;i<Math.min(to,3)&&i<3;i++)m=m.concat(need(x,i).filter(r=>!r.ok));return m};
 const NEEDS=['Needs a date, format and hook','Needs script, film, edit and caption','Needs caption, video link and time','Moves to Posted once it’s live',''];
 const chk=x=>x.ck||({2:{script:1},3:{script:1,film:1}}[+x.stage]||(+x.stage>=4?{script:1,film:1,edit:1}:{}));
@@ -449,10 +463,10 @@ function closeGap(el){const par=el.parentNode;if(!par)return;const sib=[...par.c
 function blocked(x,s,el){const cur=stg(x);if(s<=cur)return false;const miss=missing(x,cur,s);if(!miss.length)return false;
  el?.animate?.([{transform:'none'},{transform:'translateX(-9px)'},{transform:'translateX(8px)'},{transform:'translateX(-5px)'},{transform:'none'}],{duration:380});
  toast(`Before ${STG[s]}: ${miss.map(r=>r.l.toLowerCase()).join(', ')}`);setTimeout(()=>postForm(x,{},null,s),420);return true}
-async function moveTo(x,s,el){if(blocked(x,s,el))return;if(s==3&&!x.mc){sendForm(x);return}const tgt=stageTarget(s);
+async function moveTo(x,s,el){if(blocked(x,s,el))return;if(s==3&&!direct(x)){sendForm(x);return}const tgt=stageTarget(s);
  if(el&&!calm()){const g=ghostOf(el);el.style.visibility='hidden';const f=popFly(g,tgt,!!tgt?.dataset.col);setTimeout(()=>closeGap(el),500);await f}
  setStage(x,s);landed(x,s);plusOne(document.querySelector(`nav a[data-v="${NAVS[s]}"]`))}
-function setStage(x,s){if(s==3&&!x.mc){go();sendForm(x);return}const n={...clean(x),ps:s};delete n.s;delete n.stage;put('posts',x.id,n);toast('Moved to '+STG[s])}
+function setStage(x,s){if(s==3&&!direct(x)){go();sendForm(x);return}const n={...clean(x),ps:s};delete n.s;delete n.stage;put('posts',x.id,n);toast('Moved to '+STG[s])}
 
 /* planner stage views */
 const PLAN={'plan-idea':[0,'Ideas','Everything you might make. To move one to Planned, give it a post date, a format and a hook.'],'plan-planned':[1,'Planned','Dated and in the works. To approve one, tick off script, filming and editing, and write the caption.'],'plan-approved':[2,'Approved','Finished and signed off. Add the caption, video link and post time, then send it to Metricool as a draft.'],'plan-scheduled':[3,'Scheduled','Drafts waiting in Metricool. Publish them from Metricool when it’s time.']};
@@ -618,6 +632,23 @@ async function moreRecs(){if(!sample||S.busy)return;S.busy=true;go();const last=
  try{const v=await sample.json(`${VOICE}\n\nPlan the next 7 days of Instagram/YouTube content starting ${iso(start)} for maximum views, shares and likes. His best recent posts: ${best}. Rhythm: Monday prayer 1 PM, Thursday Faith Lab teaching clip 1 PM, Sunday sermon clip 2 PM; other days are open for a lighter post or a Story. Already on the calendar:\n${cal||'nothing'}\nTrends (use their ids):\n${tr}\nReturn JSON only: {"days":[{"d":"YYYY-MM-DD","post":{"t":"short title","ty":"Reel|Carousel|Story|Short","p":"ig|yt","tm":"HH:MM","hook":"first line, under 15 words","why":"one sentence with the reason","goal":"shares|views|likes|saves|comments","trend":"trend id or empty"},"rec":["what to record or prepare today"],"tip":"one practical tip"}]}. If a day already has a calendar post, recommend that post (improve its hook). Never invent Bible verses.`,{modelTier:'default'});
   for(const d of (v?.days||[]).slice(0,7))if(/^\d{4}-\d{2}-\d{2}$/.test(d?.d||'')&&d.post?.t)put('recs',d.d,{d:d.d,post:d.post,rec:Array.isArray(d.rec)?d.rec.slice(0,5):[],tip:String(d.tip||''),by:'claude',at:Date.now()},true);toast('Planned 7 more days')}
  catch(e){toast(e?.code=='rate_limited'?'Claude is busy. Try again in a minute.':'Claude couldn’t plan that. Try again.')}S.busy=false;go()}
+/* recording days: every take, with checkboxes; a finished stage flies the post to the next one */
+const RDAY={'2026-12-17':'Day 1 · January','2026-12-18':'Day 2 · February'};
+function recBoxes(x){const i=stg(x),L=[...ckl(x).filter(([k2])=>k2!='script'),...(direct(x)?[[ 'att',x.mc?'Video + cover in Metricool':'Premiere scheduled']]:[])];return L.map(([k2,l])=>`<label class="rk ${chk(x)[k2]?'on':''}"><input type="checkbox" data-rk="${esc(x.id)}:${k2}" ${chk(x)[k2]?'checked':''}>${l}</label>`).join('')}
+function recordView(){const B=posts.filter(x=>x.batch),days=[...new Set(B.map(x=>x.batch))].sort(),open=B.filter(x=>stg(x)<3).length;
+main.innerHTML=`<div class="view"><div class="head"><div><h1>Recording days</h1><p class="sub">${days.map(d=>fd(pd(d))).join(' & ')||'Nothing planned'}. Tick each box as it’s done. When a post has everything, it flies to the next stage on its own.</p></div></div>
+<div class="grid two" style="margin-bottom:18px"><div class="card how2"><h2>Who does what</h2><p><b>Done by Claude:</b> every caption, both YouTube titles and descriptions with chapters, the prayer points and hooks for each take, and the words for every cover. They’re in each post now (✓ Caption).</p><p><b>You (or an editor):</b> record, edit the video (I can’t edit video files from here), take the thumbnail photos, then put the finished video in Metricool or schedule the YouTube Premiere.</p><p class="mu" style="margin:0">After you edit, tell me anything you changed and I’ll update the caption to match.</p></div>
+<div class="card how2"><h2>How to take your thumbnails</h2><ol><li>Do it at the end of each episode, same outfit and set, about 5 minutes.</li><li>Light in front of you (window or ring light), nothing bright behind you.</li><li><b>YouTube:</b> camera sideways (16:9), chest-up, you on the right third. Leave the left side empty for the words.</li><li>Take 15–20 shots, one clear emotion each: serious, surprised, eyebrows raised, pointing at the lens, holding the open Bible.</li><li><b>Reel covers:</b> phone upright, face in the top half (captions cover the bottom). A still from the video works too.</li><li>Upload your favorite in <a href="#studio">Write with Claude</a> → Thumbnail. The words are already filled in. Download the PNG.</li></ol></div></div>
+${days.map(dd=>{const R=B.filter(x=>x.batch==dd).sort((a,b)=>(a.bo||99)-(b.bo||99)),done=R.filter(x=>stg(x)>=2).length;return `<div class="rday"><div class="bar2"><h2 style="margin:0">${esc(RDAY[dd]||'')} · ${new Date(pd(dd)).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</h2><span class="mu">${done} of ${R.length} ready</span></div><div class="prog"><i style="width:${R.length?done/R.length*100:0}%"></i></div>
+${R.map((x,n)=>`<div class="rrow" data-rrow="${esc(x.id)}"><div class="rnum">${n+1}</div><div class="rmain"><div class="row-btns">${stag(stg(x))}${ptag(x.p)}<span class="tag">${esc(x.ty||'')}</span><span class="mu">Posts ${fd(pd(x.d))}</span></div><b class="rt">${esc(x.t)}</b>${x.hook?`<q>${esc(x.hook)}</q>`:''}${x.say?`<details><summary>What to say</summary><p>${esc(x.say).replace(/\n/g,'<br>')}</p></details>`:''}</div>
+<div class="rchk"><span class="rk on fixed" title="Written by Claude">✓ Caption</span>${recBoxes(x)}<button class="btn sm" data-ed="${esc(x.id)}">Open</button></div></div>`).join('')}</div>`}).join('')||'<div class="card"><div class="empty">No recording days planned.</div></div>'}</div>`}
+async function tickRec(id,k2,on,el){const x=posts.find(p=>p.id==id);if(!x)return;const n={...clean(x),ck:{...chk(x),[k2]:on?1:0}};delete n.s;delete n.stage;put('posts',id,n,true);
+ el.closest('.rk')?.classList.toggle('on',on);let r=el.closest('.rrow').getBoundingClientRect(),moved=false;
+ for(;;){const y=posts.find(p=>p.id==id),i=stg(y);if(!(i<3&&!missing(y,i,i+1).length&&(i<2||direct(y))))break;
+  const g=document.createElement('div');g.className='flyc chip';g.textContent=y.t;Object.assign(g.style,{left:r.left+60+'px',top:r.top+10+'px'});document.body.appendChild(g);
+  const tgt=document.querySelector(`nav a[data-v="${NAVS[i+1]}"]`);await popFly(g,tgt,false);setStage(y,i+1);landed(y,i+1);plusOne(tgt);moved=true;
+  const row=document.querySelector(`[data-rrow="${CSS.escape(id)}"]`);if(row)r=row.getBoundingClientRect()}
+ if(!moved)go()}
 const EV={Measured:['Measured','var(--up)','numbers from a data study'],Reported:['Reported','var(--c4)','from news or Instagram’s own guidance'],Calendar:['Calendar','var(--c2)','a date in the church year, not measured'],Suggested:['Our suggestion','var(--c0)','based on your own calendar']};
 function trendsView(){const A=[...trends].sort((a,b)=>(a.rank||99)-(b.rank||99)),at=Math.max(0,...trends.map(t=>+t.at||0));const grp=[['Topic','Topics and moments'],['Format','Formats working now'],['Audio','Sounds and music']];
 const srcs=t=>Array.isArray(t.sources)&&t.sources.length?t.sources:t.src?[{n:t.srcName||'Source',u:t.src}]:[];
@@ -627,7 +658,7 @@ const tc=(t,i)=>{const ev=EV[t.ev],S2=srcs(t),st=Array.isArray(t.stats)?t.stats:
 ${st.length?`<div class="tstats">${st.map(x=>`<div><b>${esc(x.v)}</b><span>${esc(x.l)}</span></div>`).join('')}</div>`:''}
 ${t.angle?`<p class="tw"><b>For you:</b> ${esc(t.angle)}</p>`:''}
 <div class="tsrc"><b>Where this comes from</b>${S2.length?`<ul>${S2.map(x=>`<li>${safeUrl(x.u)?`<a href="${safeUrl(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a>`:esc(x.n)}${x.w?' · '+esc(x.w):''}${x.d?` <span class="mu">(${esc(x.d)})</span>`:''}</li>`).join('')}</ul>`:'<p class="mu" style="margin:4px 0 0">No outside source.</p>'}${t.note?`<p class="mu" style="margin:6px 0 0">${esc(t.note)}</p>`:''}</div>
-${(t.kind||'Topic')!='Audio'?`<div class="row-btns" style="margin-top:12px"><button class="btn sm" data-tidea="${esc(t.id)}">+ Add to ideas</button></div>`:''}</div>`};
+<div class="mk"><span>${(t.kind||'Topic')=='Audio'?'Use it:':'Make it a:'}</span>${((t.kind||'Topic')=='Audio'?[['Reel','Use this sound in a Reel']]:[['Reel','Reel'],['Carousel','Carousel'],['Story','Story'],['Long video','YouTube']]).map(([f,l])=>`<button class="btn sm" data-tidea="${esc(t.id)}" data-tfmt="${f}">+ ${l}</button>`).join('')}</div></div>`};
 main.innerHTML=`<div class="view"><div class="head"><div><h1>What’s trending</h1><p class="sub">${at?'Researched by Claude on '+new Date(at).toLocaleDateString('en-US',{month:'long',day:'numeric'})+', with the numbers and sources behind each one.':'Nothing researched yet.'} To refresh, ask Claude in chat: “refresh my trends.”</p></div></div>
 ${upRecs().length?`<div class="card" style="margin-bottom:18px;border:2px solid var(--gold)"><div class="bar2"><h2 style="margin:0">What to record next</h2><a href="#today" style="font-size:14px">Full daily plan →</a></div>${upRecs().slice(0,5).map(r=>`<div class="li"><span class="d" style="min-width:74px">${fd(pd(r.d))}</span><span class="t"><b>${esc(r.post?.t||'')}</b> <span class="mu">· ${esc(r.post?.ty||'')}${r.post?.goal?' · '+esc(GOAL[r.post.goal]||''):''}</span></span>${inPlanner(r)?'<span class="tag">In planner</span>':`<button class="btn sm" data-recadd="${esc(r.id)}">+ Planner</button>`}</div>`).join('')}</div>`:''}${A.length?`<div class="legend" style="margin:0 0 18px">${Object.values(EV).map(([l,c,d])=>`<span><i class="dot" style="background:${c}"></i><b style="color:var(--ink);font-weight:600">${l}</b>${d}</span>`).join('')}</div>`+grp.map(([g,l])=>{const G=A.filter(t=>(t.kind||'Topic')==g);return G.length?`<h2 style="margin-top:8px">${l}</h2><div class="grid ${g=='Audio'?'three':'tw2'}" style="margin-bottom:18px">${G.map(tc).join('')}</div>`:''}).join('')+'<p class="mu">Sounds: search the title in Instagram’s audio library before you post. Availability varies by account.</p>':'<div class="card"><div class="empty">Ask Claude in chat to research what’s trending for faith creators, and the results land here.</div></div>'}</div>`}
 async function coach(){if(!sample){toast('Claude is available when you open this on claude.ai.');return}if(coachBusy)return;coachBusy=true;coachTxt='';go();
@@ -635,13 +666,13 @@ const E=evo().slice(-30),C=content().slice(0,8),best=[...L.best].sort((a,b)=>b[1
 const data=`Last 30 days Instagram: ${sum(E,'v')} views, ${sum(E,'n')} posts, followers ${E.at(-1)?.f} (gained ${sum(E,'g')}, lost ${sum(E,'l')}).\nRecent posts (views/reach/interactions):\n${C.map(c=>`- ${c.d} ${c.kind} "${c.t}": ${c.views}/${c.reach}/${c.inter}`).join('\n')}\nBest time: ${DAYL[best[0]-1]} ${hr(best[2])}.\nComing up: ${upcoming(6).map(u=>u.d+' '+u.t).join('; ')||'nothing'}.\nIdeas in planner: ${posts.filter(p=>stg(p)==0).map(p=>p.t).slice(0,8).join('; ')||'none'}.\nTrends researched: ${trends.map(t=>t.title).slice(0,6).join('; ')||'none'}.`;
 try{const r=await sample(`${VOICE}\n\n${data}\n\nYou are his growth coach. In under 170 words: 1) one sentence on what the numbers say, 2) the next 3 posts he should make this week — for each: day, format, a scroll-stopping hook, and why it should grow the account. Plain text, short lines, no markdown symbols.`,{modelTier:'default',onText:({text})=>{coachTxt=text;const el=$('coach');if(el)el.textContent=text}});coachTxt=r.text}
 catch(e){toast(e?.code=='rate_limited'?'Claude is busy — try again in a minute.':'Claude couldn’t answer. Try again.')}coachBusy=false;go()}
-const V={today,overview,posts:postsView,calendar,studio,sort:sorter,trends:trendsView,ideas,competitors,'plan-idea':()=>plan('plan-idea'),'plan-planned':()=>plan('plan-planned'),'plan-approved':()=>plan('plan-approved'),'plan-scheduled':()=>plan('plan-scheduled')};
+const V={today,record:recordView,overview,posts:postsView,calendar,studio,sort:sorter,trends:trendsView,ideas,competitors,'plan-idea':()=>plan('plan-idea'),'plan-planned':()=>plan('plan-planned'),'plan-approved':()=>plan('plan-approved'),'plan-scheduled':()=>plan('plan-scheduled')};
 const ALIAS={'plan-script':'plan-planned','plan-film':'plan-planned','plan-edit':'plan-planned',home:'overview',analytics:'overview',instagram:'calendar',youtube:'calendar'};
 const cur=()=>{const h=location.hash.slice(1);return V[h]?h:ALIAS[h]||'overview'};
 let lastV='';function go(){const v=cur(),fresh=v!=lastV;lastV=v;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));if(ro){ro.disconnect();ro=null}V[v]();if(!fresh)main.firstElementChild?.classList.add('still');
  /* opening a page: its cards spin in and pop into place, one after another */
  else if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const vw=main.firstElementChild;if(vw){vw.querySelectorAll('.pc,.card,.tile,.rec,.stagebar .sp,.board .col,.todaybar,.band,.wk,.fold,.roll').forEach((e,i)=>{e.style.setProperty('--k',Math.min(i,16));e.style.setProperty('--r',i%2?1:-1)});vw.classList.add('enterfx')}}
-const mcN=items().filter(x=>x.k=='mc'&&x.d>=iso(T0)).length;document.querySelectorAll('[data-c]').forEach(s=>{const n=posts.filter(x=>stg(x)==+s.dataset.c).length+(s.dataset.c=='3'?mcN:0);s.textContent=n||''});
+const mcN=items().filter(x=>x.k=='mc'&&x.d>=iso(T0)).length,rc=$('reccnt');if(rc)rc.textContent=posts.filter(x=>x.batch&&stg(x)<2).length||'';document.querySelectorAll('[data-c]').forEach(s=>{const n=posts.filter(x=>stg(x)==+s.dataset.c).length+(s.dataset.c=='3'?mcN:0);s.textContent=n||''});
 const nx=upcoming(1)[0],nxEl=document.getElementById('next');nxEl.innerHTML=nx?`<small>Up next</small><b>${esc(nx.t)}</b><small>${fd(pd(nx.d))} · ${nx.k=='mc'||nx.mi>=0?'draft in Metricool':STG[nx.st]}</small>`:'<small>Up next</small><b>Nothing dated yet</b>';
 if(profile.name)document.getElementById('meav').textContent=String(profile.name)[0].toUpperCase();
 const lv=document.getElementById('live');lv.classList.toggle('on',L.live);lv.lastElementChild.textContent=L.live?`Live from Metricool${L.at?' · updated '+new Date(L.at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):''}`:L.err?'Metricool didn’t answer — showing the Dec 1 snapshot':'Metricool snapshot from Dec 1 · live numbers load on claude.ai';
@@ -666,7 +697,7 @@ modal(`<div class="bar2" style="margin-bottom:0"><h2 style="margin:0">${x?'Post'
 <label for="ftt">Title or hook</label><input id="ftt" required value="${esc(o.t)}" placeholder="e.g. A prayer for the person who's tired">
 <div class="f2"><div><label for="fd">Post day</label><input id="fd" type="date" value="${esc(o.d)}"></div><div><label for="ftm">Time</label><input id="ftm" type="time" value="${esc(o.tm||(m?.tm)||'')}"></div></div>
 <label>Stage</label><div class="stp" role="group" aria-label="Stage">${STG.map((s,i)=>`<button type="button" data-ps="${i}" class="${o.ps==i?'on':''}" aria-pressed="${o.ps==i}">${s}</button>`).join('')}</div><input type="hidden" id="fs" value="${o.ps}"><div class="gate ${goal!=null?'warn':''}" id="gate"></div>
-<label>Progress</label><div class="ckrow">${[...ckl(o),...(o.mc||m?[ATT]:[])].map(([k2,l])=>`<label><input type="checkbox" id="ck-${k2}" ${o.ck?.[k2]?'checked':''}>${l}</label>`).join('')}</div>
+<label>Progress</label><div class="ckrow">${[...ckl(o),...(o.mc||m?[ATT]:o.p=='yt'?[ATTY]:[])].map(([k2,l])=>`<label><input type="checkbox" id="ck-${k2}" ${o.ck?.[k2]?'checked':''}>${l}</label>`).join('')}</div>
 <div class="f3"><div><label for="fp">Platform</label><select id="fp"><option value="ig" ${o.p=='ig'?'selected':''}>Instagram</option><option value="yt" ${o.p=='yt'?'selected':''}>YouTube</option></select></div><div><label for="fty">Format</label><select id="fty">${opt(P[o.p].types,o.ty)}</select></div><div><label for="fpl">Pillar</label><select id="fpl"><option value="">—</option>${opt(PIL,o.pil)}</select></div></div>
 <label for="fcap">Caption</label><textarea id="fcap" rows="5" placeholder="Write it here, or use Write with Claude">${esc(o.cap||(m&&!x?.cap?m.text:'')||'')}</textarea>
 <div class="f2"><div><label for="fmed">Video or image link</label><input id="fmed" type="url" value="${esc(o.media||'')}" placeholder="Google Drive or Dropbox link"></div><div><label for="ff">Film day</label><input id="ff" type="date" value="${esc(o.fdt)}"></div></div>
@@ -682,7 +713,7 @@ const gate=(g)=>{const ps=+$('fs').value,el=$('gate');if(!el)return;if(ps>=3){el
 gate(goal);form.oninput=()=>gate();
 onStage=(s,btn)=>{const c0=+$('fs').value;if(s>c0){const miss=missing(fo(),c0,s);if(miss.length){gate(s);const g=$('gate');g.classList.add('warn');g.animate?.([{transform:'none'},{transform:'translateX(-8px)'},{transform:'translateX(7px)'},{transform:'none'}],{duration:340});toast(`Before ${STG[s]}: ${miss.map(r=>r.l.toLowerCase()).join(', ')}`);return}}
  $('fs').value=s;gate();form.querySelectorAll('.stp [data-ps]').forEach(p=>{p.classList.toggle('on',+p.dataset.ps==s);p.setAttribute('aria-pressed',+p.dataset.ps==s)});if(!x)return;
- if(s==3&&!(m||x.mc)){onSend();return}const r=btn.getBoundingClientRect(),title=$('ftt').value.trim()||x.t;if(!save())return;
+ if(s==3&&!(m||x.mc)&&x.p!='yt'){onSend();return}const r=btn.getBoundingClientRect(),title=$('ftt').value.trim()||x.t;if(!save())return;
  const g=document.createElement('div');g.className='flyc chip';g.textContent=title;Object.assign(g.style,{left:r.left+'px',top:r.top+'px'});document.body.appendChild(g);const tgt=stageTarget(s);popFly(g,tgt,!!tgt?.dataset.col).then(()=>{landed(x,s);plusOne(document.querySelector(`nav a[data-v="${NAVS[s]}"]`))})};
 onStudio=()=>{const id=save();if(!id)return;S.sid=id;S.step=0;S.resp='';if(cur()!='studio')location.hash='studio';else go()};
 $('fp').onchange=()=>{$('fty').innerHTML=opt(P[$('fp').value].types)}}
@@ -717,7 +748,7 @@ catch(e){b.disabled=false;b.textContent='Create draft';toast(e?.message?String(e
 
 /* events */
 document.getElementById('me').onclick=profForm;
-main.addEventListener('change',e=>{if(e.target.id=='pf'){S.pf=e.target.value;go()}if(e.target.id=='sf'){S.sf=e.target.value;go()}});
+main.addEventListener('change',e=>{if(e.target.dataset?.rk){const[id,k2]=e.target.dataset.rk.split(':');tickRec(id,k2,e.target.checked,e.target);return}if(e.target.id=='pf'){S.pf=e.target.value;go()}if(e.target.id=='sf'){S.sf=e.target.value;go()}});
 main.addEventListener('submit',e=>{if(e.target.id=='ask'){e.preventDefault();const q=$('askq').value.trim();if(q)ai('ask',q)}});
 main.addEventListener('click',async e=>{if(Date.now()-justDragged<300)return;const b=e.target.closest('button,[data-open]');if(!b)return;const d=b.dataset;
 if(d.open){window.open(d.open,'_blank','noopener');return}if(d.mcv!=null){mcPanel(+d.mcv);return}if(d.pf){S.pf=d.pf;go();return}if(d.wk){S.calW=monday(pd(d.wk));S.cv='week';go();return}if(d.demo){demo();return}
@@ -736,7 +767,9 @@ if(kd=='thumbtext'){x.thumb=l;put('posts',x.id,clean(x),true);S.step=5;S.resp=''
 x.hook=l;put('posts',x.id,clean(x),true);S.step=1;S.resp='';toast('Hook saved');go()}
 else if(d.dl)dlThumb();
 else if(d.coach)coach();else if(d.recadd)addRec(d.recadd);else if(d.recwrite)addRec(d.recwrite,1);else if(d.recmore)moreRecs();
-else if(d.tidea){const t=trends.find(x=>x.id==d.tidea);if(t){put('posts',uid(),{p:'ig',ty:t.format||'Reel',t:t.title,c:(t.angle||'')+(t.why?'\n\nWhy now: '+t.why:''),ps:0,d:'',pil:''});toast('Added to Ideas')}}
+else if(d.tidea){const t=trends.find(x=>x.id==d.tidea);if(t){const f=d.tfmt||t.format||'Reel',yt=f=='Long video',src=(Array.isArray(t.sources)?t.sources.map(x=>x.n):[t.srcName]).filter(Boolean).join(', ');
+ put('posts',uid(),{p:yt?'yt':'ig',ty:f,t:(t.kind=='Audio'?'Reel with “'+t.title.replace(/[“”"]/g,'')+'”':t.title),hook:'',music:t.kind=='Audio'?t.title.replace(/[“”"]/g,''):'',c:(t.angle?'Angle: '+t.angle:'')+(t.why?'\nWhy now: '+t.why:'')+(src?'\nSources: '+src:''),ps:0,d:'',pil:'',trend:t.id},true);
+ const r=b.getBoundingClientRect(),g=document.createElement('div');g.className='flyc chip';g.textContent='+ '+f+': '+t.title;Object.assign(g.style,{left:r.left+'px',top:r.top+'px'});document.body.appendChild(g);popFly(g,stageTarget(0),false).then(()=>{landed({id:''},0);plusOne(document.querySelector('nav a[data-v="plan-idea"]'));go()});toast('Added to Ideas as a '+(yt?'YouTube video':f))}}
 else if(d.ins){const fx=$('fx')||$('bn');if(!fx)return;fx.value=d.ins=='replace'?S.resp:(fx.value?fx.value+'\n\n':'')+S.resp;saveStudio(true);toast('Added — saved')}
 else if(d.copy){try{await navigator.clipboard.writeText(S.resp);toast('Copied')}catch(e){toast('Copy didn’t work here — select the text instead.')}}
 else if(d.send){const x=posts.find(p=>p.id==d.send);if(x)sendForm(x)}
