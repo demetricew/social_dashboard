@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm studio command center for a faith creator — warm, numbers first, nothing shouty.
+   IDEA: the creator's desk: a ledger of numbers, a wall calendar, a script pad, a tray of sorted screenshots.
+   PICTURE: the working app — insight band, KPI tiles, views chart, calendar grid, sorter that files screenshots into folders.
+   COLOUR and TYPE: asked-for gold and blue — deep navy sidebar, gold accent, pale gold and sky tiles on ivory; Fraunces titles, Geist text.
+   LAYOUT: navy sidebar on wide screens, scrolling tab row on phones; one view at a time. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4ec,#0c1324);--panel:light-dark(#fffdf8,#141d33);--panel2:light-dark(#f3eee2,#1a2541);--line:light-dark(#e6dfcd,#26334f);
+--ink:light-dark(#15203a,#eef0f6);--mute:light-dark(#5f6982,#9ba6c1);
+--navy:#14223f;--navy2:#1c2d52;--sink:#f1ead6;--smute:#a3aecb;
+--gold:#c9a13b;--goldk:light-dark(#8a6a16,#e3c26a);--gt:light-dark(#f3e6bd,#3b3218);--bt:light-dark(#dbe6f6,#1b2d50);--bt2:light-dark(#c3d5ef,#22396a);--st:light-dark(#efe7d3,#2b2a28);
+--blue:light-dark(#2a59ad,#7ea4e8);--ig:light-dark(#2a59ad,#7ea4e8);--yt:light-dark(#b8862a,#e3c26a);
+--c0:#9aa3b8;--c1:#c9a13b;--c2:light-dark(#2a59ad,#7ea4e8);--c3:light-dark(#7fa0d8,#a9c1ec);--c4:light-dark(#9b7420,#e8c56c);--c5:light-dark(#14223f,#dfe6f5);
+--up:light-dark(#2f7a4f,#7fd1a0);--down:light-dark(#b0413e,#ff8f86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+a{color:var(--blue)}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+nav{background:var(--navy);color:var(--sink);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.me{display:flex;gap:10px;align-items:center;padding:6px 8px 16px;border:0;background:none;text-align:left;width:100%;color:inherit}
+.av{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:600;flex:none}
+.me b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.me small{color:var(--smute);font-size:13px}
+.ng{color:var(--smute);font-size:13px;padding:14px 10px 4px}
+nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:var(--sink);text-decoration:none;font-size:15px;min-height:40px}
+nav a:hover{background:var(--navy2)}nav a.on{background:var(--gold);color:var(--navy);font-weight:600}
+nav a.nav2{padding-left:26px}.cnt:empty{display:none}nav a .cnt{margin-left:auto;font-size:12px;background:#ffffff1f;border-radius:20px;padding:1px 8px}nav a.on .cnt{background:#14223f22}
+nav svg{width:17px;height:17px;flex:none}
+.next{margin-top:auto;background:var(--gt);color:light-dark(#15203a,#f1ead6);border-radius:12px;padding:12px;font-size:14px}
+.next small{display:block;color:light-dark(#7a6a3e,#d8c48a);font-size:13px}.next b{display:block;margin:4px 0;line-height:1.3}
+main{padding:clamp(18px,3vw,36px);max-width:1260px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;color:var(--mute);font-size:13px}
+.live{display:inline-flex;align-items:center;gap:6px}.live i{width:8px;height:8px;border-radius:50%;background:var(--c0)}.live.on i{background:var(--up)}
+h1{font:600 clamp(30px,4vw,42px)/1.05 Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1 em{color:var(--goldk);font-style:italic;font-weight:500}
+.sub{color:var(--mute);margin:6px 0 0;font-size:15px}
+h2{font-size:16px;margin:0 0 12px;font-weight:600}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:0 14px;min-height:44px;font-size:15px;white-space:nowrap}
+.btn:hover{border-color:var(--gold)}.btn.sm{min-height:36px;font-size:14px;padding:0 10px}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:500}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#14223f;font-weight:600}
+.btn.dng{color:var(--down)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px;background:var(--panel);flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:8px;padding:0 12px;min-height:38px;color:var(--mute);font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.seg button.on{background:var(--navy);color:#fff}
+.grid{display:grid;gap:14px}.k4{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.band{background:var(--navy);color:#fff;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.band .ic{width:40px;height:40px;border-radius:10px;background:var(--gold);color:var(--navy);display:grid;place-items:center;flex:none}
+.band b{font-size:17px}.band p{margin:2px 0 0;color:#c9d2e8;font-size:14px}
+.tile{border-radius:16px;padding:16px 18px;border:0}.tile .lab{font-size:14px;color:light-dark(#3c4660,#c9d0e2)}
+.tile .val{font:600 clamp(28px,3.4vw,38px)/1.1 Fraunces,Georgia,serif;margin:8px 0 4px;white-space:nowrap}
+.tile .mu{color:light-dark(#4c5672,#b5bed6)}
+.up{color:var(--up);font-size:14px}.down{color:var(--down);font-size:14px}.mu{color:var(--mute);font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.fig{position:relative;min-height:230px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:8px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:var(--mute)}
+.bars i{display:block;width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:var(--bt2)}.bars .hi i{background:var(--gold)}.bars .hi{color:var(--ink);font-weight:600}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) 44px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bar{height:10px;border-radius:6px;background:var(--panel2);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
+.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.li:first-child{border-top:0}
+.li .t{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.li .d{color:var(--mute);font-size:14px;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:2px 8px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);white-space:nowrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 14px;font-size:14px;color:var(--mute)}
+.chip b{font-size:18px;color:var(--ink)}.chip.warn b{color:var(--down)}
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.cal .dh{padding:9px 8px;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line)}
+.cal .c{min-height:112px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:4px}
+.cal .c:nth-child(7n){border-right:0}.cal .c.out{background:var(--panel2)}.cal .c.out .n{opacity:.5}
+.cal .n{font-size:13px;color:var(--mute);width:24px;height:24px;display:grid;place-items:center;border-radius:50%;border:0;background:none;padding:0}
+.cal .c.today .n{background:var(--navy);color:#fff;font-weight:600}
+.ev{font-size:12.5px;line-height:1.25;padding:4px 6px;border-radius:7px;border:1px solid var(--line);border-left:3px solid;background:var(--panel2);text-align:left;width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev.film{border-style:dashed;border-left-style:solid;background:none}.ev.pub{opacity:.75}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mute);font-size:13px;margin-top:12px}.legend span{display:inline-flex;align-items:center;gap:6px}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.col{scroll-snap-align:start;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:220px}
+.col h3{font-size:14px;margin:2px 4px 12px;display:flex;align-items:center;gap:8px;font-weight:600}.col h3 em{font-style:normal;color:var(--mute);font-weight:400;margin-left:auto}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.pc .tt{font-weight:600;font-size:15px;margin:8px 0 4px;line-height:1.3}
+.pc p{margin:0;color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .ft{display:flex;align-items:center;gap:6px;margin-top:10px;color:var(--mute);font-size:13px;flex-wrap:wrap}.pc .ft span{margin-right:auto}
+.pc .ft button{border:1px solid var(--line);background:none;border-radius:8px;min-width:36px;min-height:36px}
+.empty{color:var(--mute);font-size:14px;text-align:center;padding:22px 8px;border:1px dashed var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{color:var(--mute);font-weight:500;font-size:13px;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}td.r,th.r{text-align:right;white-space:nowrap}
+.steps{display:flex;align-items:center;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px}
+.steps button{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--mute);font-size:15px;white-space:nowrap;min-height:40px;padding:0 4px}
+.steps button i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;background:var(--panel)}
+.steps button.on{color:var(--ink);font-weight:600}.steps button.on i{background:var(--navy);color:#fff;border-color:var(--navy)}.steps button.done i{background:var(--gt);border-color:var(--gold)}
+.steps hr{flex:1;min-width:16px;border:0;border-top:1px solid var(--line)}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 5px}
+input,select,textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+textarea{resize:vertical;line-height:1.5}
+.ed{min-height:340px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel2);border-radius:11px;padding:3px;margin:10px 0}
+.tabs button{border:0;background:none;border-radius:8px;min-height:38px;color:var(--mute)}.tabs button.on{background:var(--gt);color:var(--ink);font-weight:600}
+.act{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:11px 2px}
+.act b{display:block;font-weight:500;font-size:15px}.act small{color:var(--mute);font-size:13px}
+.act svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--goldk)}
+.resp{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:var(--panel2);white-space:pre-wrap;font-size:15px;max-height:380px;overflow:auto}
+.resp .hk{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 10px;margin:6px 0;white-space:normal}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.ov{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:16px;z-index:9}.ov.on{display:grid}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.mft{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}.mft .btn.dng{margin-right:auto}
+.safe{background:var(--gt);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;z-index:10;display:none;max-width:90vw}
+.banner{background:var(--gt);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px;display:none}.banner.on{display:block}
+.idea h3{margin:0 0 6px;font-size:18px}.idea p{margin:0 0 10px;color:var(--mute);font-size:15px}.idea ul{margin:0 0 12px;padding-left:18px;font-size:15px}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap}
+/* sorter */
+.sorter{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+.roll{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:320px}
+.roll .bar2 b{font-size:15px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.th{aspect-ratio:9/16;border-radius:9px;background:var(--panel2) center/cover;border:1px solid var(--line);position:relative;overflow:hidden;font-size:11px;padding:6px;color:var(--mute)}
+.th.busy{outline:2px solid var(--gold)}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--mute);margin-bottom:12px}
+.drop.on{border-color:var(--gold);background:var(--gt)}
+.folders{display:grid;gap:10px}
+.fold{border-radius:14px;padding:14px;border:1px solid var(--line);background:var(--panel)}
+.fold h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}.fold h3 span{margin-left:auto;font-size:13px;background:var(--navy);color:#fff;border-radius:20px;padding:1px 9px}
+.fold svg{width:20px;height:16px}
+.fold ul{margin:8px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mute)}.fold li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 0}
+.fold.pulse{animation:pulse .5s}
+.fly{position:fixed;z-index:20;border-radius:9px;background:var(--panel2) center/cover;pointer-events:none;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .7s;box-shadow:0 10px 30px #0003}
+.week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.wk{border-radius:16px;padding:14px;font-size:14px}.wk h4{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.02em;color:light-dark(#4c5672,#b5bed6)}
+.wk .li{padding:7px 0;border-color:#14223f1a}
+.wk.navy{background:var(--navy);color:#fff}.wk.navy h4{color:var(--gold)}
+.days{display:flex;gap:6px;flex-wrap:wrap}.days div{border-radius:10px;padding:6px 10px;font-size:12px;min-width:76px;background:var(--bt)}.days div b{display:block;font-size:12px}.days .td{background:var(--gold);color:#14223f}
+@media(prefers-reduced-motion:no-preference){.view{animation:in .3s ease}.rise{animation:rise .5s both;animation-delay:calc(var(--i)*70ms)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}}@keyframes pulse{50%{transform:scale(1.03)}}}
+@media(max-width:1050px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.sorter{grid-template-columns:minmax(0,1fr)}.three,.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}
+nav{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:8px;z-index:5}
+.me,.ng,.next{display:none}nav a{flex:none}nav a.nav2{padding-left:10px}}
+@media(max-width:600px){.three,.week{grid-template-columns:minmax(0,1fr)}.cal .c{min-height:64px;padding:3px}.cal .ev{font-size:0;padding:0;height:6px;border:0;border-radius:3px;background:var(--pc)}.f2,.f3{grid-template-columns:1fr}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<nav id="nav">
+  <button class="me" id="me" type="button"><div class="av" id="meav">D</div><div><b id="mename">@demetricemwilliams</b><small>Instagram · YouTube</small></div></button>
+  <div class="ng">Analytics</div>
+  <a href="#overview" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Overview</a>
+  <a href="#posts" data-v="posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Posts</a>
+  <div class="ng">Strategy</div>
+  <a href="#calendar" data-v="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Content calendar</a>
+  <a href="#plan-idea" data-v="plan-idea" class="nav2">Ideas<span class="cnt" data-c="0"></span></a>
+  <a href="#plan-script" data-v="plan-script" class="nav2">Scripting<span class="cnt" data-c="1"></span></a>
+  <a href="#plan-film" data-v="plan-film" class="nav2">Film<span class="cnt" data-c="2"></span></a>
+  <a href="#plan-edit" data-v="plan-edit" class="nav2">Edit<span class="cnt" data-c="3"></span></a>
+  <a href="#studio" data-v="studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>Script studio</a>
+  <a href="#trends" data-v="trends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg>Trends</a>
+  <a href="#sort" data-v="sort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><path d="M3 15h18M3 19h12"/></svg>Sort my saves</a>
+  <div class="ng">Library</div>
+  <a href="#ideas" data-v="ideas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Format library</a>
+  <a href="#competitors" data-v="competitors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4a3.5 3.5 0 0 1 0 7M18 14c2.5.6 4 2.6 4 6"/></svg>Competitors</a>
+  <div class="next" id="next"></div>
+</nav>
+<main><div class="top"><span class="live" id="live"><i></i><span>Loading…</span></span><span id="today"></span></div><div class="banner" id="banner"></div><div id="main"></div></main>
+</div>
+<div class="ov" id="ov"><form class="modal" id="form"></form></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BRAND='3893266',TZ='America/New_York',SV='Metricool Social Media Management';
+const STG=['Idea','Scripting','Filming','Editing','Scheduled','Posted'],SC=STG.map((_,i)=>`var(--c${i})`);
+const LEG={0:0,1:1,2:2,3:4,4:5};const stg=x=>x.stage!=null&&x.stage!==''?+x.stage:(LEG[x.s]??0);
+const P={ig:{n:'Instagram',c:'var(--ig)',types:['Reel','Carousel','Story','Photo','Live']},yt:{n:'YouTube',c:'var(--yt)',types:['Long video','Short','Live','Podcast']}};
+const PIL=['Teach','Pray','Encourage','Story','Behind the scenes','Leadership'];
+const T0=new Date();T0.setHours(0,0,0,0);
+const iso=d=>d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:'';
+const pd=s=>{if(!s)return null;const[a,b,c]=String(s).split('-').map(Number);return a&&b&&c?new Date(a,b-1,c):null};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fd=d=>d?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):'No date';
+const k=n=>n==null||n===''||isNaN(n)?'—':(n=+n,Math.abs(n)>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':Math.abs(n)>=1e4?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':Math.round(n).toLocaleString());
+const num=v=>v===''||v==null?null:(isFinite(+v)?+v:null);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const first=s=>String(s||'').split('\n').find(l=>l.trim())?.trim().slice(0,110)||'Untitled';
+const ymd=s=>{s=String(s||'');return s.length>=8?`${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)}`:''};
+const hr=h=>{h=+h;return (h%12||12)+(h<12?' AM':' PM')};
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],DAYL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const monday=d=>add(d,-((d.getDay()+6)%7));
+
+/* Metricool snapshot taken Dec 1, 2026 — replaced by live data when the connector answers */
+const SNAP={evo:[["6019",4,0,null,null,0,3,"20261101"],["6022",null,0,null,null,2,1,"20261102"],["6029",67,65,null,null,5,1,"20261103"],["6033",87,77,null,null,9,2,"20261104"],["6035",43,38,null,null,4,1,"20261105"],["6037",35,32,null,null,2,1,"20261106"],["6035",24,23,null,null,0,2,"20261107"],["6034",4,3,null,null,0,0,"20261108"],["6033",null,0,null,null,0,2,"20261109"],["6029",105,4,null,null,0,3,"20261110"],["6027",4,1,null,null,1,2,"20261111"],["6027",null,0,null,null,0,1,"20261112"],["6029",null,0,null,null,2,1,"20261113"],["6029",null,0,null,null,1,0,"20261114"],["6031",86,65,1,18,1,0,"20261115"],["6029",14,9,null,null,1,2,"20261116"],["6026",7,6,null,null,0,3,"20261117"],["6027",4,3,null,null,1,1,"20261118"],["6025",7,3,null,null,0,1,"20261119"],["6024",null,0,null,null,0,2,"20261120"],["6025",1,1,null,null,0,0,"20261121"],["6023",2,1,null,null,1,1,"20261122"],["6022",8,0,null,null,1,2,"20261123"],["6024",1,1,null,null,2,1,"20261124"],["6023",null,1,null,null,0,1,"20261125"],["6021",17,15,null,null,0,1,"20261126"],["6020",12,10,1,null,1,3,"20261127"],["6019",1,1,null,null,0,1,"20261128"],["6020",148,96,2,20,1,0,"20261129"],["6018",38,35,null,null,null,null,"20261130"]],
+reels:[["20261129181218","The Anatomy of A Blessing.","https://www.instagram.com/reel/DgVcQK3xtSP/",169,129,20,15.5],["20261115202711","Prayer for your day!","https://www.instagram.com/reel/DfxoaRgxeby/",124,90,18,20],["20260928133002","Prayer to start off your week.","https://www.instagram.com/reel/Dd0-WKhByNu/",176,146,36,24.7],["20260918120558","Prayer for your morning and day!","https://www.instagram.com/reel/DdbZNIdx3xq/",66,53,9,17],["20260908163005","Trust between you and God is essential for your development.","https://www.instagram.com/reel/DdCHnFRBguP/",154,120,33,27.5],["20260904103004","God is restoring your focus. Your fire. Your follow-through.","https://www.instagram.com/reel/Dc3LR7GOGyF/",85,67,21,31.3]],
+best:[[1,1165,13],[2,1125,14],[3,1145,13],[4,1174,13],[5,1151,11],[6,1131,13],[7,1166,14]],
+sched:[["2027-01-04","13:00","Before you ask God for anything this year, surrender everything."],["2027-01-07","13:00","Jesus didn’t come just to heal the sick or perform miracles."],["2027-01-10","14:00","Sermon 1"],["2027-01-11","13:00","Don’t let last year’s mistakes follow you into this one."],["2027-01-14","13:00","Jesus’ first sermon wasn’t about wealth, success, or even getting to heaven."],["2027-01-17","14:00","Sermon 2"],["2027-01-18","13:00","You don’t need to know the whole plan."],["2027-01-21","13:00","Ask most people what Jesus did, and they’ll say miracles."],["2027-01-24","14:00","Sermon 3"],["2027-01-25","13:00","What if this is the year God changes you, not just your circumstances?"],["2027-01-28","13:00","ZOOM CALL RECORDING - DANIEL FAST"],["2027-01-28","13:00","Prophet. Teacher. Messiah. Son of God."],["2027-01-31","14:00","Sermon 4"]]};
+
+const IDEAS=[
+{n:'Sermon clip',pl:['ig','yt'],ty:{ig:'Reel',yt:'Short'},pil:'Teach',what:'30–60 seconds of the strongest moment from your message, with big captions and the punchline first.',why:'One sermon becomes 5–10 posts. Starting on the most quotable line stops the scroll.',hooks:["If you've been praying for a breakthrough, don't scroll past this.","Nobody told me this about waiting on God."]},
+{n:'Prayer video',pl:['ig','yt'],ty:{ig:'Reel',yt:'Short'},pil:'Pray',what:'Pray straight to camera over one specific need in one to two minutes.',why:'People save prayers and send them to someone who needs them. Your prayer reels are already your best performers.',hooks:["If you're awake at 2am reading this, let me pray for you.","Pray this before you open your bills."]},
+{n:'Scripture carousel',pl:['ig'],ty:{ig:'Carousel'},pil:'Teach',what:'One verse broken into 6–8 slides: the context, what it means, and how to live it this week.',why:'Carousels get saved and re-shown, and saves tell Instagram the post is worth pushing.',hooks:["Psalm 23 like you've never read it.","What “be still” actually means."]},
+{n:'Ask the pastor',pl:['ig','yt'],ty:{ig:'Reel',yt:'Short'},pil:'Teach',what:'Collect questions with a Story question box, then answer the best ones in short videos.',why:'Your audience writes the content for you, and answering people by name builds loyalty.',hooks:["Someone asked: is it okay to be angry at God?","How do I know if it's God or just me?"]},
+{n:'Faith Lab teaching',pl:['yt','ig'],ty:{yt:'Long video',ig:'Reel'},pil:'Teach',what:'A monthly long teaching on YouTube with 3–4 Thursday reels that point back to it.',why:'Long videos build watch time; the reels bring new people to the full teaching.',hooks:["Who is Jesus, really?","Why did Jesus actually come?"]},
+{n:'Testimony',pl:['ig','yt'],ty:{ig:'Reel',yt:'Long video'},pil:'Story',what:'Someone tells what God did in 60–90 seconds, with the turning point early.',why:'A story persuades more than a point does, and the people featured share it.',hooks:["She was three days from eviction. Then this happened.","Five years sober, and this is the prayer that started it."]},
+{n:'Devotional series',pl:['ig','yt'],ty:{ig:'Reel',yt:'Short'},pil:'Encourage',what:'A daily short devotion over 7 or 21 days: “Day 1 of 7”.',why:'A series brings people back every day, and people follow so they don’t miss the next part.',hooks:["Day 1 of 7 days of peace","21 days of praying for your family: day 1"]},
+{n:'Behind the scenes',pl:['ig'],ty:{ig:'Story'},pil:'Behind the scenes',what:'Sunday prep, study time, travel days, your team.',why:'It makes you feel human and keeps daily contact through Stories without a big production.',hooks:["What a pastor's Saturday actually looks like","How I prepare a sermon in 5 steps"]},
+{n:'Live prayer',pl:['ig','yt'],ty:{ig:'Live',yt:'Live'},pil:'Pray',what:'A weekly live prayer at a set time. Read requests from the comments by name.',why:'Viewers who go live with you comment and stay, and the replay keeps working after.',hooks:["Prayer tonight at 9pm ET — drop your request below","Live: praying over your finances"]}];
+
+let db=null,mcp=null,sample=null,posts=[],comps=[],stats=[],saves=[],trends=[],profile={},coachTxt='',coachBusy=false;
+const L={evo:SNAP.evo,reels:SNAP.reels,feed:[],best:SNAP.best,sched:SNAP.sched.map(([d,tm,t])=>({d,tm,t})),live:false,at:null,err:''};
+const S={rng:7,calM:new Date(T0.getFullYear(),T0.getMonth(),1),cv:'cal',pf:'all',sf:'all',sid:null,step:2,tab:'Write',resp:'',respKind:'',busy:false,sel:iso(T0)};
+const main=document.getElementById('main');let ro=null,ctl=null;
+const toastEl=document.getElementById('toast');let tt;
+function toast(m){toastEl.textContent=m;toastEl.style.display='block';clearTimeout(tt);tt=setTimeout(()=>toastEl.style.display='none',3600)}
+const banner=t=>{const b=document.getElementById('banner');b.textContent=t||'';b.classList.toggle('on',!!t)};
+const ptag=p=>P[p]?`<span class="tag"><i class="dot" style="background:${P[p].c}"></i>${P[p].n}</span>`:'';
+const stag=s=>`<span class="tag"><i class="dot" style="background:${SC[s]}"></i>${STG[s]}</span>`;
+function chg(a,b){if(a==null||b==null||!b)return '';const v=(a-b)/b*100;return `<span class="${v>=0?'up':'down'}">${v>=0?'↑':'↓'} ${Math.abs(v).toFixed(0)}%</span>`}
+const sum=(a,f)=>a.reduce((s,x)=>s+(+x[f]||0),0);
+
+/* data shaping */
+const evo=()=>L.evo.map(r=>({f:num(r[0]),v:num(r[1]),r:num(r[2]),n:num(r[3]),i:num(r[4]),g:num(r[5]),l:num(r[6]),d:ymd(r[7])})).filter(x=>x.d).sort((a,b)=>a.d.localeCompare(b.d));
+function content(){const a=L.reels.map(r=>({d:ymd(r[0]),t:first(r[1]),url:r[2],views:num(r[3]),reach:num(r[4]),inter:num(r[5]),kind:'Reel'}));
+const b=L.feed.map(r=>({d:ymd(r[0]),t:first(r[1]),url:r[2],views:num(r[3]),reach:num(r[4]),inter:num(r[5]),kind:'Post'}));return [...a,...b].filter(x=>x.d).sort((x,y)=>y.d.localeCompare(x.d))}
+const safeUrl=u=>/^https:\/\//.test(String(u||''))?esc(u):'';
+
+/* storage */
+const COLS={posts:[()=>posts,a=>posts=a],comps:[()=>comps,a=>comps=a],stats:[()=>stats,a=>stats=a],saves:[()=>saves,a=>saves=a]};
+async function put(c,id,data,quiet){const[g,s]=COLS[c];s([...g().filter(x=>x.id!=id),{...data,id}]);if(!quiet)go();
+  if(!db)return;try{await db.collection(c).doc(id).set(data)}catch(e){toast(e?.code=='quota_exceeded'?'Storage is full — delete some items.':'Couldn’t save that change. Try again.')}}
+async function del(c,id){const[g,s]=COLS[c];s(g().filter(x=>x.id!=id));go();if(!db)return;try{await db.collection(c).doc(id).delete()}catch(e){toast('Couldn’t delete. Try again.')}}
+const clean=o=>{const r={...o};delete r.id;return r};
+
+function area(el,vals,labels,marks){if(ro)ro.disconnect();const s=el.querySelector('svg');const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L0=40,R=10,Tp=12,B=24,w=W-L0-R,h=H-Tp-B;
+const mx=Math.max(1,...vals.map(v=>v||0))*1.12,n=vals.length,X=i=>L0+(n>1?i/(n-1)*w:w/2),Y=v=>Tp+h-(v||0)/mx*h;let g='';
+for(let j=0;j<=3;j++){const v=mx*j/3,y=Y(v);g+=`<line x1="${L0}" x2="${W-R}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity=".12"/><text x="${L0-8}" y="${y+4}" text-anchor="end" fill="currentColor" fill-opacity=".55" font-size="12">${k(v)}</text>`}
+const pts=vals.map((v,i)=>[X(i),Y(v)]),d=pts.map((p,i)=>`${i?'L':'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('');
+g+=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a13b" stop-opacity=".35"/><stop offset="1" stop-color="#c9a13b" stop-opacity="0"/></linearGradient></defs><path d="${d}L${X(n-1)},${Tp+h}L${X(0)},${Tp+h}Z" fill="url(#ga)"/><path d="${d}" fill="none" stroke="#c9a13b" stroke-width="2.4" stroke-linejoin="round"/>`;
+marks.forEach((m,i)=>{if(m)g+=`<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="5" fill="var(--blue)" stroke="var(--panel)" stroke-width="2"><title>${esc(labels[i])}: post published, ${k(vals[i])} views</title></circle>`});
+const lab=W>420?[0,Math.floor((n-1)/2),n-1]:[0,n-1];lab.forEach(i=>{g+=`<text x="${X(i)}" y="${H-5}" text-anchor="${i==0?'start':i==n-1?'end':'middle'}" fill="currentColor" fill-opacity=".55" font-size="12">${esc(labels[i])}</text>`});s.innerHTML=g};ro=new ResizeObserver(draw);ro.observe(s)}
+
+/* overview */
+function overview(){const E=evo(),n=S.rng,cur=E.slice(-n),prev=E.slice(-2*n,-n),C=content(),end=E.at(-1)?.d||iso(T0);
+const views=sum(cur,'v'),pv=prev.length?sum(prev,'v'):null,fol=E.at(-1)?.f,net=prev.length?fol-prev.at(-1).f:sum(cur,'g')-sum(cur,'l'),pn=sum(cur,'n');
+const win=C.filter(c=>cur[0]&&c.d>=cur[0].d),re=sum(win,'reach'),eng=re?sum(win,'inter')/re*100:null;
+const top=[...win].sort((a,b)=>(b.views||0)-(a.views||0))[0];
+const hh=new Date().getHours(),gr=hh<12?'Good morning':hh<18?'Good afternoon':'Good evening';
+const best=[...L.best].sort((a,b)=>b[1]-a[1])[0],bm=Math.max(...L.best.map(b=>b[1])),bmin=Math.min(...L.best.map(b=>b[1]))*.9;
+const p28=sum(E.slice(-28),'n'),goal=(+profile.goal||3)*4,pct=Math.min(100,Math.round(p28/goal*100));
+const yt=[...stats].filter(s=>s.ytS!=null).sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
+const v30=E.slice(-30);
+main.innerHTML=`<div class="view"><div class="head"><div><h1>${gr}${profile.name?', '+esc(profile.name):''}</h1><p class="sub">Here’s how @demetricemwilliams performed in the last ${n} days, with data as of ${fd(pd(end))}.</p></div><div class="seg">${[7,30].map(r=>`<button data-rng="${r}" class="${S.rng==r?'on':''}">Last ${r} days</button>`).join('')}</div></div>
+<div class="band"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></div><div><b>You had ${k(views)} views.</b><p>${pv!=null?`That’s ${views>=pv?'up':'down'} from ${k(pv)} the ${n} days before. `:''}${top?`Your best post was “${esc(top.t)}” with ${k(top.views)} views.`:`Nothing new went out in this window — one post this week would lift it.`}</p></div></div>
+<div class="card" style="margin-bottom:14px"><div class="bar2" style="margin:0"><div><h2 style="margin:0">Growth coach</h2><span class="mu">Claude reads your numbers, calendar and trends, then picks your next three posts.</span></div><button class="btn gold" data-coach="1" ${coachBusy?'disabled':''}>${coachBusy?'Thinking…':coachTxt?'Ask again':'What should I post next?'}</button></div>${coachTxt||coachBusy?`<div class="resp" id="coach" style="margin-top:12px">${esc(coachTxt||'Reading your numbers…')}</div>`:''}</div>
+<div class="grid k4">
+<div class="tile" style="background:var(--gt)"><div class="lab">Views, last ${n} days</div><div class="val">${k(views)}</div>${chg(views,pv)||'<span class="mu">—</span>'} <span class="mu">vs the ${n} days before</span></div>
+<div class="tile" style="background:var(--bt)"><div class="lab">Avg engagement</div><div class="val">${eng!=null?eng.toFixed(1)+'%':'—'}</div><span class="mu">${eng!=null?'interactions ÷ reach on '+win.length+' post'+(win.length==1?'':'s'):'No posts in this window'}</span></div>
+<div class="tile" style="background:var(--st)"><div class="lab">Net followers, ${n} days</div><div class="val">${net>0?'+':''}${k(net)}</div><span class="mu">${k(fol)} total on Instagram</span></div>
+<div class="tile" style="background:var(--bt2)"><div class="lab">Posts, ${n} days</div><div class="val">${pn}</div><span class="mu">Goal: ${+profile.goal||3} a week</span></div></div>
+<div class="grid two" style="margin-top:14px"><div class="card"><div class="bar2" style="margin:0"><h2 style="margin:0">Views by day</h2><span class="mu"><i class="dot" style="background:var(--blue)"></i> day you posted</span></div><div class="fig" id="ch"><svg></svg></div><p class="mu" style="margin:6px 0 0">Last 30 days, Instagram. Spikes line up with the days you posted.</p></div>
+<div class="card"><h2>Best day to post</h2><div class="bars">${L.best.map(b=>`<div class="${b[1]==bm?'hi':''}"><span>${b[1]==bm?hr(b[2]):''}</span><i style="height:${Math.max(6,(b[1]-bmin)/(bm-bmin||1)*100)}%"></i>${DAYS[b[0]-1]}</div>`).join('')}</div><p class="mu" style="margin:12px 0 0">Your followers are most active on <b style="color:var(--ink)">${DAYL[best[0]-1]} around ${hr(best[2])}</b>. Midday wins every day of the week. Source: Metricool.</p></div></div>
+<div class="grid three" style="margin-top:14px"><div class="card"><h2>Audience by platform</h2>
+<div class="li"><i class="dot" style="background:var(--ig)"></i><span class="t">Instagram</span><b>${k(fol)}</b></div>
+<div class="li"><i class="dot" style="background:var(--yt)"></i><span class="t">YouTube</span>${yt?`<b>${k(yt.ytS)}</b>`:'<button class="btn sm" data-log="1">Add count</button>'}</div>
+<p class="mu" style="margin:8px 0 0">${yt?'YouTube from your check-in on '+fd(pd(yt.date))+'. ':''}YouTube isn’t connected in Metricool yet, so its count is typed in.</p></div>
+<div class="card"><h2>Posting consistency</h2><div style="display:flex;align-items:center;gap:16px"><svg viewBox="0 0 120 70" width="140" height="82" aria-hidden="true"><path d="M10 64a50 50 0 0 1 100 0" fill="none" stroke="var(--panel2)" stroke-width="12" stroke-linecap="round"/><path d="M10 64a50 50 0 0 1 100 0" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="${pct} 100"/></svg><div><div class="val" style="font:600 32px Fraunces,serif">${pct}%</div><span class="mu">${p28} of ${goal} posts in 4 weeks</span></div></div><button class="btn sm" data-me="1" style="margin-top:10px">Change goal</button></div>
+<div class="card"><h2>Coming up</h2>${upcoming(5).map(x=>`<div class="li"><i class="dot" style="background:${SC[x.st]}"></i><span class="t">${esc(x.t)}</span><span class="d">${fd(pd(x.d))}</span></div>`).join('')||'<div class="empty">Nothing dated yet.</div>'}</div></div>
+<div class="card" style="margin-top:14px"><div class="bar2"><h2 style="margin:0">Top content</h2><a href="#posts" style="font-size:14px">All posts →</a></div>${postTable(C.slice().sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,5))}</div></div>`;
+area(document.getElementById('ch'),v30.map(x=>x.v||0),v30.map(x=>fd(pd(x.d))),v30.map(x=>(x.n||0)>0))}
+function postTable(A){return A.length?`<table class="stack"><thead><tr><th>Content</th><th>Format</th><th>Posted</th><th class="r">Views</th><th class="r">Reach</th><th class="r">Engagement</th></tr></thead><tbody>${A.map(c=>`<tr><td>${safeUrl(c.url)?`<a href="${safeUrl(c.url)}" target="_blank" rel="noopener">${esc(c.t)}</a>`:esc(c.t)}</td><td>${esc(c.kind)}</td><td>${fd(pd(c.d))}</td><td class="r">${k(c.views)}</td><td class="r">${k(c.reach)}</td><td class="r">${c.reach?(c.inter/c.reach*100).toFixed(1)+'%':'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No published posts found in Metricool for this period.</div>'}
+function postsView(){const C=content();main.innerHTML=`<div class="view"><div class="head"><div><h1>Posts</h1><p class="sub">${C.length} published on Instagram in the last 90 days, from Metricool</p></div></div><div class="card">${postTable(C)}</div></div>`}
+
+/* calendar items */
+function items(){const out=[];posts.forEach(x=>{const s=stg(x);if(x.d)out.push({k:'post',id:x.id,t:x.t,d:x.d,st:s,p:x.p});if(x.fdt&&s<=2)out.push({k:'film',id:x.id,t:x.t,d:x.fdt,st:2,p:x.p})});
+L.sched.forEach(m=>out.push({k:'mc',t:m.t,d:m.d,tm:m.tm,st:4,p:'ig'}));content().forEach(c=>out.push({k:'pub',t:c.t,d:c.d,st:5,p:'ig',url:c.url}));return out}
+function upcoming(n){return items().filter(x=>x.k!='pub'&&x.d>=iso(T0)).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,n)}
+function counts(){const wk0=iso(monday(T0)),wk1=iso(add(monday(T0),6)),m0=iso(new Date(T0.getFullYear(),T0.getMonth(),1));const I=items();
+return{pipe:posts.filter(x=>stg(x)<4).length,week:I.filter(x=>x.k!='film'&&x.k!='pub'&&x.d>=wk0&&x.d<=wk1).length,film:posts.filter(x=>stg(x)==2).length,
+over:posts.filter(x=>stg(x)<4&&x.d&&x.d<iso(T0)).length,posted:I.filter(x=>(x.k=='pub'||(x.k=='post'&&x.st==5))&&x.d>=m0).length}}
+function calendar(){const c=counts();const I=items().filter(x=>(S.pf=='all'||x.p==S.pf)&&(S.sf=='all'||x.st==+S.sf));
+main.innerHTML=`<div class="view"><div class="head"><div><h1>Content calendar</h1><p class="sub">Plan, film and schedule — your planner, Metricool drafts and published posts in one place</p></div><button class="btn pri" data-new="1">+ New post</button></div>
+<div class="chips"><div class="chip"><b>${c.pipe}</b>In pipeline</div><div class="chip"><b>${c.week}</b>Posting this week</div><div class="chip"><b>${c.film}</b>Ready to film</div><div class="chip ${c.over?'warn':''}"><b>${c.over}</b>Overdue</div><div class="chip"><b>${c.posted}</b>Posted this month</div></div>
+<div class="bar2"><div class="seg">${[['cal','Calendar'],['pipe','Pipeline'],['list','List']].map(([v,l])=>`<button data-cv="${v}" class="${S.cv==v?'on':''}">${l}</button>`).join('')}</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><select id="pf" aria-label="Platform" style="width:auto"><option value="all">All platforms</option><option value="ig" ${S.pf=='ig'?'selected':''}>Instagram</option><option value="yt" ${S.pf=='yt'?'selected':''}>YouTube</option></select><select id="sf" aria-label="Status" style="width:auto"><option value="all">All statuses</option>${STG.map((s,i)=>`<option value="${i}" ${S.sf==String(i)?'selected':''}>${s}</option>`).join('')}</select></div></div>
+${S.cv=='cal'?calGrid(I):S.cv=='pipe'?pipeline():listView(I)}</div>`}
+function evBtn(x){const cls=x.k=='film'?'film':x.k=='pub'?'pub':'';const lab=(x.k=='film'?'🎬 Film: ':'')+(x.k=='mc'?'Draft · ':'')+x.t;
+return `<button class="ev ${cls}" style="--pc:${SC[x.st]};border-left-color:${SC[x.st]}" ${x.id?`data-ed="${esc(x.id)}"`:x.url&&safeUrl(x.url)?`data-open="${safeUrl(x.url)}"`:`data-mc="1"`} title="${esc(lab)}">${esc(lab)}</button>`}
+function calGrid(I){const m=S.calM,st=monday(m),cells=[...Array(42)].map((_,i)=>add(st,i));
+return `<div class="bar2"><span style="display:flex;gap:8px;align-items:center"><button class="btn sm" data-cm="-1" aria-label="Previous month">‹</button><b style="font:600 20px Fraunces,serif;min-width:150px;text-align:center">${m.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button class="btn sm" data-cm="1" aria-label="Next month">›</button></span><button class="btn sm" data-cm="0">Today</button></div>
+<div class="cal">${DAYS.map(d=>`<div class="dh">${d}</div>`).join('')}${cells.map(d=>{const s=iso(d),D=I.filter(x=>x.d==s);return `<div class="c ${d.getMonth()!=m.getMonth()?'out':''} ${s==iso(T0)?'today':''}"><button class="n" data-newday="${s}" aria-label="Add post on ${fd(d)}">${d.getDate()}</button>${D.slice(0,3).map(evBtn).join('')}${D.length>3?`<span class="mu">+${D.length-3} more</span>`:''}</div>`}).join('')}</div>
+<div class="legend">${STG.map((s,i)=>`<span><i class="dot" style="background:${SC[i]}"></i>${s}</span>`).join('')}<span>🎬 Film day</span><span>Draft = sitting in Metricool, not published</span></div>`}
+function pipeline(){const ff=x=>S.pf=='all'||x.p==S.pf;return `<div class="board">${STG.map((s,i)=>{const c=posts.filter(x=>stg(x)==i&&ff(x)).sort((a,b)=>(a.d||'z').localeCompare(b.d||'z'));
+const extra=i==4?L.sched.filter(m=>m.d>=iso(T0)):i==5?content().slice(0,4):[];
+return `<div class="col"><h3><i class="dot" style="background:${SC[i]}"></i>${s}<em>${c.length+extra.length}</em></h3>${c.map(card).join('')}${extra.map(m=>`<div class="pc" style="opacity:.85"><span class="tag">${i==4?'Metricool draft':'Published'}</span><div class="tt">${esc(m.t)}</div><div class="ft"><span>${fd(pd(m.d))}${m.views!=null?' · '+k(m.views)+' views':''}</span></div></div>`).join('')}${c.length+extra.length?'':'<div class="empty">Empty</div>'}</div>`}).join('')}</div>`}
+function card(x){const i=stg(x);return `<div class="pc"><div style="display:flex;gap:5px;flex-wrap:wrap">${ptag(x.p)}<span class="tag">${esc(x.ty||'')}</span></div><div class="tt">${esc(x.t)}</div>${x.hook?`<p>${esc(x.hook)}</p>`:x.c?`<p>${esc(x.c)}</p>`:''}<div class="ft"><span>${x.d?'Post '+fd(pd(x.d)):'No date'}${x.mc?' · in Metricool':''}</span><button data-mv="${esc(x.id)}" data-dir="-1" aria-label="Move back" ${i==0?'disabled':''}>←</button><button data-mv="${esc(x.id)}" data-dir="1" aria-label="Move forward" ${i==5?'disabled':''}>→</button><button data-studio="${esc(x.id)}" aria-label="Open in studio">✎</button></div></div>`}
+function listView(I){const A=I.filter(x=>x.k!='film').sort((a,b)=>b.d.localeCompare(a.d));return `<div class="card">${A.length?`<table class="stack"><thead><tr><th>Date</th><th>Title</th><th>Status</th><th>Where</th></tr></thead><tbody>${A.map(x=>`<tr><td style="white-space:nowrap">${fd(pd(x.d))}</td><td>${esc(x.t)}</td><td>${stag(x.st)}</td><td>${x.k=='mc'?'Metricool draft':x.k=='pub'?'Instagram':'Planner'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nothing matches these filters.</div>'}</div>`}
+
+/* planner stage views */
+const PLAN={'plan-idea':[0,'Ideas','Everything you might make. Move the good ones to Scripting.'],'plan-script':[1,'Scripting','Hooks, scripts and captions in progress. Open one in the studio to write with Claude.'],'plan-film':[2,'Film','Scripted and ready to record. Give each a film day so it shows on the calendar.'],'plan-edit':[3,'Edit','Recorded and being cut. When it’s done, send it to Metricool as a draft.']};
+function plan(v){const[i,t,d]=PLAN[v];const A=posts.filter(x=>stg(x)==i).sort((a,b)=>(a.d||'z').localeCompare(b.d||'z'));const bank=i==0?saves.filter(s=>s.b=='bank'):[];
+main.innerHTML=`<div class="view"><div class="head"><div><h1>${t}</h1><p class="sub">${d}</p></div><button class="btn pri" data-new="1" data-st="${i}">+ Add</button></div>
+<div class="grid three">${A.map(card).join('')||'<div class="empty" style="grid-column:1/-1">Nothing here yet.</div>'}</div>
+${i==0?`<div class="card" style="margin-top:14px"><div class="bar2"><h2 style="margin:0">From your sorted saves</h2><a href="#sort" style="font-size:14px">Sort more →</a></div>${bank.map(s=>`<div class="li"><span class="t">${esc(s.title)}</span><span class="tag">${esc(s.kind||'')}</span><button class="btn sm" data-promote="${esc(s.id)}">+ Add to ideas</button></div>`).join('')||'<div class="empty">Screenshots you sort into the Idea bank show up here.</div>'}<p class="mu" style="margin:12px 0 0">Need a starting point? <a href="#ideas">Browse the format library</a>.</p></div>`:''}</div>`}
+
+/* studio */
+const STEPS=[['brief','Brief'],['hook','Hook'],['script','Script'],['cap','Caption'],['shots','Shots'],['thumb','Thumbnail']];
+const VOICE=`You write for Demetrice Williams (@demetricemwilliams), a Christian faith creator on Instagram and YouTube. Formats: Monday prayer reels, Thursday "Faith Lab" teaching reels that point to a monthly YouTube teaching, and Sunday sermon clips. He quotes the KJV. Voice: warm, direct, pastoral, short lines. Captions open with one strong line, then 3–5 short lines, a KJV verse with reference, a comment-keyword call to action (e.g. comment "LORD, LEAD ME"), a "Send this to…" line, a follow line, and 5 hashtags. Never invent Bible verses or quotes; if unsure of exact wording, say so.`;
+function studio(){let x=posts.find(p=>p.id==S.sid);const open=posts.filter(p=>stg(p)<4).sort((a,b)=>(a.d||'z').localeCompare(b.d||'z'));
+if(!x){main.innerHTML=`<div class="view"><div class="head"><div><h1>Script studio</h1><p class="sub">Brief → hook → script → caption → shots, with Claude writing beside you.</p></div><button class="btn pri" data-new="1" data-st="1" data-go="studio">+ New post</button></div><div class="grid three">${open.map(p=>`<button class="pc" style="text-align:left" data-studio="${esc(p.id)}">${stag(stg(p))}<div class="tt">${esc(p.t)}</div><p>${p.d?'Posting '+fd(pd(p.d)):'No date yet'}</p></button>`).join('')||'<div class="empty" style="grid-column:1/-1">Add a post to start writing.</div>'}</div></div>`;return}
+const st=S.step,[f,fl]=STEPS[st],b=x.brief||{};
+const ed=st==5?thumbEd(x):st==0?`<label for="bg">Goal</label><select id="bg">${['','Grow followers','Get saves and shares','Drive people to YouTube','Encourage my audience','Promote an event'].map(g=>`<option ${b.goal==g?'selected':''} value="${esc(g)}">${g||'Choose a goal'}</option>`).join('')}</select><label for="ba">Audience</label><input id="ba" value="${esc(b.aud)}" placeholder="e.g. believers starting the new year anxious about money"><label for="bn">Notes</label><textarea id="bn" rows="7" placeholder="Talking points, verses, sermon notes — anything Claude should use">${esc(b.notes)}</textarea>`
+:`<label for="fx">${fl}</label><textarea id="fx" class="ed" placeholder="${st==1?'The first line people hear':st==4?'Shot 1 — wide, pastor walks in…':'Write here, or ask Claude on the right'}">${esc(x[f])}</textarea>${st==3?`<div class="mu" id="cc" style="text-align:right">${(x.cap||'').length} / 2,200</div>`:''}`;
+const acts={Write:[st==5?['thumbtext','Thumbnail headlines','Five 3–6 word lines that make people tap']:['draft',`Draft the ${fl.toLowerCase()}`,'From your brief, notes and best posts'],['hooks','Scroll-stopping hooks','Five first lines — tap one to use it'],['points','Suggest talking points','Key angles and verses to cover']],
+Polish:[['tight',`Tighten the ${st==5?'caption':fl.toLowerCase()}`,'Shorter, clearer, same meaning'],['hashtags','Hashtags','A mix of big, mid-size and niche tags'],['verses','Check the verses','Lists every reference to double-check']],
+Extras:[['music','Music ideas','Songs and sounds that fit the mood'],['yt','YouTube title and description','For a Short or the full teaching'],['carousel','Turn into a carousel','8 slides from this idea']]};
+if(!acts[S.tab])S.tab='Write';
+main.innerHTML=`<div class="view"><div class="head"><div><button class="btn sm" data-studio="">← All posts</button><h1 style="margin-top:10px">${esc(x.t)}</h1><p class="sub">${ptag(x.p)} ${stag(stg(x))} ${x.d?'Posting '+fd(pd(x.d)):''}</p></div><div class="row-btns"><button class="btn" data-ed="${esc(x.id)}">Details</button><button class="btn gold" data-send="${esc(x.id)}">Send to Metricool as draft</button></div></div>
+<div class="steps">${STEPS.map(([k2,l],i)=>`${i?'<hr>':''}<button data-step="${i}" class="${i==st?'on':''} ${i!=st&&(i==0?(b.notes||b.aud):x[k2])?'done':''}"><i>${i!=st&&(i==0?(b.notes||b.aud):x[k2])?'✓':i+1}</i>${l}</button>`).join('')}</div>
+<div class="grid two"><div class="card">${ed}<div class="mft" style="margin-top:12px"><button class="btn" data-savex="1">Save</button>${st<5?`<button class="btn pri" data-step="${st+1}">Save and go to ${STEPS[st+1][1].toLowerCase()} →</button>`:`<button class="btn gold" data-send="${esc(x.id)}">Send to Metricool as draft →</button>`}</div></div>
+<div class="card"><h2>Creative brief</h2><p class="mu" style="margin:-6px 0 8px">${esc(b.goal||'No goal yet')}${b.aud?' · '+esc(b.aud):''}</p>
+<h2 style="margin-top:16px">Claude</h2>${sample?`<p class="mu" style="margin:-8px 0 0">Uses your brief, notes and best-performing posts.</p><div class="tabs">${Object.keys(acts).map(t=>`<button data-tab="${t}" class="${S.tab==t?'on':''}">${t}</button>`).join('')}</div>
+${acts[S.tab].map(([a,l,s])=>`<button class="act" data-ai="${a}" ${S.busy?'disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><span><b>${l}</b><small>${s}</small></span></button>`).join('')}
+<form id="ask" style="display:flex;gap:8px;margin-top:12px"><input id="askq" placeholder="Ask Claude, e.g. “make it about the new year”" aria-label="Ask Claude"><button class="btn pri" ${S.busy?'disabled':''}>Ask</button></form>
+<div id="resp">${respHtml()}</div>`:'<div class="empty">Claude is available when you open this page on claude.ai while signed in.</div>'}</div></div></div>`;
+const fx=document.getElementById('fx');if(fx&&st==3)fx.oninput=()=>{document.getElementById('cc').textContent=fx.value.length+' / 2,200'};if(st==5)thumbWire()}
+/* thumbnail maker */
+let timg=null;
+function thumbEd(x){return `<div class="f2"><div><label for="tsz">Size</label><select id="tsz"><option value="yt" ${x.tsz!='reel'?'selected':''}>YouTube 1280×720</option><option value="reel" ${x.tsz=='reel'?'selected':''}>Reel cover 1080×1920</option></select></div><div><label for="tst">Style</label><select id="tst"><option value="band" ${x.tst!='panel'?'selected':''}>Gold band</option><option value="panel" ${x.tst=='panel'?'selected':''}>Navy panel</option></select></div></div>
+<label for="tx">Headline (3–6 words)</label><input id="tx" value="${esc(x.thumb||x.hook||'')}" maxlength="60"><label for="tsub">Small line (optional)</label><input id="tsub" value="${esc(x.thumbSub||'')}" placeholder="e.g. Faith Lab · Episode 3" maxlength="50">
+<div class="row-btns" style="margin-top:12px"><label class="btn sm" for="timg" style="display:inline-flex;align-items:center;margin:0;color:var(--ink)">${timg?'Change photo':'Add a photo or video frame'}</label><input type="file" id="timg" accept="image/*" hidden><button type="button" class="btn sm gold" data-dl="1">Download PNG</button></div>
+<canvas id="tcv" style="width:100%;max-height:520px;object-fit:contain;border-radius:12px;margin-top:12px;background:#14223f;display:block"></canvas><p class="mu" style="margin:6px 0 0">The photo isn’t stored — add it again next time. Tip: a close-up face with clear emotion gets the most taps.</p>`}
+function wrap(c,t,maxW){const w=String(t).split(/\s+/),L=[];let l='';for(const x of w){const tt=l?l+' '+x:x;if(c.measureText(tt).width>maxW&&l){L.push(l);l=x}else l=tt}if(l)L.push(l);return L}
+async function drawThumb(){const cv=document.getElementById('tcv');if(!cv)return;const yt=$('tsz').value!='reel',W=yt?1280:1080,H=yt?720:1920;cv.width=W;cv.height=H;const c=cv.getContext('2d');
+try{await document.fonts.load('600 80px Fraunces')}catch(e){}
+c.fillStyle='#14223f';c.fillRect(0,0,W,H);if(timg){const s=Math.max(W/timg.width,H/timg.height),iw=timg.width*s,ih=timg.height*s;c.drawImage(timg,(W-iw)/2,(H-ih)/2,iw,ih)}
+else{const g=c.createRadialGradient(W*.7,H*.3,10,W*.7,H*.3,W*.8);g.addColorStop(0,'#2c4a86');g.addColorStop(1,'#14223f');c.fillStyle=g;c.fillRect(0,0,W,H)}
+const head=$('tx').value.trim()||'Your headline here',sub=$('tsub').value.trim(),panel=$('tst').value=='panel',fs=yt?(panel?78:92):110;
+c.font=`600 ${fs}px Fraunces, Georgia, serif`;
+if(panel){const pw=yt?W*.5:W;const py=yt?0:H*.56;c.fillStyle='rgba(20,34,63,.92)';c.fillRect(0,py,pw,yt?H:H-py);c.fillStyle='#c9a13b';c.fillRect(yt?pw-10:0,py,yt?10:W,yt?H:10);
+const L=wrap(c,head,pw-120);let y=(yt?H/2:py+(H-py)/2)-(L.length*fs*1.08)/2+fs*.85;c.fillStyle='#fff';L.forEach(l=>{c.fillText(l,60,y);y+=fs*1.08});if(sub){c.font=`500 ${Math.round(fs*.38)}px Geist, sans-serif`;c.fillStyle='#e3c26a';c.fillText(sub.toUpperCase(),62,y+fs*.2)}}
+else{const L=wrap(c,head,W-140),bh=L.length*fs*1.08+(sub?fs*.9:0)+70,by=H-bh-(yt?40:220);const g=c.createLinearGradient(0,by-200,0,H);g.addColorStop(0,'rgba(20,34,63,0)');g.addColorStop(.5,'rgba(20,34,63,.85)');g.addColorStop(1,'rgba(20,34,63,.95)');c.fillStyle=g;c.fillRect(0,by-200,W,H-by+200);
+c.fillStyle='#c9a13b';c.fillRect(70,by,120,10);let y=by+30+fs*.85;c.fillStyle='#fff';L.forEach(l=>{c.fillText(l,70,y);y+=fs*1.08});if(sub){c.font=`500 ${Math.round(fs*.36)}px Geist, sans-serif`;c.fillStyle='#e3c26a';c.fillText(sub.toUpperCase(),72,y+fs*.15)}}}
+function thumbWire(){['tsz','tst','tx','tsub'].forEach(id=>{const el=$(id);if(el)el.oninput=el.onchange=drawThumb});const f=$('timg');if(f)f.onchange=async()=>{try{timg=await createImageBitmap(f.files[0]);go()}catch(e){toast('Couldn’t read that image.')}};drawThumb()}
+async function dlThumb(){const cv=$('tcv');if(!cv)return;saveStudio(true);let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
+if(!dl){toast('Downloads work when you open this page on claude.ai.');return}const x=posts.find(p=>p.id==S.sid);
+cv.toBlob(async b=>{try{await dl.save({filename:(String(x?.t||'thumbnail').replace(/[^\w]+/g,'-').slice(0,40)||'thumbnail')+'.png',data:b});toast('Thumbnail saved')}catch(e){toast('Download was cancelled.')}},'image/png')}
+function respHtml(){if(!S.resp&&!S.busy)return '';const r=esc(S.resp||'Thinking…');
+const body=['hooks','music','thumbtext'].includes(S.respKind)&&!S.busy?S.resp.split('\n').map(l=>l.replace(/^\s*(\d+[.)]|[-•*])\s*/,'').replace(/^"|"$/g,'').trim()).filter(Boolean).map((l,i)=>`<button class="hk" data-hk="${i}">${esc(l)}</button>`).join(''):r;
+return `<div class="resp">${S.busy?'<div class="mu">Writing…</div>':''}${body}</div>${S.busy?'<button class="btn sm" data-stop="1" style="margin-top:8px">Stop</button>':`<div class="row-btns" style="margin-top:8px"><button class="btn sm" data-ins="replace">Use this</button><button class="btn sm" data-ins="append">Add below</button><button class="btn sm" data-copy="1">Copy</button></div>`}`}
+function curFields(){const x=posts.find(p=>p.id==S.sid);if(!x)return null;const st=S.step;const o={...x};
+if(st==0){const g=id=>document.getElementById(id)?.value??'';o.brief={goal:g('bg'),aud:g('ba'),notes:g('bn')}}else if(st==5){if($('tx')){o.thumb=$('tx').value;o.thumbSub=$('tsub').value;o.tsz=$('tsz').value;o.tst=$('tst').value}}else{const fx=document.getElementById('fx');if(fx)o[STEPS[st][0]]=fx.value}return o}
+function saveStudio(quiet){const o=curFields();if(!o)return;put('posts',o.id,clean(o),true);if(!quiet)toast('Saved')}
+async function ai(kind,q){if(!sample||S.busy)return;const x=curFields();if(!x)return;saveStudio(true);const[f,fl]=STEPS[S.step];const b=x.brief||{};
+const best=content().slice().sort((a,c)=>(c.views||0)-(a.views||0)).slice(0,4).map(c=>`- "${c.t}" (${c.views} views)`).join('\n');
+const ctx=`${VOICE}\n\nHis best recent posts:\n${best}\n\nPOST: ${x.t}\nPlatform: ${P[x.p]?.n||''} ${x.ty||''}\nGoal: ${b.goal||'—'}\nAudience: ${b.aud||'—'}\nNotes: ${b.notes||'—'}\nHook so far: ${x.hook||'—'}\nScript so far: ${x.script||'—'}\nCaption so far: ${x.cap||'—'}\nShots so far: ${x.shots||'—'}\n\n`;
+const cur=f=='brief'?(b.notes||''):(x[f]||'');
+const T={draft:`Write the ${fl.toLowerCase()} for this post.${f=='script'?' A 45–75 second spoken script with [On-screen: …] text cues.':f=='cap'?' Follow his caption pattern exactly.':f=='shots'?' A numbered shot list: shot, framing, what is said or shown, B-roll.':f=='hook'?' One hook line only.':' A tight creative brief: goal, audience, key message, 3 talking points, CTA.'} Output only the ${fl.toLowerCase()}.`,
+points:'Give 5 talking points (one line each) with a KJV reference where it fits. Output only the list.',
+hooks:'Give 5 hook options — first lines under 15 words that stop the scroll. In faith content the strongest hook types right now are shock statements, relatable scenarios and bold claims, then story teases and direct "you" address; use a mix of those, no clickbait that the post doesn’t deliver on. One per line, no numbering, no quotes, nothing else.',
+tight:`Tighten this ${fl.toLowerCase()}: shorter, clearer, same meaning and voice. Output only the revision.\n\n${cur}`,
+verses:'List every Bible reference in this post (hook, script, caption). For each, give the reference and say whether the wording used matches the KJV as you know it, flagging anything to double-check in a Bible before posting. Be honest about uncertainty.',
+carousel:'Turn this into an 8-slide Instagram carousel: slide number, headline (under 8 words), one supporting line. Last slide is the call to action.',
+hashtags:'Instagram now allows at most 5 hashtags and indexes caption keywords for search. Give: line 1 — exactly 5 hashtags (1 broad, 2 mid-size, 1 niche, 1 series tag like #MondayPrayer or #FaithLab), space-separated; line 2 — "Keywords to work into the caption’s first line:" plus 3 search phrases people type (e.g. prayer for anxiety). Nothing else.',
+music:'Suggest 5 songs or sounds that fit the mood of this reel (gospel, worship, or instrumental; say which). One per line as: Song — Artist · why it fits. Nothing else. Prefer well-known tracks likely to be in Instagram’s audio library.',
+thumbtext:'Give 5 thumbnail headlines, 3–6 words each, that make someone tap. One per line, no numbering, no quotes, nothing else.',
+yt:'Write a YouTube title (under 60 characters, 3 options) and a description (hook line, 3 short paragraphs, chapters placeholder, 5 tags).',
+clips:'Suggest 3 short clip ideas (30–60s) that could be cut from this teaching: hook line, the moment to cut, on-screen text.'};
+S.respKind=kind;S.busy=true;S.resp='';ctl=new AbortController();go();
+try{const r=await sample(ctx+(q?`Request: ${q}\nCurrent ${fl.toLowerCase()}:\n${cur}`:T[kind]),{signal:ctl.signal,modelTier:'default',onText:({text})=>{S.resp=text;const el=document.getElementById('resp');if(el)el.innerHTML=respHtml()}});S.resp=r.text}
+catch(e){if(e?.code=='not_granted'){sample=null;toast('Claude wasn’t allowed for this page.')}else if(e?.name!='AbortError'&&e?.code!='aborted')toast(e?.code=='rate_limited'?'Claude is busy — try again in a minute.':'Claude couldn’t answer. Try again.');if(e?.text)S.resp=e.text}
+S.busy=false;go()}
+
+/* sorter */
+let queue=[];const BK={week:['Use this week','var(--gold)'],bank:['Idea bank','var(--blue)'],letgo:['Let go','var(--c0)']};
+function sorter(){const by=b=>saves.filter(s=>s.b==b);
+main.innerHTML=`<div class="view"><div class="head"><div><h1>Sort my saves</h1><p class="sub">Drop in screenshots — other creators’ posts, sermon notes, verses, comments. Claude files each one, and this week’s board builds itself.</p></div>${queue.length?`<button class="btn gold" data-sortgo="1" ${S.busy?'disabled':''}>${S.busy?'Sorting…':`Sort ${queue.length} with Claude`}</button>`:''}</div>
+<div class="sorter"><div class="roll"><label class="drop" id="drop" for="file" style="margin:0 0 12px;display:block;cursor:pointer"><b style="color:var(--ink)">Drop screenshots here</b> or tap to choose<br><span class="mu">Images stay small: only a thumbnail is kept</span></label><input type="file" id="file" accept="image/*" multiple hidden>
+<div class="bar2"><b>Camera roll</b><span class="mu">${queue.length} to sort</span></div><div class="thumbs" id="thumbs">${queue.map(q=>`<div class="th ${q.busy?'busy':''}" data-q="${q.id}" style="background-image:url('${esc(q.th)}')"></div>`).join('')||'<div class="empty" style="grid-column:1/-1">Nothing waiting. Add screenshots above.</div>'}</div>
+<details style="margin-top:12px"><summary class="mu" style="cursor:pointer">Or paste notes instead (one per line)</summary><textarea id="notes" rows="4" placeholder="Idea: prayer for people starting a new job&#10;Comment from Tasha asking about fasting"></textarea><button class="btn sm" data-addnotes="1" style="margin-top:8px">Add to camera roll</button></details></div>
+<div class="folders">${Object.entries(BK).map(([b,[l,c]])=>`<div class="fold" id="fold-${b}"><h3><svg viewBox="0 0 20 16"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="${c}"/></svg>${l}<span>${by(b).length}</span></h3><ul>${by(b).slice(-3).reverse().map(s=>`<li>${esc(s.title)}</li>`).join('')}</ul>${b=='letgo'&&by(b).length?`<button class="btn sm" data-clear="1" style="margin-top:8px">Clear let-go pile</button>`:''}</div>`).join('')}</div></div>
+${weekBoard()}</div>`;
+const fi=document.getElementById('file'),dr=document.getElementById('drop');fi.onchange=()=>addFiles(fi.files);
+dr.ondragover=e=>{e.preventDefault();dr.classList.add('on')};dr.ondragleave=()=>dr.classList.remove('on');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('on');addFiles(e.dataTransfer.files)}}
+function weekBoard(){const w0=monday(T0),I=items();const wk=[...Array(7)].map((_,i)=>{const d=add(w0,i),s=iso(d);return{d,s,L:I.filter(x=>x.d==s&&x.k!='pub')}});
+const due=posts.filter(x=>stg(x)<4&&x.d).sort((a,b)=>a.d.localeCompare(b.d))[0];
+const W=saves.filter(s=>s.b=='week'),R=saves.filter(s=>/comment|dm|message|question/i.test(s.kind||'')&&s.b!='letgo'),B=saves.filter(s=>s.b=='bank'),G=saves.filter(s=>s.b=='letgo');
+let i=0;const r=()=>`class="rise" style="--i:${i++}"`;
+return `<div style="margin-top:28px"><div class="bar2"><h1 style="font-size:clamp(26px,3vw,34px)">Your content week at a glance. <em>It’s handled.</em></h1></div>
+<div class="days" ${r()}>${wk.map(d=>`<div class="${d.s==iso(T0)?'td':''}"><b>${DAYS[(d.d.getDay()+6)%7]} ${d.d.getDate()}</b>${d.L.length?esc(d.L[0].k=='film'?'Film day':d.L[0].t.slice(0,18)):'—'}</div>`).join('')}</div>
+<div class="week"><div class="wk navy" ${r()}><h4>Today’s one thing</h4><b style="font:600 22px Fraunces,serif;display:block;line-height:1.2">${due?esc(due.t):'Plan Monday’s prayer reel'}</b><p style="color:#c9d2e8;margin:8px 0 0">${due?(due.d<iso(T0)?'Overdue since ':'Due ')+fd(pd(due.d))+' · '+STG[stg(due)]:'Nothing is due — get ahead.'}</p></div>
+<div class="wk" style="background:var(--gt)" ${r()}><h4>Sorted</h4><b style="font:600 40px Fraunces,serif">${saves.length}</b><p style="margin:0">saved here, 0 in your head.<br><span class="mu">${W.length} to use · ${B.length} for later · ${G.length} let go</span></p></div>
+<div class="wk" style="background:var(--bt)" ${r()}><h4>Posting this week</h4>${wk.flatMap(d=>d.L.filter(x=>x.k!='film').map(x=>`<div class="li"><span class="d">${DAYS[(d.d.getDay()+6)%7]}</span><span class="t">${esc(x.t)}</span></div>`)).join('')||'<p class="mu" style="margin:0">Nothing scheduled this week yet.</p>'}</div>
+<div class="wk" style="background:var(--st)" ${r()}><h4>Needs a reply</h4>${R.slice(0,4).map(s=>`<div class="li"><span class="t">${esc(s.title)}</span></div>`).join('')||'<p class="mu" style="margin:0">Comment and DM screenshots land here.</p>'}</div>
+<div class="wk" style="background:var(--panel);border:1px solid var(--line);grid-column:span 2" ${r()}><h4>Use this week — from your saves</h4>${W.map(s=>`<div class="li">${s.th?`<span class="th" style="width:30px;aspect-ratio:1;padding:0;background-image:url('${esc(s.th)}')"></span>`:''}<span class="t">${esc(s.title)}${s.day?` <span class="mu">· ${esc(s.day)}</span>`:''}</span><button class="btn sm" data-promote="${esc(s.id)}" data-st="1">+ Planner</button><button class="btn sm" data-unsave="${esc(s.id)}" aria-label="Remove">✕</button></div>`).join('')||'<p class="mu" style="margin:0">Sort some screenshots and the keepers for this week show here.</p>'}</div>
+<div class="wk" style="background:var(--bt2)" ${r()}><h4>Idea bank</h4>${B.slice(-5).reverse().map(s=>`<div class="li"><span class="t">${esc(s.title)}</span></div>`).join('')||'<p class="mu" style="margin:0">Good-but-not-now ideas.</p>'}</div>
+<div class="wk" style="background:var(--panel2)" ${r()}><h4>Let go</h4><b style="font:600 40px Fraunces,serif">${G.length}</b><p class="mu" style="margin:0">screenshots you don’t need to think about again.</p></div></div></div>`}
+async function thumb(file){try{const bm=await createImageBitmap(file);const w=120,h=Math.round(bm.height/bm.width*w);const c=document.createElement('canvas');c.width=w;c.height=Math.min(h,260);c.getContext('2d').drawImage(bm,0,0,w,h);return c.toDataURL('image/jpeg',.65)}catch(e){return ''}}
+async function addFiles(fl){for(const f of [...fl].filter(f=>f.type.startsWith('image/')).slice(0,30))queue.push({id:uid(),file:f,th:await thumb(f)});go()}
+async function sortAll(){if(!sample){toast('Claude is available when you open this on claude.ai.');return}if(S.busy)return;let lim={};try{lim=await sample.limits()}catch(e){}
+S.busy=true;go();const today=T0.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+for(const q of [...queue]){q.busy=true;const el=document.querySelector(`[data-q="${q.id}"]`);el?.classList.add('busy');
+const pr=`${VOICE}\n\nToday is ${today}. Sort this ${q.text?'note':'screenshot'} for his content planning. Reply with JSON only: {"bucket":"week"|"bank"|"letgo","title":"short title, max 8 words","kind":"Reel idea"|"Carousel idea"|"Verse"|"Sermon note"|"Comment to reply"|"Trend"|"Other","day":"suggested weekday to post if bucket is week, else empty","note":"one sentence why"}. week = usable for a post in the next 7 days; bank = good idea for later; letgo = not useful for his content.${q.text?`\n\nNOTE: ${q.text}`:''}`;
+try{const opts={modelTier:'quick'};if(q.file&&lim.images)opts.images=[q.file];const v=await sample.json(pr,opts);const b=BK[v?.bucket]?v.bucket:'bank';
+await fly(el,b);const id=uid();put('saves',id,{b,title:String(v?.title||'Untitled save').slice(0,90),kind:String(v?.kind||'Other').slice(0,30),day:String(v?.day||'').slice(0,12),note:String(v?.note||'').slice(0,200),th:q.th||'',at:Date.now()},true);
+queue=queue.filter(x=>x.id!=q.id)}catch(e){q.busy=false;el?.classList.remove('busy');if(e?.code=='not_granted'){sample=null;break}toast(e?.code=='rate_limited'?'Claude is busy — paused. Try again in a minute.':'Couldn’t sort one screenshot. It’s still in the roll.');if(e?.code=='rate_limited')break}
+if(cur()=='sort')go()}S.busy=false;go()}
+function fly(el,b){return new Promise(res=>{const to=document.getElementById('fold-'+b);if(!el||!to||matchMedia('(prefers-reduced-motion: reduce)').matches){res();return}
+const a=el.getBoundingClientRect(),z=to.getBoundingClientRect(),f=document.createElement('div');f.className='fly';f.style.cssText+=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;background-image:${el.style.backgroundImage}`;document.body.appendChild(f);el.style.visibility='hidden';
+requestAnimationFrame(()=>{f.style.transform=`translate(${z.left+z.width/2-a.left-a.width/2}px,${z.top+z.height/2-a.top-a.height/2}px) scale(.25) rotate(-8deg)`;f.style.opacity='.2'});
+setTimeout(()=>{f.remove();to.classList.remove('pulse');void to.offsetWidth;to.classList.add('pulse');res()},720)})}
+
+/* library + competitors */
+function ideas(){main.innerHTML=`<div class="view"><div class="head"><div><h1>Format library</h1><p class="sub">Formats that work for faith creators. Tap a hook to start a post from it.</p></div></div><div class="grid three">${IDEAS.map((i,ix)=>`<div class="card idea"><div class="row-btns" style="margin-bottom:10px">${i.pl.map(ptag).join('')}<span class="tag">${i.pil}</span></div><h3>${i.n}</h3><p>${i.what}</p><p><b style="color:var(--ink);font-weight:600">Why it works:</b> ${i.why}</p><ul style="list-style:none;padding:0">${i.hooks.map((h,j)=>`<li><button class="btn sm" style="white-space:normal;text-align:left;padding:6px 10px;width:100%" data-hook="${ix}:${j}">${esc(h)}</button></li>`).join('')}</ul></div>`).join('')}</div></div>`}
+function competitors(){const L2=[...comps].sort((a,b)=>(num(b.f)||0)-(num(a.f)||0)),fm=Math.max(1,...L2.map(c=>num(c.f)||0));
+main.innerHTML=`<div class="view"><div class="head"><div><h1>Competitors</h1><p class="sub">${comps.length} creators tracked · public numbers, edit any time</p></div><button class="btn pri" data-cadd="1">+ Add</button></div>
+<div class="card" style="margin-bottom:14px"><h2>Instagram followers</h2>${L2.filter(c=>num(c.f)).map(c=>`<div class="row" style="grid-template-columns:150px minmax(0,1fr) 64px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</span><div class="bar" style="height:14px"><i style="width:${c.f/fm*100}%;background:var(--gold)"></i></div><span style="text-align:right">${k(c.f)}</span></div>`).join('')||'<div class="empty">No follower counts yet</div>'}</div>
+<div class="card">${L2.length?`<table class="stack"><thead><tr><th>Creator</th><th class="r">IG followers</th><th class="r">YouTube subs</th><th class="r">Engagement</th><th>Focus</th><th></th></tr></thead><tbody>${L2.map(x=>`<tr><td><b>${esc(x.name)}</b><div class="mu">${esc(x.h||'')}</div></td><td class="r">${k(x.f)}</td><td class="r">${k(x.yt)}</td><td class="r">${num(x.e)!=null?esc(x.e)+'%':'—'}</td><td class="mu">${esc(x.n||'—')}</td><td class="r"><button class="btn sm" data-ced="${esc(x.id)}">Edit</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No creators yet.</div>'}</div></div>`}
+
+function trendsView(){const A=[...trends].sort((a,b)=>(a.rank||99)-(b.rank||99)),at=Math.max(0,...trends.map(t=>+t.at||0));const grp=[['Topic','Topics and moments'],['Format','Formats working now'],['Audio','Sounds and music']];
+main.innerHTML=`<div class="view"><div class="head"><div><h1>What’s trending</h1><p class="sub">${at?'Researched by Claude on '+new Date(at).toLocaleDateString('en-US',{month:'long',day:'numeric'})+' from the web, with an angle for each one that fits your content.':'Nothing researched yet.'} To refresh, ask Claude in chat: “refresh my trends.”</p></div></div>
+${A.length?grp.map(([g,l])=>{const G=A.filter(t=>(t.kind||'Topic')==g);return G.length?`<h2 style="margin-top:8px">${l}</h2><div class="grid three" style="margin-bottom:18px">${G.map((t,i)=>`<div class="card rise" style="--i:${i}"><div class="row-btns" style="margin-bottom:8px"><span class="tag">${esc(t.kind||'Topic')}</span>${t.when?`<span class="tag">${esc(t.when)}</span>`:''}</div><h3 style="margin:0 0 6px;font:600 20px/1.2 Fraunces,serif">${esc(t.title)}</h3><p class="mu" style="font-size:15px;margin:0 0 10px">${esc(t.why||'')}</p>${t.angle?`<p style="margin:0 0 12px;font-size:15px"><b>For you:</b> ${esc(t.angle)}</p>`:''}<div class="row-btns">${g!='Audio'?`<button class="btn sm" data-tidea="${esc(t.id)}">+ Add to ideas</button>`:''}${safeUrl(t.src)?`<a class="btn sm" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)" href="${safeUrl(t.src)}" target="_blank" rel="noopener">Source${t.srcName?': '+esc(t.srcName):''}</a>`:''}</div></div>`).join('')}</div>`:''}).join('')+'<p class="mu">Sounds: search the title in Instagram’s audio library before you post — availability varies by account.</p>':'<div class="card"><div class="empty">Ask Claude in chat to research what’s trending for faith creators, and the results land here.</div></div>'}</div>`}
+async function coach(){if(!sample){toast('Claude is available when you open this on claude.ai.');return}if(coachBusy)return;coachBusy=true;coachTxt='';go();
+const E=evo().slice(-30),C=content().slice(0,8),best=[...L.best].sort((a,b)=>b[1]-a[1])[0];
+const data=`Last 30 days Instagram: ${sum(E,'v')} views, ${sum(E,'n')} posts, followers ${E.at(-1)?.f} (gained ${sum(E,'g')}, lost ${sum(E,'l')}).\nRecent posts (views/reach/interactions):\n${C.map(c=>`- ${c.d} ${c.kind} "${c.t}": ${c.views}/${c.reach}/${c.inter}`).join('\n')}\nBest time: ${DAYL[best[0]-1]} ${hr(best[2])}.\nComing up: ${upcoming(6).map(u=>u.d+' '+u.t).join('; ')||'nothing'}.\nIdeas in planner: ${posts.filter(p=>stg(p)==0).map(p=>p.t).slice(0,8).join('; ')||'none'}.\nTrends researched: ${trends.map(t=>t.title).slice(0,6).join('; ')||'none'}.`;
+try{const r=await sample(`${VOICE}\n\n${data}\n\nYou are his growth coach. In under 170 words: 1) one sentence on what the numbers say, 2) the next 3 posts he should make this week — for each: day, format, a scroll-stopping hook, and why it should grow the account. Plain text, short lines, no markdown symbols.`,{modelTier:'default',onText:({text})=>{coachTxt=text;const el=$('coach');if(el)el.textContent=text}});coachTxt=r.text}
+catch(e){toast(e?.code=='rate_limited'?'Claude is busy — try again in a minute.':'Claude couldn’t answer. Try again.')}coachBusy=false;go()}
+const V={overview,posts:postsView,calendar,studio,sort:sorter,trends:trendsView,ideas,competitors,'plan-idea':()=>plan('plan-idea'),'plan-script':()=>plan('plan-script'),'plan-film':()=>plan('plan-film'),'plan-edit':()=>plan('plan-edit')};
+const ALIAS={home:'overview',analytics:'overview',instagram:'calendar',youtube:'calendar'};
+const cur=()=>{const h=location.hash.slice(1);return V[h]?h:ALIAS[h]||'overview'};
+function go(){const v=cur();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));if(ro){ro.disconnect();ro=null}V[v]();
+document.querySelectorAll('[data-c]').forEach(s=>{const n=posts.filter(x=>stg(x)==+s.dataset.c).length;s.textContent=n||''});
+const nx=upcoming(1)[0],nxEl=document.getElementById('next');nxEl.innerHTML=nx?`<small>Up next</small><b>${esc(nx.t)}</b><small>${fd(pd(nx.d))} · ${nx.k=='mc'?'draft in Metricool':STG[nx.st]}</small>`:'<small>Up next</small><b>Nothing dated yet</b>';
+if(profile.name)document.getElementById('meav').textContent=String(profile.name)[0].toUpperCase();
+const lv=document.getElementById('live');lv.classList.toggle('on',L.live);lv.lastElementChild.textContent=L.live?`Live from Metricool${L.at?' · updated '+new Date(L.at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):''}`:L.err?'Metricool didn’t answer — showing the Dec 1 snapshot':'Metricool snapshot from Dec 1 · live numbers load on claude.ai';
+document.getElementById('today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}
+
+/* modals */
+const ov=document.getElementById('ov'),form=document.getElementById('form');let onSub=null;const $=id=>document.getElementById(id);
+function modal(html,sub){form.innerHTML=html;onSub=sub;ov.classList.add('on');form.querySelector('input,select,textarea')?.focus()}
+const close=()=>{ov.classList.remove('on');onSub=null};
+ov.addEventListener('click',e=>{if(e.target==ov)close()});document.addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+form.addEventListener('submit',e=>{e.preventDefault();onSub?.()});
+form.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)close();if(b.dataset.rm){const[c,id]=b.dataset.rm.split(':');close();if(c=='posts'&&S.sid==id)S.sid=null;del(c,id)}});
+const opt=(arr,v)=>arr.map(a=>`<option ${a==v?'selected':''}>${esc(a)}</option>`).join('');
+function postForm(x,pre={},after){const o=x?{...x,stage:stg(x)}:{p:'ig',ty:'Reel',t:'',c:'',stage:0,d:'',fdt:'',pil:'',...pre};
+modal(`<h2>${x?'Post details':'New post'}</h2><label for="ftt">Title or hook</label><input id="ftt" required value="${esc(o.t)}" placeholder="e.g. A prayer for the person who's tired">
+<div class="f3"><div><label for="fp">Platform</label><select id="fp"><option value="ig" ${o.p=='ig'?'selected':''}>Instagram</option><option value="yt" ${o.p=='yt'?'selected':''}>YouTube</option></select></div><div><label for="fty">Format</label><select id="fty">${opt(P[o.p].types,o.ty)}</select></div><div><label for="fpl">Pillar</label><select id="fpl"><option value="">—</option>${opt(PIL,o.pil)}</select></div></div>
+<div class="f3"><div><label for="fs">Stage</label><select id="fs">${STG.map((s,i)=>`<option value="${i}" ${o.stage==i?'selected':''}>${s}</option>`).join('')}</select></div><div><label for="fd">Post day</label><input id="fd" type="date" value="${esc(o.d)}"></div><div><label for="ff">Film day</label><input id="ff" type="date" value="${esc(o.fdt)}"></div></div>
+<label for="fc">Notes</label><textarea id="fc" rows="3">${esc(o.c)}</textarea>
+<div class="mft">${x?`<button type="button" class="btn dng" data-rm="posts:${esc(x.id)}">Delete</button>`:''}<button type="button" class="btn" data-x="1">Cancel</button><button class="btn pri">Save</button></div>`,()=>{
+const d={...(x?clean(x):{}),p:$('fp').value,ty:$('fty').value,t:$('ftt').value.trim(),c:$('fc').value.trim(),stage:+$('fs').value,d:$('fd').value,fdt:$('ff').value,pil:$('fpl').value};delete d.s;if(!d.t)return;const id=x?x.id:uid();close();put('posts',id,d);after?.(id)});
+$('fp').onchange=()=>{$('fty').innerHTML=opt(P[$('fp').value].types)}}
+function logForm(){const o={date:iso(T0)};modal(`<h2>Log your YouTube numbers</h2><p class="mu" style="margin:0">From YouTube Studio. Instagram fills in from Metricool.</p><label for="ld">Date</label><input id="ld" type="date" required value="${o.date}"><div class="f2"><div><label for="l3">YouTube subscribers</label><input id="l3" inputmode="numeric"></div><div><label for="l4">YouTube views, last 7 days</label><input id="l4" inputmode="numeric"></div></div><div class="mft"><button type="button" class="btn" data-x="1">Cancel</button><button class="btn pri">Save</button></div>`,()=>{const date=$('ld').value;if(!pd(date))return;const prev=stats.find(s=>s.id==date)||{};close();put('stats',date,{...clean(prev),date,ytS:num($('l3').value),ytV:num($('l4').value)})})}
+function compForm(x){const o=x||{};modal(`<h2>${x?'Edit creator':'Add a creator'}</h2><div class="f2"><div><label for="c1">Name</label><input id="c1" required value="${esc(o.name??'')}"></div><div><label for="c2">Instagram handle</label><input id="c2" value="${esc(o.h??'')}"></div></div><div class="f3"><div><label for="c3">IG followers</label><input id="c3" inputmode="numeric" value="${esc(o.f??'')}"></div><div><label for="c4">YouTube subs</label><input id="c4" inputmode="numeric" value="${esc(o.yt??'')}"></div><div><label for="c5">Engagement %</label><input id="c5" inputmode="decimal" value="${esc(o.e??'')}"></div></div><label for="c6">Focus</label><input id="c6" value="${esc(o.n??'')}">
+<div class="mft">${x?`<button type="button" class="btn dng" data-rm="comps:${esc(x.id)}">Remove</button>`:''}<button type="button" class="btn" data-x="1">Cancel</button><button class="btn pri">Save</button></div>`,()=>{let h=$('c2').value.trim();if(h&&h[0]!='@')h='@'+h;const d={...(x?clean(x):{}),name:$('c1').value.trim(),h,f:num($('c3').value),yt:num($('c4').value),e:num($('c5').value),n:$('c6').value.trim()};if(!d.name)return;close();put('comps',x?x.id:uid(),d)})}
+function profForm(){modal(`<h2>Your settings</h2><label for="p0">First name (for the greeting)</label><input id="p0" value="${esc(profile.name??'')}"><label for="p3">Posting goal per week</label><input id="p3" inputmode="numeric" value="${esc(profile.goal??3)}"><div class="mft"><button type="button" class="btn" data-x="1">Cancel</button><button class="btn pri">Save</button></div>`,async()=>{
+profile={...profile,name:$('p0').value.trim(),goal:num($('p3').value)||3};close();go();if(db)try{await db.doc('settings/profile').set(profile)}catch(e){toast('Couldn’t save. Try again.')}})}
+function nyOffset(dt){try{const p=new Intl.DateTimeFormat('en-US',{timeZone:TZ,timeZoneName:'shortOffset'}).formatToParts(dt).find(x=>x.type=='timeZoneName')?.value||'GMT-5';const m=p.match(/GMT([+-])(\d+)(?::(\d+))?/);return m?`${m[1]}${m[2].padStart(2,'0')}:${(m[3]||'00').padStart(2,'0')}`:'-05:00'}catch(e){return '-05:00'}}
+function sendForm(x){if(!mcp){toast('Sending to Metricool works when you open this page on claude.ai.');return}const o=curFields()||x;if(S.sid==x.id)saveStudio(true);
+const bt=[...L.best].sort((a,b)=>b[1]-a[1])[0];const ty={Reel:'REEL',Carousel:'POST',Photo:'POST',Story:'STORY'}[o.ty]||'REEL';
+modal(`<h2>Send to Metricool as a draft</h2><div class="safe"><b>Draft only.</b> This puts the post in your Metricool planner as a draft with auto-publish off. Nothing goes to Instagram until you open Metricool and publish it yourself.</div>
+<div class="f3"><div><label for="md">Date</label><input id="md" type="date" required value="${esc(o.d||iso(add(T0,1)))}"></div><div><label for="mt">Time (ET)</label><input id="mt" type="time" required value="${String(bt?.[2]??13).padStart(2,'0')}:00"></div><div><label for="my">Type</label><select id="my">${['REEL','POST','STORY'].map(t=>`<option ${t==ty?'selected':''}>${t}</option>`).join('')}</select></div></div>
+<label for="mm">Video or image link</label><input id="mm" type="url" required placeholder="https://drive.google.com/… or a Dropbox link" value="${esc(o.media||'')}"><p class="mu" style="margin:4px 0 0">Instagram needs media. Paste a public Google Drive or Dropbox link; Metricool uploads it.</p>
+<label for="mc">Caption</label><textarea id="mc" rows="7">${esc(o.cap||'')}</textarea>
+<label for="mu">Music (Reels, optional)</label><input id="mu" value="${esc(o.music||'')}" placeholder="Song title and artist"><p class="mu" style="margin:4px 0 0">Metricool matches it in Instagram’s library. If it can’t find exactly one match, the draft isn’t created — clear this field and add the sound in Metricool instead.</p>
+<div class="mft"><button type="button" class="btn" data-x="1">Cancel</button><button class="btn gold" id="mgo">Create draft</button></div>`,async()=>{
+const d=$('md').value,t=$('mt').value,media=$('mm').value.trim(),text=$('mc').value;if(!pd(d)||!t)return;if(!/^https:\/\//.test(media)){toast('Add an https link to the video or image.');return}
+const dt=new Date(`${d}T${t}:00`);if(dt<new Date()){toast('Pick a date and time in the future.');return}
+const tp=$('my').value,info={autoPublish:false,draft:true,text,media:[media],providers:[{network:'instagram'}],publicationDate:{dateTime:`${d}T${t}:00`,timezone:TZ},firstCommentText:'',shortener:false,smartLinkData:{ids:[]},descendants:[],hasNotReadNotes:false,mediaAltText:[],instagramData:{type:tp,showReelOnFeed:true,isAiGenerated:false}};const mu=$('mu').value.trim();if(mu&&tp=='REEL')info.instagramData.audioConfiguration={audioId:mu};
+const b=$('mgo');b.disabled=true;b.textContent='Creating draft…';
+try{const r=await mcp.callTool(SV,'createScheduledPost',{blogId:BRAND,date:`${d}T${t}:00${nyOffset(dt)}`,info:JSON.stringify(info)});const pl=pay(r);const url=JSON.stringify(pl||'').match(/https:\/\/[^"\\\s]*metricool[^"\\\s]*/)?.[0]||'';
+close();put('posts',x.id,{...clean(posts.find(p=>p.id==x.id)||x),cap:text,media,d,stage:4,mc:{at:Date.now(),url}});L.sched.push({d,tm:t,t:first(text)||x.t});toast('Draft created in Metricool. Publish it there when you’re ready.')}
+catch(e){b.disabled=false;b.textContent='Create draft';toast(e?.message?String(e.message).slice(0,160):'Metricool didn’t accept it. Check the link and try again.')}})}
+
+/* events */
+document.getElementById('me').onclick=profForm;
+main.addEventListener('change',e=>{if(e.target.id=='pf'){S.pf=e.target.value;go()}if(e.target.id=='sf'){S.sf=e.target.value;go()}});
+main.addEventListener('submit',e=>{if(e.target.id=='ask'){e.preventDefault();const q=$('askq').value.trim();if(q)ai('ask',q)}});
+main.addEventListener('click',async e=>{const b=e.target.closest('button,[data-open]');if(!b)return;const d=b.dataset;
+if(d.rng){S.rng=+d.rng;go()}else if(d.log)logForm();else if(d.me)profForm();
+else if(d.new)postForm(null,{stage:+(d.st||0)},d.go=='studio'?id=>{S.sid=id;S.step=0;go()}:null);
+else if(d.newday)postForm(null,{d:d.newday,stage:1});
+else if(d.ed){const x=posts.find(p=>p.id==d.ed);if(x)postForm(x)}
+else if(d.mv){const x=posts.find(p=>p.id==d.mv);if(!x)return;const s=Math.max(0,Math.min(5,stg(x)+ +d.dir));const n={...clean(x),stage:s};delete n.s;put('posts',x.id,n)}
+else if(d.studio!=null){S.sid=d.studio||null;S.step=0;S.resp='';if(cur()!='studio')location.hash='studio';else go()}
+else if(d.step){saveStudio(true);S.step=+d.step;S.resp='';go()}
+else if(d.savex)saveStudio();else if(d.tab){S.tab=d.tab;go()}
+else if(d.ai)ai(d.ai);else if(d.stop){ctl?.abort()}
+else if(d.hk!=null){const l=b.textContent;const x=curFields();if(!x)return;const kd=S.respKind;
+if(kd=='music'){x.music=l.split('·')[0].trim();put('posts',x.id,clean(x),true);toast('Music saved — it’s pre-filled when you send the draft');return}
+if(kd=='thumbtext'){x.thumb=l;put('posts',x.id,clean(x),true);S.step=5;S.resp='';go();return}
+x.hook=l;put('posts',x.id,clean(x),true);S.step=1;S.resp='';toast('Hook saved');go()}
+else if(d.dl)dlThumb();
+else if(d.coach)coach();
+else if(d.tidea){const t=trends.find(x=>x.id==d.tidea);if(t){put('posts',uid(),{p:'ig',ty:t.format||'Reel',t:t.title,c:(t.angle||'')+(t.why?'\n\nWhy now: '+t.why:''),stage:0,d:'',pil:''});toast('Added to Ideas')}}
+else if(d.ins){const fx=$('fx')||$('bn');if(!fx)return;fx.value=d.ins=='replace'?S.resp:(fx.value?fx.value+'\n\n':'')+S.resp;saveStudio(true);toast('Added — saved')}
+else if(d.copy){try{await navigator.clipboard.writeText(S.resp);toast('Copied')}catch(e){toast('Copy didn’t work here — select the text instead.')}}
+else if(d.send){const x=posts.find(p=>p.id==d.send);if(x)sendForm(x)}
+else if(d.mc)toast('This is a draft in Metricool. Open Metricool to edit or publish it.');
+else if(d.cv){S.cv=d.cv;go()}else if(d.cm){S.calM=d.cm=='0'?new Date(T0.getFullYear(),T0.getMonth(),1):new Date(S.calM.getFullYear(),S.calM.getMonth()+ +d.cm,1);go()}
+else if(d.hook){const[i,j]=d.hook.split(':').map(Number),I=IDEAS[i],p=I.pl[0];postForm(null,{p,ty:I.ty[p],pil:I.pil,t:I.hooks[j],c:I.n+' — '+I.what,stage:0})}
+else if(d.promote){const s=saves.find(x=>x.id==d.promote);if(!s)return;put('posts',uid(),{p:'ig',ty:/carousel/i.test(s.kind)?'Carousel':'Reel',t:s.title,c:s.note||'',stage:+(d.st||0),d:'',pil:''});del('saves',s.id);toast('Added to your planner')}
+else if(d.unsave)del('saves',d.unsave);else if(d.clear){for(const s of saves.filter(x=>x.b=='letgo'))del('saves',s.id)}
+else if(d.sortgo)sortAll();else if(d.addnotes){const t=$('notes').value.split('\n').map(s=>s.trim()).filter(Boolean);t.forEach(x=>queue.push({id:uid(),text:x,th:''}));go()}
+else if(d.cadd)compForm();else if(d.ced){const x=comps.find(c=>c.id==d.ced);if(x)compForm(x)}});
+window.addEventListener('hashchange',()=>{if(cur()!='studio')S.resp='';go()});go();
+
+/* live connections */
+const pay=r=>{let p=r?.payload??r;if(typeof p=='string')try{p=JSON.parse(p)}catch(e){}if(p?.content?.[0]?.text)try{p=JSON.parse(p.content[0].text)}catch(e){}if(p?.structuredContent)p=p.structuredContent;return p};
+const stamp=d=>`${iso(d)}T00:00:00${nyOffset(d)}`,stampE=d=>`${iso(d)}T23:59:59${nyOffset(d)}`;
+function watch(tool,input,fn){try{mcp.watchTool(SV,tool,input,ev=>{if(ev?.type=='data'){const p=pay(ev.result);if(p){try{fn(p)}catch(e){}L.live=true;L.at=ev.result?.cache?.storedAt||Date.now();L.err='';go()}}else if(ev?.type=='error'){L.err=ev.error?.code||'error';go()}})}catch(e){L.err='error';go()}}
+(async()=>{try{sample=await window.claude?.use?.('sample')}catch(e){sample=null}if(sample&&(cur()=='studio'||cur()=='sort'))go()})();
+(async()=>{try{mcp=await window.claude?.use?.('mcp')}catch(e){mcp=null}if(!mcp){go();return}const y=add(T0,-1);
+watch('getAnalyticsDataByMetrics',{brandId:BRAND,from:stamp(add(T0,-60)),to:stampE(y),metrics:['IGEV01','IGEV05','IGEV06','IGEV37','IGEV38','IGEV43','IGEV44']},p=>{if(Array.isArray(p?.rows)&&p.rows.length)L.evo=p.rows});
+watch('getAnalyticsDataByMetrics',{brandId:BRAND,from:stamp(add(T0,-90)),to:stampE(T0),metrics:['IGRE02','IGRE03','IGRE06','IGRE23','IGRE11','IGRE09','IGRE08']},p=>{if(Array.isArray(p?.rows))L.reels=p.rows});
+watch('getAnalyticsDataByMetrics',{brandId:BRAND,from:stamp(add(T0,-90)),to:stampE(T0),metrics:['IGPO02','IGPO03','IGPO06','IGPO28','IGPO14','IGPO12']},p=>{if(Array.isArray(p?.rows))L.feed=p.rows});
+watch('getScheduledPosts',{brandId:BRAND,fromDate:stamp(add(T0,-7)),toDate:stampE(add(T0,90)),timezone:TZ},p=>{if(Array.isArray(p?.data))L.sched=p.data.map(m=>({d:String(m.publicationDate?.dateTime||'').slice(0,10),tm:String(m.publicationDate?.dateTime||'').slice(11,16),t:first(m.text)})).filter(m=>m.d)});
+watch('getBestTimeToPostByNetwork',{brandId:BRAND,fromDate:stamp(T0),toDate:stampE(add(T0,6)),timezone:TZ,socialNetwork:'instagram'},p=>{if(Array.isArray(p?.data)&&p.data.length)L.best=p.data.map(d=>{const t=[...(d.bestTimesByHour||[])].sort((a,b)=>b.value-a.value)[0]||{};return[+d.dayOfWeek,+t.value||0,+t.hourOfDay||0]}).filter(b=>b[0]>=1&&b[0]<=7).sort((a,b)=>a[0]-b[0])})})();
+(async()=>{let timer=setTimeout(()=>banner('Still loading your saved content…'),10000);try{db=await window.claude?.use?.('db')}catch(e){db=null}
+if(!db){clearTimeout(timer);banner('Saving is off in this view. Open the dashboard on claude.ai while signed in to keep your changes.');return}
+const fail=e=>{clearTimeout(timer);banner(e?.code=='revoked'?'Saving was turned off for this view.':'Couldn’t reach your saved content. Changes may not be kept.')};
+const sub=(c,fn)=>db.collection(c).onSnapshot(s=>{fn(s.docs.map(x=>({...x.data(),id:x.id})));if(!s.metadata.fromCache){clearTimeout(timer);banner('')}if(!(S.busy&&cur()=='sort'))go()},fail);
+sub('posts',a=>posts=a);sub('comps',a=>comps=a);sub('stats',a=>stats=a);sub('saves',a=>saves=a);sub('trends',a=>trends=a);
+db.doc('settings/profile').onSnapshot(s=>{profile=s.exists?{...s.data()}:{};go()},fail)})();
+}
+</script>
+</body>
+</html>
