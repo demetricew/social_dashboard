@@ -10,15 +10,15 @@
 /* VOICE: a calm studio command center for a faith creator — warm, numbers first, nothing shouty.
    IDEA: the creator's desk: a ledger of numbers, a wall calendar, a script pad, a tray of sorted screenshots.
    PICTURE: the working app — insight band, KPI tiles, views chart, calendar grid, sorter that files screenshots into folders.
-   COLOUR and TYPE: asked-for gold and blue — deep navy sidebar, gold accent, pale gold and sky tiles on ivory; Fraunces titles, Geist text.
-   LAYOUT: navy sidebar on wide screens, scrolling tab row on phones; one view at a time. */
+   COLOUR and TYPE: asked-for white and gold — white sidebar and panels, deep gold for actions, pale gold tiles; Fraunces titles, Geist text.
+   LAYOUT: white sidebar on wide screens, scrolling tab row on phones; one view at a time. */
 :root{color-scheme:light dark;
---bg:light-dark(#f7f4ec,#0c1324);--panel:light-dark(#fffdf8,#141d33);--panel2:light-dark(#f3eee2,#1a2541);--line:light-dark(#e6dfcd,#26334f);
---ink:light-dark(#15203a,#eef0f6);--mute:light-dark(#5f6982,#9ba6c1);
---navy:#14223f;--navy2:#1c2d52;--sink:#f1ead6;--smute:#a3aecb;
---gold:#c9a13b;--goldk:light-dark(#8a6a16,#e3c26a);--gt:light-dark(#f3e6bd,#3b3218);--bt:light-dark(#dbe6f6,#1b2d50);--bt2:light-dark(#c3d5ef,#22396a);--st:light-dark(#efe7d3,#2b2a28);
---blue:light-dark(#2a59ad,#7ea4e8);--ig:light-dark(#2a59ad,#7ea4e8);--yt:light-dark(#b8862a,#e3c26a);
---c0:#9aa3b8;--c1:#c9a13b;--c2:light-dark(#2a59ad,#7ea4e8);--c3:light-dark(#7fa0d8,#a9c1ec);--c4:light-dark(#9b7420,#e8c56c);--c5:light-dark(#14223f,#dfe6f5);
+--bg:light-dark(#fbfaf6,#12100b);--panel:light-dark(#ffffff,#1b1810);--panel2:light-dark(#f8f3e7,#241f14);--line:light-dark(#ece4d0,#3a3222);
+--ink:light-dark(#221b0d,#f4efe2);--mute:light-dark(#6f6655,#b3a88f);
+--navy:#876512;--navy2:light-dark(#f8f3e7,#241f14);--side:light-dark(#ffffff,#16130c);--sink:var(--ink);--smute:var(--mute);--onGold:#2b2108;
+--gold:#c9a13b;--goldk:light-dark(#876512,#e3c26a);--gt:light-dark(#f5e9c4,#3b3218);--bt:light-dark(#faf4e4,#262013);--bt2:light-dark(#efe1b9,#3a311a);--st:light-dark(#f3efe6,#2b2a28);
+--blue:light-dark(#876512,#e3c26a);--ig:light-dark(#876512,#e3c26a);--yt:light-dark(#6b5a3a,#cdbf9e);
+--c0:#b5ad9c;--c1:#c9a13b;--c2:light-dark(#8c7a52,#c9b98f);--c3:light-dark(#d8c48a,#a8915a);--c4:light-dark(#876512,#e8c56c);--c5:light-dark(#221b0d,#f4efe2);
 --up:light-dark(#2f7a4f,#7fd1a0);--down:light-dark(#b0413e,#ff8f86)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -27,16 +27,16 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 a{color:var(--blue)}
 .app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
-nav{background:var(--navy);color:var(--sink);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+nav{background:var(--side);border-right:1px solid var(--line);color:var(--sink);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
 .me{display:flex;gap:10px;align-items:center;padding:6px 8px 16px;border:0;background:none;text-align:left;width:100%;color:inherit}
-.av{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:600;flex:none}
+.av{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--onGold);display:grid;place-items:center;font-weight:600;flex:none}
 .me b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.me small{color:var(--smute);font-size:13px}
 .ng{color:var(--smute);font-size:13px;padding:14px 10px 4px}
 nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:var(--sink);text-decoration:none;font-size:15px;min-height:40px}
-nav a:hover{background:var(--navy2)}nav a.on{background:var(--gold);color:var(--navy);font-weight:600}
-nav a.nav2{padding-left:26px}.cnt:empty{display:none}nav a .cnt{margin-left:auto;font-size:12px;background:#ffffff1f;border-radius:20px;padding:1px 8px}nav a.on .cnt{background:#14223f22}
+nav a:hover{background:var(--navy2)}nav a.on{background:var(--gold);color:var(--onGold);font-weight:600}
+nav a.nav2{padding-left:26px}.cnt:empty{display:none}nav a .cnt{margin-left:auto;font-size:12px;background:var(--panel2);border-radius:20px;padding:1px 8px}nav a.on .cnt{background:#0000001a}
 nav svg{width:17px;height:17px;flex:none}
-.next{margin-top:auto;background:var(--gt);color:light-dark(#15203a,#f1ead6);border-radius:12px;padding:12px;font-size:14px}
+.next{margin-top:auto;background:var(--gt);color:var(--ink);border-radius:12px;padding:12px;font-size:14px}
 .next small{display:block;color:light-dark(#7a6a3e,#d8c48a);font-size:13px}.next b{display:block;margin:4px 0;line-height:1.3}
 main{padding:clamp(18px,3vw,36px);max-width:1260px;width:100%}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;color:var(--mute);font-size:13px}
@@ -49,16 +49,16 @@ h2{font-size:16px;margin:0 0 12px;font-weight:600}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:0 14px;min-height:44px;font-size:15px;white-space:nowrap}
 .btn:hover{border-color:var(--gold)}.btn.sm{min-height:36px;font-size:14px;padding:0 10px}
 .btn.pri{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:500}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#14223f;font-weight:600}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--onGold);font-weight:600}
 .btn.dng{color:var(--down)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px;background:var(--panel);flex-wrap:wrap}
 .seg button{border:0;background:none;border-radius:8px;padding:0 12px;min-height:38px;color:var(--mute);font-size:14px;display:inline-flex;align-items:center;gap:6px}
 .seg button.on{background:var(--navy);color:#fff}
 .grid{display:grid;gap:14px}.k4{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.band{background:var(--navy);color:#fff;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.band .ic{width:40px;height:40px;border-radius:10px;background:var(--gold);color:var(--navy);display:grid;place-items:center;flex:none}
-.band b{font-size:17px}.band p{margin:2px 0 0;color:#c9d2e8;font-size:14px}
+.band{background:linear-gradient(135deg,#7a5a0e,#b08624);color:#fff;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.band .ic{width:40px;height:40px;border-radius:10px;background:#fff;color:#876512;display:grid;place-items:center;flex:none}
+.band b{font-size:17px}.band p{margin:2px 0 0;color:#fbf1d6;font-size:14px}
 .tile{border-radius:16px;padding:16px 18px;border:0}.tile .lab{font-size:14px;color:light-dark(#3c4660,#c9d0e2)}
 .tile .val{font:600 clamp(28px,3.4vw,38px)/1.1 Fraunces,Georgia,serif;margin:8px 0 4px;white-space:nowrap}
 .tile .mu{color:light-dark(#4c5672,#b5bed6)}
@@ -83,8 +83,21 @@ h2{font-size:16px;margin:0 0 12px;font-weight:600}
 .cal .c:nth-child(7n){border-right:0}.cal .c.out{background:var(--panel2)}.cal .c.out .n{opacity:.5}
 .cal .n{font-size:13px;color:var(--mute);width:24px;height:24px;display:grid;place-items:center;border-radius:50%;border:0;background:none;padding:0}
 .cal .c.today .n{background:var(--navy);color:#fff;font-weight:600}
-.ev{font-size:12.5px;line-height:1.25;padding:4px 6px;border-radius:7px;border:1px solid var(--line);border-left:3px solid;background:var(--panel2);text-align:left;width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ev.film{border-style:dashed;border-left-style:solid;background:none}.ev.pub{opacity:.75}
+.ev{display:block;font-size:12.5px;line-height:1.25;padding:5px 7px;border-radius:8px;border:1px solid transparent;background:var(--evb);color:var(--ink);text-align:left;width:100%;user-select:none;-webkit-user-select:none}
+.ev:hover{border-color:var(--gold)}.ev[data-drag]{cursor:grab}
+.ev .et{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--mute);margin-bottom:2px;white-space:nowrap;overflow:hidden}
+.ev .tx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev.plan{--evb:var(--bt)}.ev.draft{--evb:var(--gt)}.ev.pub{--evb:var(--panel2)}.ev.film{--evb:transparent;border:1px dashed var(--line)}
+.ev.drag{opacity:.3}.ghost{position:fixed;z-index:30;pointer-events:none;margin:0;box-shadow:0 14px 34px #0004;transform:rotate(-3deg) scale(1.04)}
+[data-day].over{background:var(--gt);outline:2px dashed var(--gold);outline-offset:-3px}
+.land{animation:land .45s}@keyframes land{0%{transform:scale(.8)}60%{transform:scale(1.06)}}
+@media(pointer:coarse){.dragtip{display:none}}
+.more{border:0;background:none;color:var(--mute);font-size:12px;text-align:left;padding:0 4px}
+.wkv{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.wkv .c{min-height:380px;border-right:1px solid var(--line);padding:8px;display:flex;flex-direction:column;gap:6px}.wkv .c:last-child{border-right:0}
+.wkv .dh2{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.wkv .c.today .dh2 b{background:var(--navy);color:#fff;border-radius:20px;padding:1px 9px}
+.th.note{font-size:11px;line-height:1.3;color:var(--ink);background:var(--gt)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mute);font-size:13px;margin-top:12px}.legend span{display:inline-flex;align-items:center;gap:6px}
 .board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .col{scroll-snap-align:start;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:220px}
@@ -138,19 +151,20 @@ textarea{resize:vertical;line-height:1.5}
 .fold svg{width:20px;height:16px}
 .fold ul{margin:8px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mute)}.fold li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 0}
 .fold.pulse{animation:pulse .5s}
-.fly{position:fixed;z-index:20;border-radius:9px;background:var(--panel2) center/cover;pointer-events:none;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .7s;box-shadow:0 10px 30px #0003}
+.fly{position:fixed;z-index:20;border-radius:9px;background:var(--panel2) center/cover;pointer-events:none;box-shadow:0 10px 30px #0003;overflow:hidden;font-size:11px;padding:6px}
 .week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
 .wk{border-radius:16px;padding:14px;font-size:14px}.wk h4{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.02em;color:light-dark(#4c5672,#b5bed6)}
-.wk .li{padding:7px 0;border-color:#14223f1a}
-.wk.navy{background:var(--navy);color:#fff}.wk.navy h4{color:var(--gold)}
-.days{display:flex;gap:6px;flex-wrap:wrap}.days div{border-radius:10px;padding:6px 10px;font-size:12px;min-width:76px;background:var(--bt)}.days div b{display:block;font-size:12px}.days .td{background:var(--gold);color:#14223f}
+.wk .li{padding:7px 0;border-color:#0000001a}
+.wk.navy{background:linear-gradient(135deg,#7a5a0e,#b08624);color:#fff}.wk.navy h4{color:#fbf1d6}
+.days{display:flex;gap:6px;flex-wrap:wrap}.days div{border-radius:10px;padding:6px 10px;font-size:12px;min-width:76px;background:var(--bt)}.days div b{display:block;font-size:12px}.days .td{background:var(--gold);color:var(--onGold)}
 @media(prefers-reduced-motion:no-preference){.view{animation:in .3s ease}.rise{animation:rise .5s both;animation-delay:calc(var(--i)*70ms)}
-@keyframes in{from{opacity:0;transform:translateY(6px)}}@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}}@keyframes pulse{50%{transform:scale(1.03)}}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}.enter .ev{animation:drop .45s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:calc(var(--i,0)*22ms)}@keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.9)}}@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}}@keyframes pulse{50%{transform:scale(1.03)}}}
 @media(max-width:1050px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.sorter{grid-template-columns:minmax(0,1fr)}.three,.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}
+@media(max-width:820px){.wkv{grid-template-columns:minmax(0,1fr)}.wkv .c{min-height:0;border-right:0;border-bottom:1px solid var(--line)}.wkv .c:last-child{border-bottom:0}
+.app{grid-template-columns:minmax(0,1fr)}
 nav{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:8px;z-index:5}
 .me,.ng,.next{display:none}nav a{flex:none}nav a.nav2{padding-left:10px}}
-@media(max-width:600px){.three,.week{grid-template-columns:minmax(0,1fr)}.cal .c{min-height:64px;padding:3px}.cal .ev{font-size:0;padding:0;height:6px;border:0;border-radius:3px;background:var(--pc)}.f2,.f3{grid-template-columns:1fr}
+@media(max-width:600px){.three,.week{grid-template-columns:minmax(0,1fr)}.cal .c{min-height:64px;padding:3px}.cal .ev{padding:0;height:6px;border:0;border-radius:3px;background:var(--pc)}.cal .ev>*{display:none}.cal .more{font-size:10px;padding:0}.f2,.f3{grid-template-columns:1fr}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -220,8 +234,8 @@ const IDEAS=[
 {n:'Live prayer',pl:['ig','yt'],ty:{ig:'Live',yt:'Live'},pil:'Pray',what:'A weekly live prayer at a set time. Read requests from the comments by name.',why:'Viewers who go live with you comment and stay, and the replay keeps working after.',hooks:["Prayer tonight at 9pm ET — drop your request below","Live: praying over your finances"]}];
 
 let db=null,mcp=null,sample=null,posts=[],comps=[],stats=[],saves=[],trends=[],profile={},coachTxt='',coachBusy=false;
-const L={evo:SNAP.evo,reels:SNAP.reels,feed:[],best:SNAP.best,sched:SNAP.sched.map(([d,tm,t])=>({d,tm,t})),live:false,at:null,err:''};
-const S={rng:7,calM:new Date(T0.getFullYear(),T0.getMonth(),1),cv:'cal',pf:'all',sf:'all',sid:null,step:2,tab:'Write',resp:'',respKind:'',busy:false,sel:iso(T0)};
+const L={evo:SNAP.evo,reels:SNAP.reels,feed:[],best:SNAP.best,sched:SNAP.sched.map(([d,tm,t])=>({d,tm,t,text:t,id:''})),live:false,at:null,err:''};
+const S={rng:7,calM:new Date(T0.getFullYear(),T0.getMonth(),1),cv:innerWidth<600?'week':'month',calW:monday(T0),pf:'all',sf:'all',sid:null,step:2,tab:'Write',resp:'',respKind:'',busy:false,sel:iso(T0)};
 const main=document.getElementById('main');let ro=null,ctl=null;
 const toastEl=document.getElementById('toast');let tt;
 function toast(m){toastEl.textContent=m;toastEl.style.display='block';clearTimeout(tt);tt=setTimeout(()=>toastEl.style.display='none',3600)}
@@ -283,30 +297,52 @@ area(document.getElementById('ch'),v30.map(x=>x.v||0),v30.map(x=>fd(pd(x.d))),v3
 function postTable(A){return A.length?`<table class="stack"><thead><tr><th>Content</th><th>Format</th><th>Posted</th><th class="r">Views</th><th class="r">Reach</th><th class="r">Engagement</th></tr></thead><tbody>${A.map(c=>`<tr><td>${safeUrl(c.url)?`<a href="${safeUrl(c.url)}" target="_blank" rel="noopener">${esc(c.t)}</a>`:esc(c.t)}</td><td>${esc(c.kind)}</td><td>${fd(pd(c.d))}</td><td class="r">${k(c.views)}</td><td class="r">${k(c.reach)}</td><td class="r">${c.reach?(c.inter/c.reach*100).toFixed(1)+'%':'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No published posts found in Metricool for this period.</div>'}
 function postsView(){const C=content();main.innerHTML=`<div class="view"><div class="head"><div><h1>Posts</h1><p class="sub">${C.length} published on Instagram in the last 90 days, from Metricool</p></div></div><div class="card">${postTable(C)}</div></div>`}
 
-/* calendar items */
-function items(){const out=[];posts.forEach(x=>{const s=stg(x);if(x.d)out.push({k:'post',id:x.id,t:x.t,d:x.d,st:s,p:x.p});if(x.fdt&&s<=2)out.push({k:'film',id:x.id,t:x.t,d:x.fdt,st:2,p:x.p})});
-L.sched.forEach(m=>out.push({k:'mc',t:m.t,d:m.d,tm:m.tm,st:4,p:'ig'}));content().forEach(c=>out.push({k:'pub',t:c.t,d:c.d,st:5,p:'ig',url:c.url}));return out}
-function upcoming(n){return items().filter(x=>x.k!='pub'&&x.d>=iso(T0)).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,n)}
-function counts(){const wk0=iso(monday(T0)),wk1=iso(add(monday(T0),6)),m0=iso(new Date(T0.getFullYear(),T0.getMonth(),1));const I=items();
-return{pipe:posts.filter(x=>stg(x)<4).length,week:I.filter(x=>x.k!='film'&&x.k!='pub'&&x.d>=wk0&&x.d<=wk1).length,film:posts.filter(x=>stg(x)==2).length,
-over:posts.filter(x=>stg(x)<4&&x.d&&x.d<iso(T0)).length,posted:I.filter(x=>(x.k=='pub'||(x.k=='post'&&x.st==5))&&x.d>=m0).length}}
-function calendar(){const c=counts();const I=items().filter(x=>(S.pf=='all'||x.p==S.pf)&&(S.sf=='all'||x.st==+S.sf));
-main.innerHTML=`<div class="view"><div class="head"><div><h1>Content calendar</h1><p class="sub">Plan, film and schedule — your planner, Metricool drafts and published posts in one place</p></div><button class="btn pri" data-new="1">+ New post</button></div>
-<div class="chips"><div class="chip"><b>${c.pipe}</b>In pipeline</div><div class="chip"><b>${c.week}</b>Posting this week</div><div class="chip"><b>${c.film}</b>Ready to film</div><div class="chip ${c.over?'warn':''}"><b>${c.over}</b>Overdue</div><div class="chip"><b>${c.posted}</b>Posted this month</div></div>
-<div class="bar2"><div class="seg">${[['cal','Calendar'],['pipe','Pipeline'],['list','List']].map(([v,l])=>`<button data-cv="${v}" class="${S.cv==v?'on':''}">${l}</button>`).join('')}</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><select id="pf" aria-label="Platform" style="width:auto"><option value="all">All platforms</option><option value="ig" ${S.pf=='ig'?'selected':''}>Instagram</option><option value="yt" ${S.pf=='yt'?'selected':''}>YouTube</option></select><select id="sf" aria-label="Status" style="width:auto"><option value="all">All statuses</option>${STG.map((s,i)=>`<option value="${i}" ${S.sf==String(i)?'selected':''}>${s}</option>`).join('')}</select></div></div>
-${S.cv=='cal'?calGrid(I):S.cv=='pipe'?pipeline():listView(I)}</div>`}
-function evBtn(x){const cls=x.k=='film'?'film':x.k=='pub'?'pub':'';const lab=(x.k=='film'?'🎬 Film: ':'')+(x.k=='mc'?'Draft · ':'')+x.t;
-return `<button class="ev ${cls}" style="--pc:${SC[x.st]};border-left-color:${SC[x.st]}" ${x.id?`data-ed="${esc(x.id)}"`:x.url&&safeUrl(x.url)?`data-open="${safeUrl(x.url)}"`:`data-mc="1"`} title="${esc(lab)}">${esc(lab)}</button>`}
+/* calendar items: one entry per post — a planner post and its Metricool draft are merged */
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().slice(0,28);
+const fmtT=t=>{if(!t)return '';const[h,m]=String(t).split(':').map(Number);return isNaN(h)?'':(h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?'am':'pm')};
+const ICON={ig:'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>',yt:'<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M2 8c0-2 1-3 3-3h14c2 0 3 1 3 3v8c0 2-1 3-3 3H5c-2 0-3-1-3-3z"/><path d="m10 9 5 3-5 3z" fill="var(--panel)"/></svg>'};
+const ST3={plan:['Planning','var(--c2)'],draft:['Draft in Metricool','var(--c1)'],pub:['Published','var(--up)'],film:['Film day','var(--c0)']};
+const st3=x=>x.k=='pub'?'pub':x.k=='film'?'film':(x.k=='mc'||x.mi>=0)?'draft':x.st==5?'pub':'plan';
+function items(){const out=[],used=new Set(),pubUsed=new Set(),C=content();
+posts.forEach(x=>{const s=stg(x);if(x.d){const same=L.sched.map((m,i)=>[m,i]).filter(([m,i])=>m.d==x.d&&!used.has(i));
+  const hit=same.find(([m])=>(x.mc?.id&&m.id&&m.id==x.mc.id)||(x.cap&&norm(first(x.cap))==norm(m.t))||norm(m.t)==norm(x.t))||(x.mc&&same.length==1?same[0]:null);
+  const mi=hit?hit[1]:-1;if(mi>=0)used.add(mi);
+  const pi=s>=4?C.findIndex((c,j)=>!pubUsed.has(j)&&c.d==x.d&&(norm(c.t)==norm(x.t)||(x.cap&&norm(c.t)==norm(first(x.cap))))):-1;if(pi>=0)pubUsed.add(pi);
+  out.push({k:'post',id:x.id,t:x.t,d:x.d,tm:x.tm||(mi>=0?L.sched[mi].tm:''),st:pi>=0?5:s,p:x.p,mi:pi>=0?-1:mi,url:pi>=0?C[pi].url:''})}
+ if(x.fdt&&s<=2)out.push({k:'film',id:x.id,t:x.t,d:x.fdt,st:2,p:x.p,mi:-1})});
+L.sched.forEach((m,i)=>{if(!used.has(i))out.push({k:'mc',mi:i,t:m.t,d:m.d,tm:m.tm,st:4,p:'ig'})});
+C.forEach((c,j)=>{if(!pubUsed.has(j))out.push({k:'pub',t:c.t,d:c.d,st:5,p:'ig',url:c.url,views:c.views,mi:-1})});return out}
+function upcoming(n){return items().filter(x=>x.k!='pub'&&x.st<5&&x.d>=iso(T0)).sort((a,b)=>a.d.localeCompare(b.d)||(a.tm||'').localeCompare(b.tm||'')).slice(0,n)}
+function calTitle(){if(S.cv=='week'){const a=S.calW,b=add(a,6);return `${fd(a)} – ${a.getMonth()==b.getMonth()?b.getDate():fd(b)}, ${b.getFullYear()}`}return S.calM.toLocaleDateString('en-US',{month:'long',year:'numeric'})}
+let evI=0;function calendar(){evI=0;const ck=[S.cv,S.pf,iso(S.calM),iso(S.calW)].join();const enter=ck!=S.ck;S.ck=ck;const I=items().filter(x=>S.pf=='all'||x.p==S.pf).sort((a,b)=>(a.tm||'99').localeCompare(b.tm||'99'));
+main.innerHTML=`<div class="view"><div class="head"><div><h1>Calendar</h1><p class="sub">Everything going out, one card per post. <span class="dragtip">${S.cv=='list'?'':'Drag a planned post to another day to move it.'}</span></p></div><button class="btn pri" data-new="1">+ New post</button></div>
+<div class="bar2"><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${S.cv=='list'?'':`<button class="btn sm" data-cm="-1" aria-label="Previous">‹</button><b style="font:600 20px Fraunces,serif;min-width:150px;text-align:center">${calTitle()}</b><button class="btn sm" data-cm="1" aria-label="Next">›</button><button class="btn sm" data-cm="0">Today</button>`}</span>
+<span style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg">${[['all','All'],['ig','Instagram'],['yt','YouTube']].map(([v,l])=>`<button data-pf="${v}" class="${S.pf==v?'on':''}">${l}</button>`).join('')}</div><div class="seg">${[['month','Month'],['week','Week'],['list','List']].map(([v,l])=>`<button data-cv="${v}" class="${S.cv==v?'on':''}">${l}</button>`).join('')}</div></span></div>
+<div class="${enter?'enter':''}">${S.cv=='list'?listView(I):S.cv=='week'?weekGrid(I):calGrid(I)}</div>
+<div class="legend">${Object.values(ST3).map(([l,c])=>`<span><i class="dot" style="background:${c}"></i>${l}</span>`).join('')}</div></div>`}
+function evBtn(x){const s=st3(x),[sl,sc]=ST3[s],drag=(x.k=='post'&&s=='plan')||x.k=='film';
+const at=x.k=='pub'||(s=='pub'&&!x.id)?(safeUrl(x.url)?`data-open="${safeUrl(x.url)}"`:''):x.id?`data-ed="${esc(x.id)}"`:`data-mcv="${x.mi}"`;
+const top=x.k=='film'?'🎬 Film':`${ICON[x.p]||''}${x.tm?' '+fmtT(x.tm):''}${s=='pub'&&x.views!=null?' · '+k(x.views)+' views':''}`;
+return `<button class="ev ${s}" style="--pc:${sc};--i:${Math.min(evI++,40)}" ${at} ${drag?`data-drag="${x.k}:${esc(x.id)}"`:''} title="${esc(sl+': '+x.t)}"><span class="et">${top}<i class="dot" style="background:${sc};margin-left:auto" aria-hidden="true"></i></span><span class="tx">${esc(x.t)}</span></button>`}
 function calGrid(I){const m=S.calM,st=monday(m),cells=[...Array(42)].map((_,i)=>add(st,i));
-return `<div class="bar2"><span style="display:flex;gap:8px;align-items:center"><button class="btn sm" data-cm="-1" aria-label="Previous month">‹</button><b style="font:600 20px Fraunces,serif;min-width:150px;text-align:center">${m.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button class="btn sm" data-cm="1" aria-label="Next month">›</button></span><button class="btn sm" data-cm="0">Today</button></div>
-<div class="cal">${DAYS.map(d=>`<div class="dh">${d}</div>`).join('')}${cells.map(d=>{const s=iso(d),D=I.filter(x=>x.d==s);return `<div class="c ${d.getMonth()!=m.getMonth()?'out':''} ${s==iso(T0)?'today':''}"><button class="n" data-newday="${s}" aria-label="Add post on ${fd(d)}">${d.getDate()}</button>${D.slice(0,3).map(evBtn).join('')}${D.length>3?`<span class="mu">+${D.length-3} more</span>`:''}</div>`}).join('')}</div>
-<div class="legend">${STG.map((s,i)=>`<span><i class="dot" style="background:${SC[i]}"></i>${s}</span>`).join('')}<span>🎬 Film day</span><span>Draft = sitting in Metricool, not published</span></div>`}
-function pipeline(){const ff=x=>S.pf=='all'||x.p==S.pf;return `<div class="board">${STG.map((s,i)=>{const c=posts.filter(x=>stg(x)==i&&ff(x)).sort((a,b)=>(a.d||'z').localeCompare(b.d||'z'));
-const extra=i==4?L.sched.filter(m=>m.d>=iso(T0)):i==5?content().slice(0,4):[];
-return `<div class="col"><h3><i class="dot" style="background:${SC[i]}"></i>${s}<em>${c.length+extra.length}</em></h3>${c.map(card).join('')}${extra.map(m=>`<div class="pc" style="opacity:.85"><span class="tag">${i==4?'Metricool draft':'Published'}</span><div class="tt">${esc(m.t)}</div><div class="ft"><span>${fd(pd(m.d))}${m.views!=null?' · '+k(m.views)+' views':''}</span></div></div>`).join('')}${c.length+extra.length?'':'<div class="empty">Empty</div>'}</div>`}).join('')}</div>`}
+return `<div class="cal">${DAYS.map(d=>`<div class="dh">${d}</div>`).join('')}${cells.map(d=>{const s=iso(d),D=I.filter(x=>x.d==s);return `<div class="c ${d.getMonth()!=m.getMonth()?'out':''} ${s==iso(T0)?'today':''}" data-day="${s}"><button class="n" data-newday="${s}" aria-label="Add post on ${fd(d)}">${d.getDate()}</button>${D.slice(0,3).map(evBtn).join('')}${D.length>3?`<button class="more" data-wk="${s}">+${D.length-3} more</button>`:''}</div>`}).join('')}</div>`}
+function weekGrid(I){const w0=S.calW;return `<div class="wkv">${[...Array(7)].map((_,i)=>{const d=add(w0,i),s=iso(d),D=I.filter(x=>x.d==s);return `<div class="c ${s==iso(T0)?'today':''}" data-day="${s}"><div class="dh2"><b>${DAYS[i]} ${d.getDate()}</b><button class="btn sm" data-newday="${s}" aria-label="Add post on ${fd(d)}" style="min-height:30px;padding:0 9px">+</button></div>${D.map(evBtn).join('')||'<span class="mu" style="font-size:12px">—</span>'}</div>`}).join('')}</div>`}
+function listView(I){const A=I.filter(x=>x.k!='film').sort((a,b)=>b.d.localeCompare(a.d));return `<div class="card">${A.length?`<table class="stack"><thead><tr><th>Date</th><th>Post</th><th>Status</th></tr></thead><tbody>${A.map(x=>{const[sl,sc]=ST3[st3(x)];return `<tr><td style="white-space:nowrap">${fd(pd(x.d))}${x.tm?' · '+fmtT(x.tm):''}</td><td>${esc(x.t)}</td><td><span class="tag"><i class="dot" style="background:${sc}"></i>${sl}</span></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Nothing here yet.</div>'}</div>`}
 function card(x){const i=stg(x);return `<div class="pc"><div style="display:flex;gap:5px;flex-wrap:wrap">${ptag(x.p)}<span class="tag">${esc(x.ty||'')}</span></div><div class="tt">${esc(x.t)}</div>${x.hook?`<p>${esc(x.hook)}</p>`:x.c?`<p>${esc(x.c)}</p>`:''}<div class="ft"><span>${x.d?'Post '+fd(pd(x.d)):'No date'}${x.mc?' · in Metricool':''}</span><button data-mv="${esc(x.id)}" data-dir="-1" aria-label="Move back" ${i==0?'disabled':''}>←</button><button data-mv="${esc(x.id)}" data-dir="1" aria-label="Move forward" ${i==5?'disabled':''}>→</button><button data-studio="${esc(x.id)}" aria-label="Open in studio">✎</button></div></div>`}
-function listView(I){const A=I.filter(x=>x.k!='film').sort((a,b)=>b.d.localeCompare(a.d));return `<div class="card">${A.length?`<table class="stack"><thead><tr><th>Date</th><th>Title</th><th>Status</th><th>Where</th></tr></thead><tbody>${A.map(x=>`<tr><td style="white-space:nowrap">${fd(pd(x.d))}</td><td>${esc(x.t)}</td><td>${stag(x.st)}</td><td>${x.k=='mc'?'Metricool draft':x.k=='pub'?'Instagram':'Planner'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nothing matches these filters.</div>'}</div>`}
+
+/* drag a planned post (or film day) to another day */
+let drag=null,justDragged=0;
+main.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-drag]');if(!b||e.pointerType=='touch'||e.button)return;drag={b,x:e.clientX,y:e.clientY,on:false}});
+addEventListener('pointermove',e=>{if(!drag)return;if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;const r=drag.b.getBoundingClientRect();
+ Object.assign(drag,{on:true,dx:drag.x-r.left,dy:drag.y-r.top});const g=drag.b.cloneNode(true);g.classList.add('ghost');g.removeAttribute('data-drag');g.style.width=r.width+'px';document.body.appendChild(g);drag.g=g;drag.b.classList.add('drag');document.body.style.cursor='grabbing'}
+ drag.g.style.left=e.clientX-drag.dx+'px';drag.g.style.top=e.clientY-drag.dy+'px';
+ const c=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-day]');if(c!==drag.over){drag.over?.classList.remove('over');c?.classList.add('over');drag.over=c}});
+addEventListener('pointerup',()=>{if(!drag)return;const D=drag;drag=null;document.body.style.cursor='';if(!D.on)return;justDragged=Date.now();D.over?.classList.remove('over');
+ const day=D.over?.dataset.day,[k2,id]=D.b.dataset.drag.split(':'),x=posts.find(p=>p.id==id),old=k2=='film'?x?.fdt:x?.d,gr=D.g.getBoundingClientRect();
+ if(!x||!day||day==old){const r=D.b.getBoundingClientRect();D.g.animate([{transform:'rotate(-3deg) scale(1.04)'},{transform:`translate(${r.left-gr.left}px,${r.top-gr.top}px)`}],{duration:220,easing:'ease-out',fill:'forwards'}).onfinish=()=>{D.g.remove();D.b.classList.remove('drag')};return}
+ const r=D.over.getBoundingClientRect();D.g.animate([{transform:'rotate(-3deg) scale(1.04)'},{transform:`translate(${r.left+6-gr.left}px,${r.top+30-gr.top}px) scale(.92)`,opacity:.5}],{duration:240,easing:'cubic-bezier(.3,0,.2,1)',fill:'forwards'}).onfinish=()=>{
+  D.g.remove();const n={...clean(x)};delete n.s;if(k2=='film')n.fdt=day;else n.d=day;put('posts',x.id,n);toast((k2=='film'?'Film day moved to ':'Moved to ')+fd(pd(day)));
+  document.querySelector(`[data-day="${day}"] [data-drag="${k2}:${CSS.escape(id)}"]`)?.classList.add('land')}});
 
 /* planner stage views */
 const PLAN={'plan-idea':[0,'Ideas','Everything you might make. Move the good ones to Scripting.'],'plan-script':[1,'Scripting','Hooks, scripts and captions in progress. Open one in the studio to write with Claude.'],'plan-film':[2,'Film','Scripted and ready to record. Give each a film day so it shows on the calendar.'],'plan-edit':[3,'Edit','Recorded and being cut. When it’s done, send it to Metricool as a draft.']};
@@ -388,7 +424,7 @@ let queue=[];const BK={week:['Use this week','var(--gold)'],bank:['Idea bank','v
 function sorter(){const by=b=>saves.filter(s=>s.b==b);
 main.innerHTML=`<div class="view"><div class="head"><div><h1>Sort my saves</h1><p class="sub">Drop in screenshots — other creators’ posts, sermon notes, verses, comments. Claude files each one, and this week’s board builds itself.</p></div>${queue.length?`<button class="btn gold" data-sortgo="1" ${S.busy?'disabled':''}>${S.busy?'Sorting…':`Sort ${queue.length} with Claude`}</button>`:''}</div>
 <div class="sorter"><div class="roll"><label class="drop" id="drop" for="file" style="margin:0 0 12px;display:block;cursor:pointer"><b style="color:var(--ink)">Drop screenshots here</b> or tap to choose<br><span class="mu">Images stay small: only a thumbnail is kept</span></label><input type="file" id="file" accept="image/*" multiple hidden>
-<div class="bar2"><b>Camera roll</b><span class="mu">${queue.length} to sort</span></div><div class="thumbs" id="thumbs">${queue.map(q=>`<div class="th ${q.busy?'busy':''}" data-q="${q.id}" style="background-image:url('${esc(q.th)}')"></div>`).join('')||'<div class="empty" style="grid-column:1/-1">Nothing waiting. Add screenshots above.</div>'}</div>
+<div class="bar2"><b>Camera roll</b><span class="mu" id="left">${queue.length} left to sort</span></div><div class="thumbs" id="thumbs">${queue.map(q=>`<div class="th ${q.busy?'busy':''} ${q.th?'':'note'}" data-q="${q.id}" ${q.th?`style="background-image:url('${esc(q.th)}')"`:''}>${q.th?'':esc(String(q.text||'').slice(0,70))}</div>`).join('')||`<div class="empty" style="grid-column:1/-1">Nothing waiting. Add screenshots above.<br><button class="btn sm" data-demo="1" style="margin-top:10px" ${S.busy?'disabled':''}>Watch a demo</button> <span class="mu">(nothing is saved)</span></div>`}</div>
 <details style="margin-top:12px"><summary class="mu" style="cursor:pointer">Or paste notes instead (one per line)</summary><textarea id="notes" rows="4" placeholder="Idea: prayer for people starting a new job&#10;Comment from Tasha asking about fasting"></textarea><button class="btn sm" data-addnotes="1" style="margin-top:8px">Add to camera roll</button></details></div>
 <div class="folders">${Object.entries(BK).map(([b,[l,c]])=>`<div class="fold" id="fold-${b}"><h3><svg viewBox="0 0 20 16"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="${c}"/></svg>${l}<span>${by(b).length}</span></h3><ul>${by(b).slice(-3).reverse().map(s=>`<li>${esc(s.title)}</li>`).join('')}</ul>${b=='letgo'&&by(b).length?`<button class="btn sm" data-clear="1" style="margin-top:8px">Clear let-go pile</button>`:''}</div>`).join('')}</div></div>
 ${weekBoard()}</div>`;
@@ -398,9 +434,9 @@ function weekBoard(){const w0=monday(T0),I=items();const wk=[...Array(7)].map((_
 const due=posts.filter(x=>stg(x)<4&&x.d).sort((a,b)=>a.d.localeCompare(b.d))[0];
 const W=saves.filter(s=>s.b=='week'),R=saves.filter(s=>/comment|dm|message|question/i.test(s.kind||'')&&s.b!='letgo'),B=saves.filter(s=>s.b=='bank'),G=saves.filter(s=>s.b=='letgo');
 let i=0;const r=()=>`class="rise" style="--i:${i++}"`;
-return `<div style="margin-top:28px"><div class="bar2"><h1 style="font-size:clamp(26px,3vw,34px)">Your content week at a glance. <em>It’s handled.</em></h1></div>
+return `<div style="margin-top:28px;scroll-margin-top:70px" id="weekb"><div class="bar2"><h1 style="font-size:clamp(26px,3vw,34px)">Your content week at a glance. <em>It’s handled.</em></h1></div>
 <div class="days" ${r()}>${wk.map(d=>`<div class="${d.s==iso(T0)?'td':''}"><b>${DAYS[(d.d.getDay()+6)%7]} ${d.d.getDate()}</b>${d.L.length?esc(d.L[0].k=='film'?'Film day':d.L[0].t.slice(0,18)):'—'}</div>`).join('')}</div>
-<div class="week"><div class="wk navy" ${r()}><h4>Today’s one thing</h4><b style="font:600 22px Fraunces,serif;display:block;line-height:1.2">${due?esc(due.t):'Plan Monday’s prayer reel'}</b><p style="color:#c9d2e8;margin:8px 0 0">${due?(due.d<iso(T0)?'Overdue since ':'Due ')+fd(pd(due.d))+' · '+STG[stg(due)]:'Nothing is due — get ahead.'}</p></div>
+<div class="week"><div class="wk navy" ${r()}><h4>Today’s one thing</h4><b style="font:600 22px Fraunces,serif;display:block;line-height:1.2">${due?esc(due.t):'Plan Monday’s prayer reel'}</b><p style="color:#fbf1d6;margin:8px 0 0">${due?(due.d<iso(T0)?'Overdue since ':'Due ')+fd(pd(due.d))+' · '+STG[stg(due)]:'Nothing is due — get ahead.'}</p></div>
 <div class="wk" style="background:var(--gt)" ${r()}><h4>Sorted</h4><b style="font:600 40px Fraunces,serif">${saves.length}</b><p style="margin:0">saved here, 0 in your head.<br><span class="mu">${W.length} to use · ${B.length} for later · ${G.length} let go</span></p></div>
 <div class="wk" style="background:var(--bt)" ${r()}><h4>Posting this week</h4>${wk.flatMap(d=>d.L.filter(x=>x.k!='film').map(x=>`<div class="li"><span class="d">${DAYS[(d.d.getDay()+6)%7]}</span><span class="t">${esc(x.t)}</span></div>`)).join('')||'<p class="mu" style="margin:0">Nothing scheduled this week yet.</p>'}</div>
 <div class="wk" style="background:var(--st)" ${r()}><h4>Needs a reply</h4>${R.slice(0,4).map(s=>`<div class="li"><span class="t">${esc(s.title)}</span></div>`).join('')||'<p class="mu" style="margin:0">Comment and DM screenshots land here.</p>'}</div>
@@ -408,19 +444,35 @@ return `<div style="margin-top:28px"><div class="bar2"><h1 style="font-size:clam
 <div class="wk" style="background:var(--bt2)" ${r()}><h4>Idea bank</h4>${B.slice(-5).reverse().map(s=>`<div class="li"><span class="t">${esc(s.title)}</span></div>`).join('')||'<p class="mu" style="margin:0">Good-but-not-now ideas.</p>'}</div>
 <div class="wk" style="background:var(--panel2)" ${r()}><h4>Let go</h4><b style="font:600 40px Fraunces,serif">${G.length}</b><p class="mu" style="margin:0">screenshots you don’t need to think about again.</p></div></div></div>`}
 async function thumb(file){try{const bm=await createImageBitmap(file);const w=120,h=Math.round(bm.height/bm.width*w);const c=document.createElement('canvas');c.width=w;c.height=Math.min(h,260);c.getContext('2d').drawImage(bm,0,0,w,h);return c.toDataURL('image/jpeg',.65)}catch(e){return ''}}
-async function addFiles(fl){for(const f of [...fl].filter(f=>f.type.startsWith('image/')).slice(0,30))queue.push({id:uid(),file:f,th:await thumb(f)});go()}
+async function addFiles(fl){const ids=[];for(const f of [...fl].filter(f=>f.type.startsWith('image/')).slice(0,30)){const id=uid();ids.push(id);queue.push({id,file:f,th:await thumb(f)})}go();flyIn(ids)}
+function flyIn(ids){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const dr=$('drop')?.getBoundingClientRect();
+ids.forEach((id,i)=>{const el=document.querySelector(`[data-q="${id}"]`);if(!el)return;const r=el.getBoundingClientRect(),dx=dr?dr.left+dr.width/2-r.left-r.width/2:0,dy=dr?dr.top+dr.height/2-r.top-r.height/2:-60,rot=(Math.random()*24-12).toFixed(1);
+ el.animate([{transform:`translate(${dx}px,${dy}px) scale(.4) rotate(${rot}deg)`,opacity:0},{transform:`translate(${dx*.3}px,${dy*.3-40}px) scale(1.08) rotate(${-rot/2}deg)`,opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:650,delay:i*55,easing:'cubic-bezier(.3,0,.2,1)',fill:'backwards'})})}
 async function sortAll(){if(!sample){toast('Claude is available when you open this on claude.ai.');return}if(S.busy)return;let lim={};try{lim=await sample.limits()}catch(e){}
-S.busy=true;go();const today=T0.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
-for(const q of [...queue]){q.busy=true;const el=document.querySelector(`[data-q="${q.id}"]`);el?.classList.add('busy');
-const pr=`${VOICE}\n\nToday is ${today}. Sort this ${q.text?'note':'screenshot'} for his content planning. Reply with JSON only: {"bucket":"week"|"bank"|"letgo","title":"short title, max 8 words","kind":"Reel idea"|"Carousel idea"|"Verse"|"Sermon note"|"Comment to reply"|"Trend"|"Other","day":"suggested weekday to post if bucket is week, else empty","note":"one sentence why"}. week = usable for a post in the next 7 days; bank = good idea for later; letgo = not useful for his content.${q.text?`\n\nNOTE: ${q.text}`:''}`;
-try{const opts={modelTier:'quick'};if(q.file&&lim.images)opts.images=[q.file];const v=await sample.json(pr,opts);const b=BK[v?.bucket]?v.bucket:'bank';
-await fly(el,b);const id=uid();put('saves',id,{b,title:String(v?.title||'Untitled save').slice(0,90),kind:String(v?.kind||'Other').slice(0,30),day:String(v?.day||'').slice(0,12),note:String(v?.note||'').slice(0,200),th:q.th||'',at:Date.now()},true);
-queue=queue.filter(x=>x.id!=q.id)}catch(e){q.busy=false;el?.classList.remove('busy');if(e?.code=='not_granted'){sample=null;break}toast(e?.code=='rate_limited'?'Claude is busy — paused. Try again in a minute.':'Couldn’t sort one screenshot. It’s still in the roll.');if(e?.code=='rate_limited')break}
-if(cur()=='sort')go()}S.busy=false;go()}
-function fly(el,b){return new Promise(res=>{const to=document.getElementById('fold-'+b);if(!el||!to||matchMedia('(prefers-reduced-motion: reduce)').matches){res();return}
-const a=el.getBoundingClientRect(),z=to.getBoundingClientRect(),f=document.createElement('div');f.className='fly';f.style.cssText+=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;background-image:${el.style.backgroundImage}`;document.body.appendChild(f);el.style.visibility='hidden';
-requestAnimationFrame(()=>{f.style.transform=`translate(${z.left+z.width/2-a.left-a.width/2}px,${z.top+z.height/2-a.top-a.height/2}px) scale(.25) rotate(-8deg)`;f.style.opacity='.2'});
-setTimeout(()=>{f.remove();to.classList.remove('pulse');void to.offsetWidth;to.classList.add('pulse');res()},720)})}
+S.busy=true;go();const today=T0.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});const Q=[...queue];let stop=false;
+const one=async q=>{const el=()=>document.querySelector(`[data-q="${q.id}"]`);q.busy=true;el()?.classList.add('busy');
+ const pr=`${VOICE}\n\nToday is ${today}. Sort this ${q.text?'note':'screenshot'} for his content planning. Reply with JSON only: {"bucket":"week"|"bank"|"letgo","title":"short title, max 8 words","kind":"Reel idea"|"Carousel idea"|"Verse"|"Sermon note"|"Comment to reply"|"Trend"|"Other","day":"suggested weekday to post if bucket is week, else empty","note":"one sentence why"}. week = usable for a post in the next 7 days; bank = good idea for later; letgo = not useful for his content.${q.text?`\n\nNOTE: ${q.text}`:''}`;
+ try{const opts={modelTier:'quick'};if(q.file&&lim.images)opts.images=[q.file];const v=await sample.json(pr,opts);const b=BK[v?.bucket]?v.bucket:'bank';
+  const sv={b,title:String(v?.title||'Untitled save').slice(0,90),kind:String(v?.kind||'Other').slice(0,30),day:String(v?.day||'').slice(0,12),note:String(v?.note||'').slice(0,200),th:q.th||'',at:Date.now()};
+  queue=queue.filter(x=>x.id!=q.id);const left=$('left');if(left)left.textContent=queue.length+' left to sort';
+  const done=fly(el(),b);put('saves',uid(),sv,true);await done;bump(b,sv)}
+ catch(e){q.busy=false;el()?.classList.remove('busy');if(e?.code=='not_granted'){sample=null;stop=true;return}toast(e?.code=='rate_limited'?'Claude is busy — paused. Try again in a minute.':'Couldn’t sort one screenshot. It’s still in the roll.');if(e?.code=='rate_limited')stop=true}};
+const worker=async()=>{while(Q.length&&!stop)await one(Q.shift())};await Promise.all([worker(),worker(),worker()]);
+S.busy=false;go();if(!queue.length&&cur()=='sort'){toast('All sorted. Your week is ready.');setTimeout(()=>$('weekb')?.scrollIntoView({behavior:'smooth',block:'start'}),250)}}
+function bump(b,sv){const f=$('fold-'+b);if(!f)return;const n=f.querySelector('h3 span');n.textContent=saves.filter(x=>x.b==b).length;f.classList.remove('pulse');void f.offsetWidth;f.classList.add('pulse');n.animate?.([{transform:'scale(1.6)'},{transform:'none'}],{duration:380});
+ if(!sv)return;const ul=f.querySelector('ul'),li=document.createElement('li');li.textContent=sv.title;ul.prepend(li);li.animate?.([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:300});while(ul.children.length>3)ul.lastChild.remove()}
+function fly(el,b){return new Promise(res=>{const to=$('fold-'+b);if(!el||!to){el?.remove();res();return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const a=el.getBoundingClientRect(),z=to.getBoundingClientRect(),f=document.createElement('div');f.className='fly'+(el.classList.contains('note')?' note':'');f.textContent=el.textContent;
+ f.style.cssText+=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;background:${el.style.background||'var(--panel2)'};background-size:cover;background-position:center`;if(el.style.backgroundImage)f.style.backgroundImage=el.style.backgroundImage;document.body.appendChild(f);
+ const sib=[...el.parentNode.children].filter(n=>n!==el),before=sib.map(n=>n.getBoundingClientRect());el.remove();
+ if(!reduce)sib.forEach((n,i)=>{const r=n.getBoundingClientRect(),dx=before[i].left-r.left,dy=before[i].top-r.top;if(dx||dy)n.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:480,easing:'cubic-bezier(.3,0,.2,1)'})});
+ const tx=z.left+z.width/2-a.left-a.width/2,ty=z.top+z.height/2-a.top-a.height/2,rot=(Math.random()*16-8).toFixed(1);
+ f.animate([{transform:'none',opacity:1},{transform:`translate(${tx*.45}px,${ty*.45-110}px) scale(.85) rotate(${rot}deg)`,opacity:1,offset:.45},{transform:`translate(${tx}px,${ty}px) scale(.16) rotate(${-rot}deg)`,opacity:.15}],{duration:reduce?1:850,easing:'cubic-bezier(.45,0,.25,1)'}).onfinish=()=>{f.remove();res()}})}
+async function demo(){if(S.busy||queue.length)return;const T=$('thumbs');if(!T)return;S.busy=true;const cols=['#c9a13b','#f5e9c4','#876512','#efe1b9','#e3c26a','#b5ad9c'],N=18;
+ T.innerHTML=[...Array(N)].map((_,i)=>`<div class="th" data-q="demo${i}" style="background:linear-gradient(160deg,${cols[i%6]},${cols[(i+3)%6]})"></div>`).join('');flyIn([...Array(N)].map((_,i)=>'demo'+i));
+ const left=$('left'),wait=ms=>new Promise(r=>setTimeout(r,ms));if(left)left.textContent=N+' left to sort';await wait(1500);
+ const fl=[];for(let i=0;i<N;i++){const b=['week','bank','bank','letgo'][(i*7)%4];fl.push(fly(document.querySelector(`[data-q="demo${i}"]`),b).then(()=>bump(b)));if(left)left.textContent=(N-i-1)+' left to sort';await wait(150)}
+ await Promise.all(fl);await wait(400);S.busy=false;go();setTimeout(()=>$('weekb')?.scrollIntoView({behavior:'smooth',block:'start'}),250)}
 
 /* library + competitors */
 function ideas(){main.innerHTML=`<div class="view"><div class="head"><div><h1>Format library</h1><p class="sub">Formats that work for faith creators. Tap a hook to start a post from it.</p></div></div><div class="grid three">${IDEAS.map((i,ix)=>`<div class="card idea"><div class="row-btns" style="margin-bottom:10px">${i.pl.map(ptag).join('')}<span class="tag">${i.pil}</span></div><h3>${i.n}</h3><p>${i.what}</p><p><b style="color:var(--ink);font-weight:600">Why it works:</b> ${i.why}</p><ul style="list-style:none;padding:0">${i.hooks.map((h,j)=>`<li><button class="btn sm" style="white-space:normal;text-align:left;padding:6px 10px;width:100%" data-hook="${ix}:${j}">${esc(h)}</button></li>`).join('')}</ul></div>`).join('')}</div></div>`}
@@ -442,7 +494,7 @@ const ALIAS={home:'overview',analytics:'overview',instagram:'calendar',youtube:'
 const cur=()=>{const h=location.hash.slice(1);return V[h]?h:ALIAS[h]||'overview'};
 function go(){const v=cur();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));if(ro){ro.disconnect();ro=null}V[v]();
 document.querySelectorAll('[data-c]').forEach(s=>{const n=posts.filter(x=>stg(x)==+s.dataset.c).length;s.textContent=n||''});
-const nx=upcoming(1)[0],nxEl=document.getElementById('next');nxEl.innerHTML=nx?`<small>Up next</small><b>${esc(nx.t)}</b><small>${fd(pd(nx.d))} · ${nx.k=='mc'?'draft in Metricool':STG[nx.st]}</small>`:'<small>Up next</small><b>Nothing dated yet</b>';
+const nx=upcoming(1)[0],nxEl=document.getElementById('next');nxEl.innerHTML=nx?`<small>Up next</small><b>${esc(nx.t)}</b><small>${fd(pd(nx.d))} · ${nx.k=='mc'||nx.mi>=0?'draft in Metricool':STG[nx.st]}</small>`:'<small>Up next</small><b>Nothing dated yet</b>';
 if(profile.name)document.getElementById('meav').textContent=String(profile.name)[0].toUpperCase();
 const lv=document.getElementById('live');lv.classList.toggle('on',L.live);lv.lastElementChild.textContent=L.live?`Live from Metricool${L.at?' · updated '+new Date(L.at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):''}`:L.err?'Metricool didn’t answer — showing the Dec 1 snapshot':'Metricool snapshot from Dec 1 · live numbers load on claude.ai';
 document.getElementById('today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}
@@ -450,19 +502,39 @@ document.getElementById('today').textContent=new Date().toLocaleDateString('en-U
 /* modals */
 const ov=document.getElementById('ov'),form=document.getElementById('form');let onSub=null;const $=id=>document.getElementById(id);
 function modal(html,sub){form.innerHTML=html;onSub=sub;ov.classList.add('on');form.querySelector('input,select,textarea')?.focus()}
-const close=()=>{ov.classList.remove('on');onSub=null};
+const close=()=>{ov.classList.remove('on');onSub=null;onSend=null;onStudio=null};
 ov.addEventListener('click',e=>{if(e.target==ov)close()});document.addEventListener('keydown',e=>{if(e.key=='Escape')close()});
 form.addEventListener('submit',e=>{e.preventDefault();onSub?.()});
-form.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)close();if(b.dataset.rm){const[c,id]=b.dataset.rm.split(':');close();if(c=='posts'&&S.sid==id)S.sid=null;del(c,id)}});
+form.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)close();if(b.dataset.send2)onSend?.();if(b.dataset.studio2)onStudio?.();if(b.dataset.rm){const[c,id]=b.dataset.rm.split(':');close();if(c=='posts'&&S.sid==id)S.sid=null;del(c,id)}});
 const opt=(arr,v)=>arr.map(a=>`<option ${a==v?'selected':''}>${esc(a)}</option>`).join('');
-function postForm(x,pre={},after){const o=x?{...x,stage:stg(x)}:{p:'ig',ty:'Reel',t:'',c:'',stage:0,d:'',fdt:'',pil:'',...pre};
-modal(`<h2>${x?'Post details':'New post'}</h2><label for="ftt">Title or hook</label><input id="ftt" required value="${esc(o.t)}" placeholder="e.g. A prayer for the person who's tired">
+const MCURL='https://app.metricool.com/';let onSend=null,onStudio=null;
+function mcBox(x,m){if(m||x.mc){const when=m?fd(pd(m.d))+(m.tm?' at '+fmtT(m.tm):''):x.d?fd(pd(x.d)):'';const u=safeUrl(x.mc?.url)||MCURL;
+return `<div class="safe" style="margin-top:16px"><b>Draft in Metricool${when?' · '+when:''}</b>${m?.text&&norm(first(m.text))!=norm(first(x.cap))?`<p class="mu" style="margin:6px 0 0;white-space:pre-wrap;max-height:120px;overflow:auto">${esc(m.text)}</p>`:''}<p style="margin:6px 0 0">Changes here stay in your planner. To change what goes out, edit the draft in Metricool and publish it there.</p><a href="${u}" target="_blank" rel="noopener" class="btn sm" style="display:inline-flex;align-items:center;margin-top:8px;text-decoration:none;color:var(--ink);background:var(--panel)">Open Metricool</a></div>`}
+return `<div class="safe" style="margin-top:16px;background:var(--panel2)"><b>Not in Metricool yet.</b> When the video is ready, send it as a draft, then publish it from Metricool.<br><button type="button" class="btn sm gold" data-send2="1" style="margin-top:8px">Send to Metricool as draft</button></div>`}
+function postForm(x,pre={},after){const o=x?{...x,stage:stg(x)}:{p:'ig',ty:'Reel',t:'',c:'',stage:0,d:'',tm:'',fdt:'',pil:'',cap:'',media:'',...pre};
+const it=x&&items().find(i=>i.k=='post'&&i.id==x.id),m=it&&it.mi>=0?L.sched[it.mi]:null,pub=it&&it.st==5&&it.url;
+const status=!x?'':pub?`<span class="tag"><i class="dot" style="background:var(--up)"></i>Published</span>`:(m||x.mc)?`<span class="tag"><i class="dot" style="background:var(--c1)"></i>Draft in Metricool</span>`:stag(o.stage);
+modal(`<div class="bar2" style="margin-bottom:0"><h2 style="margin:0">${x?'Post':'New post'}</h2><span class="row-btns">${x?ptag(o.p):''}${status}</span></div>
+<label for="ftt">Title or hook</label><input id="ftt" required value="${esc(o.t)}" placeholder="e.g. A prayer for the person who's tired">
+<div class="f3"><div><label for="fd">Post day</label><input id="fd" type="date" value="${esc(o.d)}"></div><div><label for="ftm">Time</label><input id="ftm" type="time" value="${esc(o.tm||(m?.tm)||'')}"></div><div><label for="fs">Stage</label><select id="fs">${STG.map((s,i)=>`<option value="${i}" ${o.stage==i?'selected':''}>${s}</option>`).join('')}</select></div></div>
 <div class="f3"><div><label for="fp">Platform</label><select id="fp"><option value="ig" ${o.p=='ig'?'selected':''}>Instagram</option><option value="yt" ${o.p=='yt'?'selected':''}>YouTube</option></select></div><div><label for="fty">Format</label><select id="fty">${opt(P[o.p].types,o.ty)}</select></div><div><label for="fpl">Pillar</label><select id="fpl"><option value="">—</option>${opt(PIL,o.pil)}</select></div></div>
-<div class="f3"><div><label for="fs">Stage</label><select id="fs">${STG.map((s,i)=>`<option value="${i}" ${o.stage==i?'selected':''}>${s}</option>`).join('')}</select></div><div><label for="fd">Post day</label><input id="fd" type="date" value="${esc(o.d)}"></div><div><label for="ff">Film day</label><input id="ff" type="date" value="${esc(o.fdt)}"></div></div>
-<label for="fc">Notes</label><textarea id="fc" rows="3">${esc(o.c)}</textarea>
-<div class="mft">${x?`<button type="button" class="btn dng" data-rm="posts:${esc(x.id)}">Delete</button>`:''}<button type="button" class="btn" data-x="1">Cancel</button><button class="btn pri">Save</button></div>`,()=>{
-const d={...(x?clean(x):{}),p:$('fp').value,ty:$('fty').value,t:$('ftt').value.trim(),c:$('fc').value.trim(),stage:+$('fs').value,d:$('fd').value,fdt:$('ff').value,pil:$('fpl').value};delete d.s;if(!d.t)return;const id=x?x.id:uid();close();put('posts',id,d);after?.(id)});
+<label for="fcap">Caption</label><textarea id="fcap" rows="5" placeholder="Write it here, or with Claude in the script studio">${esc(o.cap||(m&&!x?.cap?m.text:'')||'')}</textarea>
+<div class="f2"><div><label for="fmed">Video or image link</label><input id="fmed" type="url" value="${esc(o.media||'')}" placeholder="Google Drive or Dropbox link"></div><div><label for="ff">Film day</label><input id="ff" type="date" value="${esc(o.fdt)}"></div></div>
+<label for="fc">Notes</label><textarea id="fc" rows="2">${esc(o.c)}</textarea>
+${pub?`<div class="safe" style="margin-top:16px"><b>Published on Instagram.</b> <a href="${safeUrl(it.url)}" target="_blank" rel="noopener">View the post</a></div>`:x?mcBox(x,m):''}
+<div class="mft">${x?`<button type="button" class="btn dng" data-rm="posts:${esc(x.id)}">Delete</button><button type="button" class="btn" data-studio2="1">Open in studio</button>`:`<button type="button" class="btn" data-x="1">Cancel</button>`}<button class="btn pri">Save</button></div>`,()=>save());
+function save(){const d={...(x?clean(x):{}),p:$('fp').value,ty:$('fty').value,t:$('ftt').value.trim(),c:$('fc').value.trim(),stage:+$('fs').value,d:$('fd').value,tm:$('ftm').value,fdt:$('ff').value,pil:$('fpl').value,cap:$('fcap').value,media:$('fmed').value.trim()};delete d.s;if(!d.t){$('ftt').focus();return null}
+ if(m&&!d.mc)d.mc={at:Date.now(),id:m.id||''};const id=x?x.id:uid();close();put('posts',id,d);after?.(id);return id}
+onSend=()=>{const id=save();const p=id&&posts.find(q=>q.id==id);if(p)sendForm(p)};
+onStudio=()=>{const id=save();if(!id)return;S.sid=id;S.step=0;S.resp='';if(cur()!='studio')location.hash='studio';else go()};
 $('fp').onchange=()=>{$('fty').innerHTML=opt(P[$('fp').value].types)}}
+function mcPanel(i){const m=L.sched[i];if(!m)return;
+modal(`<div class="bar2" style="margin-bottom:0"><h2 style="margin:0">Post</h2><span class="row-btns">${ptag('ig')}<span class="tag"><i class="dot" style="background:var(--c1)"></i>Draft in Metricool</span></span></div>
+<p class="mu" style="margin:6px 0 0">${fd(pd(m.d))}${m.tm?' at '+fmtT(m.tm):''} · Instagram</p>
+<label>Caption</label><div class="resp" style="margin-top:0">${esc(m.text||m.t)}</div>
+<div class="safe">This draft lives in Metricool. Add it to your planner to keep a script, notes and a film day with it. It stays one post on your calendar.</div>
+<div class="mft"><button type="button" class="btn" data-x="1">Close</button><a href="${MCURL}" target="_blank" rel="noopener" class="btn" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">Open Metricool</a><button class="btn pri">Add to my planner</button></div>`,
+()=>{close();put('posts',uid(),{p:'ig',ty:'Reel',t:m.t,cap:m.text||m.t,d:m.d,tm:m.tm||'',stage:4,c:'',fdt:'',pil:'',media:'',mc:{at:Date.now(),id:m.id||''}});toast('Added to your planner. It’s still one post on the calendar.')})}
 function logForm(){const o={date:iso(T0)};modal(`<h2>Log your YouTube numbers</h2><p class="mu" style="margin:0">From YouTube Studio. Instagram fills in from Metricool.</p><label for="ld">Date</label><input id="ld" type="date" required value="${o.date}"><div class="f2"><div><label for="l3">YouTube subscribers</label><input id="l3" inputmode="numeric"></div><div><label for="l4">YouTube views, last 7 days</label><input id="l4" inputmode="numeric"></div></div><div class="mft"><button type="button" class="btn" data-x="1">Cancel</button><button class="btn pri">Save</button></div>`,()=>{const date=$('ld').value;if(!pd(date))return;const prev=stats.find(s=>s.id==date)||{};close();put('stats',date,{...clean(prev),date,ytS:num($('l3').value),ytV:num($('l4').value)})})}
 function compForm(x){const o=x||{};modal(`<h2>${x?'Edit creator':'Add a creator'}</h2><div class="f2"><div><label for="c1">Name</label><input id="c1" required value="${esc(o.name??'')}"></div><div><label for="c2">Instagram handle</label><input id="c2" value="${esc(o.h??'')}"></div></div><div class="f3"><div><label for="c3">IG followers</label><input id="c3" inputmode="numeric" value="${esc(o.f??'')}"></div><div><label for="c4">YouTube subs</label><input id="c4" inputmode="numeric" value="${esc(o.yt??'')}"></div><div><label for="c5">Engagement %</label><input id="c5" inputmode="decimal" value="${esc(o.e??'')}"></div></div><label for="c6">Focus</label><input id="c6" value="${esc(o.n??'')}">
 <div class="mft">${x?`<button type="button" class="btn dng" data-rm="comps:${esc(x.id)}">Remove</button>`:''}<button type="button" class="btn" data-x="1">Cancel</button><button class="btn pri">Save</button></div>`,()=>{let h=$('c2').value.trim();if(h&&h[0]!='@')h='@'+h;const d={...(x?clean(x):{}),name:$('c1').value.trim(),h,f:num($('c3').value),yt:num($('c4').value),e:num($('c5').value),n:$('c6').value.trim()};if(!d.name)return;close();put('comps',x?x.id:uid(),d)})}
@@ -472,7 +544,7 @@ function nyOffset(dt){try{const p=new Intl.DateTimeFormat('en-US',{timeZone:TZ,t
 function sendForm(x){if(!mcp){toast('Sending to Metricool works when you open this page on claude.ai.');return}const o=curFields()||x;if(S.sid==x.id)saveStudio(true);
 const bt=[...L.best].sort((a,b)=>b[1]-a[1])[0];const ty={Reel:'REEL',Carousel:'POST',Photo:'POST',Story:'STORY'}[o.ty]||'REEL';
 modal(`<h2>Send to Metricool as a draft</h2><div class="safe"><b>Draft only.</b> This puts the post in your Metricool planner as a draft with auto-publish off. Nothing goes to Instagram until you open Metricool and publish it yourself.</div>
-<div class="f3"><div><label for="md">Date</label><input id="md" type="date" required value="${esc(o.d||iso(add(T0,1)))}"></div><div><label for="mt">Time (ET)</label><input id="mt" type="time" required value="${String(bt?.[2]??13).padStart(2,'0')}:00"></div><div><label for="my">Type</label><select id="my">${['REEL','POST','STORY'].map(t=>`<option ${t==ty?'selected':''}>${t}</option>`).join('')}</select></div></div>
+<div class="f3"><div><label for="md">Date</label><input id="md" type="date" required value="${esc(o.d||iso(add(T0,1)))}"></div><div><label for="mt">Time (ET)</label><input id="mt" type="time" required value="${esc(o.tm||String(bt?.[2]??13).padStart(2,'0')+':00')}"></div><div><label for="my">Type</label><select id="my">${['REEL','POST','STORY'].map(t=>`<option ${t==ty?'selected':''}>${t}</option>`).join('')}</select></div></div>
 <label for="mm">Video or image link</label><input id="mm" type="url" required placeholder="https://drive.google.com/… or a Dropbox link" value="${esc(o.media||'')}"><p class="mu" style="margin:4px 0 0">Instagram needs media. Paste a public Google Drive or Dropbox link; Metricool uploads it.</p>
 <label for="mc">Caption</label><textarea id="mc" rows="7">${esc(o.cap||'')}</textarea>
 <label for="mu">Music (Reels, optional)</label><input id="mu" value="${esc(o.music||'')}" placeholder="Song title and artist"><p class="mu" style="margin:4px 0 0">Metricool matches it in Instagram’s library. If it can’t find exactly one match, the draft isn’t created — clear this field and add the sound in Metricool instead.</p>
@@ -482,14 +554,15 @@ const dt=new Date(`${d}T${t}:00`);if(dt<new Date()){toast('Pick a date and time 
 const tp=$('my').value,info={autoPublish:false,draft:true,text,media:[media],providers:[{network:'instagram'}],publicationDate:{dateTime:`${d}T${t}:00`,timezone:TZ},firstCommentText:'',shortener:false,smartLinkData:{ids:[]},descendants:[],hasNotReadNotes:false,mediaAltText:[],instagramData:{type:tp,showReelOnFeed:true,isAiGenerated:false}};const mu=$('mu').value.trim();if(mu&&tp=='REEL')info.instagramData.audioConfiguration={audioId:mu};
 const b=$('mgo');b.disabled=true;b.textContent='Creating draft…';
 try{const r=await mcp.callTool(SV,'createScheduledPost',{blogId:BRAND,date:`${d}T${t}:00${nyOffset(dt)}`,info:JSON.stringify(info)});const pl=pay(r);const url=JSON.stringify(pl||'').match(/https:\/\/[^"\\\s]*metricool[^"\\\s]*/)?.[0]||'';
-close();put('posts',x.id,{...clean(posts.find(p=>p.id==x.id)||x),cap:text,media,d,stage:4,mc:{at:Date.now(),url}});L.sched.push({d,tm:t,t:first(text)||x.t});toast('Draft created in Metricool. Publish it there when you’re ready.')}
+const mid=pl?.data?.id??pl?.id??'';close();put('posts',x.id,{...clean(posts.find(p=>p.id==x.id)||x),cap:text,media,d,tm:t,stage:4,mc:{at:Date.now(),url,id:mid}});L.sched.push({d,tm:t,t:first(text)||x.t,text,id:mid});go();toast('Draft created in Metricool. Publish it there when you’re ready.')}
 catch(e){b.disabled=false;b.textContent='Create draft';toast(e?.message?String(e.message).slice(0,160):'Metricool didn’t accept it. Check the link and try again.')}})}
 
 /* events */
 document.getElementById('me').onclick=profForm;
 main.addEventListener('change',e=>{if(e.target.id=='pf'){S.pf=e.target.value;go()}if(e.target.id=='sf'){S.sf=e.target.value;go()}});
 main.addEventListener('submit',e=>{if(e.target.id=='ask'){e.preventDefault();const q=$('askq').value.trim();if(q)ai('ask',q)}});
-main.addEventListener('click',async e=>{const b=e.target.closest('button,[data-open]');if(!b)return;const d=b.dataset;
+main.addEventListener('click',async e=>{if(Date.now()-justDragged<300)return;const b=e.target.closest('button,[data-open]');if(!b)return;const d=b.dataset;
+if(d.open){window.open(d.open,'_blank','noopener');return}if(d.mcv!=null){mcPanel(+d.mcv);return}if(d.pf){S.pf=d.pf;go();return}if(d.wk){S.calW=monday(pd(d.wk));S.cv='week';go();return}if(d.demo){demo();return}
 if(d.rng){S.rng=+d.rng;go()}else if(d.log)logForm();else if(d.me)profForm();
 else if(d.new)postForm(null,{stage:+(d.st||0)},d.go=='studio'?id=>{S.sid=id;S.step=0;go()}:null);
 else if(d.newday)postForm(null,{d:d.newday,stage:1});
@@ -510,11 +583,12 @@ else if(d.ins){const fx=$('fx')||$('bn');if(!fx)return;fx.value=d.ins=='replace'
 else if(d.copy){try{await navigator.clipboard.writeText(S.resp);toast('Copied')}catch(e){toast('Copy didn’t work here — select the text instead.')}}
 else if(d.send){const x=posts.find(p=>p.id==d.send);if(x)sendForm(x)}
 else if(d.mc)toast('This is a draft in Metricool. Open Metricool to edit or publish it.');
-else if(d.cv){S.cv=d.cv;go()}else if(d.cm){S.calM=d.cm=='0'?new Date(T0.getFullYear(),T0.getMonth(),1):new Date(S.calM.getFullYear(),S.calM.getMonth()+ +d.cm,1);go()}
+else if(d.cv){if(d.cv=='week'&&S.cv=='month')S.calW=S.calM.getMonth()==T0.getMonth()&&S.calM.getFullYear()==T0.getFullYear()?monday(T0):monday(S.calM);if(d.cv=='month')S.calM=new Date(S.calW.getFullYear(),S.calW.getMonth(),1);S.cv=d.cv;go()}
+else if(d.cm){if(S.cv=='week')S.calW=d.cm=='0'?monday(T0):add(S.calW,7*d.cm);else S.calM=d.cm=='0'?new Date(T0.getFullYear(),T0.getMonth(),1):new Date(S.calM.getFullYear(),S.calM.getMonth()+ +d.cm,1);go()}
 else if(d.hook){const[i,j]=d.hook.split(':').map(Number),I=IDEAS[i],p=I.pl[0];postForm(null,{p,ty:I.ty[p],pil:I.pil,t:I.hooks[j],c:I.n+' — '+I.what,stage:0})}
 else if(d.promote){const s=saves.find(x=>x.id==d.promote);if(!s)return;put('posts',uid(),{p:'ig',ty:/carousel/i.test(s.kind)?'Carousel':'Reel',t:s.title,c:s.note||'',stage:+(d.st||0),d:'',pil:''});del('saves',s.id);toast('Added to your planner')}
 else if(d.unsave)del('saves',d.unsave);else if(d.clear){for(const s of saves.filter(x=>x.b=='letgo'))del('saves',s.id)}
-else if(d.sortgo)sortAll();else if(d.addnotes){const t=$('notes').value.split('\n').map(s=>s.trim()).filter(Boolean);t.forEach(x=>queue.push({id:uid(),text:x,th:''}));go()}
+else if(d.sortgo)sortAll();else if(d.addnotes){const t=$('notes').value.split('\n').map(s=>s.trim()).filter(Boolean);const ids=t.map(x=>{const id=uid();queue.push({id,text:x,th:''});return id});go();flyIn(ids)}
 else if(d.cadd)compForm();else if(d.ced){const x=comps.find(c=>c.id==d.ced);if(x)compForm(x)}});
 window.addEventListener('hashchange',()=>{if(cur()!='studio')S.resp='';go()});go();
 
@@ -527,7 +601,7 @@ function watch(tool,input,fn){try{mcp.watchTool(SV,tool,input,ev=>{if(ev?.type==
 watch('getAnalyticsDataByMetrics',{brandId:BRAND,from:stamp(add(T0,-60)),to:stampE(y),metrics:['IGEV01','IGEV05','IGEV06','IGEV37','IGEV38','IGEV43','IGEV44']},p=>{if(Array.isArray(p?.rows)&&p.rows.length)L.evo=p.rows});
 watch('getAnalyticsDataByMetrics',{brandId:BRAND,from:stamp(add(T0,-90)),to:stampE(T0),metrics:['IGRE02','IGRE03','IGRE06','IGRE23','IGRE11','IGRE09','IGRE08']},p=>{if(Array.isArray(p?.rows))L.reels=p.rows});
 watch('getAnalyticsDataByMetrics',{brandId:BRAND,from:stamp(add(T0,-90)),to:stampE(T0),metrics:['IGPO02','IGPO03','IGPO06','IGPO28','IGPO14','IGPO12']},p=>{if(Array.isArray(p?.rows))L.feed=p.rows});
-watch('getScheduledPosts',{brandId:BRAND,fromDate:stamp(add(T0,-7)),toDate:stampE(add(T0,90)),timezone:TZ},p=>{if(Array.isArray(p?.data))L.sched=p.data.map(m=>({d:String(m.publicationDate?.dateTime||'').slice(0,10),tm:String(m.publicationDate?.dateTime||'').slice(11,16),t:first(m.text)})).filter(m=>m.d)});
+watch('getScheduledPosts',{brandId:BRAND,fromDate:stamp(add(T0,-7)),toDate:stampE(add(T0,90)),timezone:TZ},p=>{if(Array.isArray(p?.data))L.sched=p.data.map(m=>({d:String(m.publicationDate?.dateTime||'').slice(0,10),tm:String(m.publicationDate?.dateTime||'').slice(11,16),t:first(m.text),text:String(m.text||''),id:m.id??''})).filter(m=>m.d)});
 watch('getBestTimeToPostByNetwork',{brandId:BRAND,fromDate:stamp(T0),toDate:stampE(add(T0,6)),timezone:TZ,socialNetwork:'instagram'},p=>{if(Array.isArray(p?.data)&&p.data.length)L.best=p.data.map(d=>{const t=[...(d.bestTimesByHour||[])].sort((a,b)=>b.value-a.value)[0]||{};return[+d.dayOfWeek,+t.value||0,+t.hourOfDay||0]}).filter(b=>b[0]>=1&&b[0]<=7).sort((a,b)=>a[0]-b[0])})})();
 (async()=>{let timer=setTimeout(()=>banner('Still loading your saved content…'),10000);try{db=await window.claude?.use?.('db')}catch(e){db=null}
 if(!db){clearTimeout(timer);banner('Saving is off in this view. Open the dashboard on claude.ai while signed in to keep your changes.');return}
