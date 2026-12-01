@@ -131,6 +131,14 @@ h2{font-size:16px;margin:0 0 12px;font-weight:600}
 .dbadge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:800;color:var(--onGold);background:var(--gold);border-radius:999px;padding:3px 10px;white-space:nowrap}.dbadge.none{background:var(--panel2);color:var(--mute);border:1px solid var(--line)}
 .lane{border:1.5px solid var(--line);border-left:6px solid var(--gold);border-radius:22px;padding:14px 16px 10px;margin-bottom:16px;background:#fffdf8}.lane.past{border-left-color:var(--c0);opacity:.85}
 .lanehead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}.lanehead b{font-size:18px;font-weight:800}.lanehead em{font-style:normal;font-weight:800;background:var(--gt);color:var(--goldk);border-radius:20px;padding:1px 10px;font-size:14px}
+
+.pile{position:fixed;z-index:35;width:120px;height:150px;pointer-events:none}
+.pc2{position:absolute;left:0;top:0;width:112px;height:140px;border-radius:12px;background:#fff;border:2px solid var(--gold);box-shadow:0 8px 22px #2b210833;padding:8px;font-size:11px;line-height:1.25;overflow:hidden;display:flex;flex-direction:column;gap:5px}
+.pc2.draft,.pc2.ok{background:var(--gt)}.pc2.pub{background:#fff8e6}.pc2.film{border-style:dashed}
+.pc2 i{font-style:normal;color:var(--goldk);font-weight:700;font-size:10.5px;display:flex;gap:3px;align-items:center;white-space:nowrap;overflow:hidden}.pc2 i .dot{display:none}.pc2 span{font-weight:700;color:var(--ink);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.pc2.pfly{position:fixed;z-index:36;pointer-events:none;margin:0}
+.fillcnt{position:fixed;z-index:37;left:50%;top:18px;transform:translateX(-50%);background:#fff;border:2px solid var(--gold);border-radius:999px;padding:9px 20px;font-weight:800;font-size:15px;color:var(--goldk);box-shadow:0 8px 24px #c9a13b40;white-space:nowrap}
+.fillcnt.ok{background:var(--gold);color:var(--onGold)}
 .todaybar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:2px solid var(--gold);border-radius:999px;padding:12px 22px;margin-bottom:14px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 4px 16px #c9a13b1f}
 .todaybar .k{background:var(--gold);color:var(--onGold);font-weight:800;border-radius:20px;padding:2px 12px;font-size:13px}.todaybar b{font-size:16px}.todaybar .go{margin-left:auto;color:var(--goldk);font-weight:700;font-size:14px}
 .today-hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
@@ -396,7 +404,7 @@ L.sched.forEach((m,i)=>{if(!used.has(i))out.push({k:'mc',mi:i,t:m.t,d:m.d,tm:m.t
 C.forEach((c,j)=>{if(!pubUsed.has(j))out.push({k:'pub',t:c.t,d:c.d,st:4,p:'ig',url:c.url,views:c.views,mi:-1})});return out}
 function upcoming(n){return items().filter(x=>x.k!='pub'&&x.st<4&&x.d>=iso(T0)).sort((a,b)=>a.d.localeCompare(b.d)||(a.tm||'').localeCompare(b.tm||'')).slice(0,n)}
 function calTitle(){if(S.cv=='week'){const a=S.calW,b=add(a,6);return `${fd(a)} – ${a.getMonth()==b.getMonth()?b.getDate():fd(b)}, ${b.getFullYear()}`}return S.calM.toLocaleDateString('en-US',{month:'long',year:'numeric'})}
-let evI=0;function calendar(){evI=0;const ck=[S.cv,S.pf,iso(S.calM),iso(S.calW)].join();const enter=ck!=S.ck;S.ck=ck;const I=items().filter(x=>S.pf=='all'||x.p==S.pf).sort((a,b)=>(a.tm||'99').localeCompare(b.tm||'99'));
+let evI=0;function calendar(){if(S.calFx){clearTimeout(S.calT);S.calT=setTimeout(()=>{if(S.calFx){S.calFx=false;fillAnim()}},450)}evI=0;const ck=[S.cv,S.pf,iso(S.calM),iso(S.calW)].join();const enter=ck!=S.ck;S.ck=ck;const I=items().filter(x=>S.pf=='all'||x.p==S.pf).sort((a,b)=>(a.tm||'99').localeCompare(b.tm||'99'));
 main.innerHTML=`<div class="view"><div class="head"><div><h1>Calendar</h1><p class="sub">Everything going out, one card per post. <span class="dragtip">${S.cv=='list'?'':S.cv=='board'?'Drag a card to the next column as it moves along.':'Drag a post to another day to move it.'}</span></p></div><button class="btn pri" data-new="1">+ New post</button></div>
 <div class="bar2"><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${S.cv=='list'||S.cv=='board'?'':`<button class="btn sm" data-cm="-1" aria-label="Previous">‹</button><b style="font:600 20px var(--hf);min-width:150px;text-align:center">${calTitle()}</b><button class="btn sm" data-cm="1" aria-label="Next">›</button><button class="btn sm" data-cm="0">Today</button>`}</span>
 <span style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg">${[['all','All'],['ig','Instagram'],['yt','YouTube']].map(([v,l])=>`<button data-pf="${v}" class="${S.pf==v?'on':''}">${l}</button>`).join('')}</div><div class="seg">${[['month','Month'],['week','Week'],['board','Board'],['list','List']].map(([v,l])=>`<button data-cv="${v}" class="${S.cv==v?'on':''}">${l}</button>`).join('')}</div></span></div>
@@ -463,6 +471,22 @@ async function popFly(g,tgt,col){if(calm()||!tgt){g.remove();tgt?.classList.add(
  const tr=setInterval(()=>{const b=g.getBoundingClientRect(),d=document.createElement('i'),c=['#c9a13b','#e9cf85','#fff3cf'][Math.random()*3|0];d.className='trail';Object.assign(d.style,{left:b.left+b.width/2-5+rnd(-14,14)+'px',top:b.top+b.height/2-5+rnd(-14,14)+'px',background:c});document.body.appendChild(d);d.animate([{opacity:.75,transform:'scale(1.2)'},{opacity:0,transform:'scale(.1)'}],{duration:520}).onfinish=()=>d.remove()},28);
  await g.animate(kf,{duration:2100,easing:'cubic-bezier(.45,.05,.55,.95)',fill:'forwards'}).finished;
  clearInterval(tr);g.remove();confetti(cx,cy);burst(cx,cy);tgt.classList.remove('pulse');void tgt.offsetWidth;tgt.classList.add('pulse');tgt.animate?.([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(.98)'},{transform:'none'}],{duration:520,easing:'ease-out'})}
+/* opening the calendar: a pile of post cards flies into the days, one by one, and a counter fills up */
+async function fillAnim(){if(calm())return;const grid=main.querySelector('.cal,.wkv');if(!grid)return;const all=[...grid.querySelectorAll('.ev')].filter(e=>e.getClientRects().length);if(all.length<2)return;
+ const evs=all.slice(0,60),N=all.length,gr=grid.getBoundingClientRect();evs.forEach(e=>e.style.visibility='hidden');
+ const pile=document.createElement('div');pile.className='pile';pile.style.left=Math.max(12,gr.left+18)+'px';pile.style.top=Math.min(innerHeight-200,Math.max(80,gr.top+50))+'px';document.body.appendChild(pile);
+ const cnt=document.createElement('div');cnt.className='fillcnt';let done=N-evs.length;cnt.textContent=`Planning your month… ${done} of ${N}`;document.body.appendChild(cnt);
+ const cards=evs.map(e=>{const c=document.createElement('div');c.className='pc2 '+(e.classList[1]||'');c.innerHTML=`<i>${e.querySelector('.et')?.innerHTML||''}</i><span>${esc(e.querySelector('.tx')?.textContent||e.title||'')}</span>`;const r=(Math.random()*28-14).toFixed(1);c.dataset.r=r;c.style.transform=`translate(${(Math.random()*36-18).toFixed(0)}px,${(Math.random()*30-15).toFixed(0)}px) rotate(${r}deg)`;return c});
+ [...cards].reverse().forEach(c=>pile.appendChild(c));
+ pile.animate([{opacity:0,transform:'scale(.5) rotate(-8deg)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.3,1.5,.5,1)'});await wait(650);
+ const fl=[],gap=Math.max(40,Math.min(120,2600/evs.length));
+ for(let i=0;i<evs.length;i++){const c=cards[i],e=evs[i];if(!e.isConnected)continue;const a=c.getBoundingClientRect(),z=e.getBoundingClientRect(),r=+c.dataset.r;
+  const f=c.cloneNode(true);f.classList.add('pfly');Object.assign(f.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',transform:'none'});document.body.appendChild(f);c.remove();
+  const dx=z.left+z.width/2-(a.left+a.width/2),dy=z.top+z.height/2-(a.top+a.height/2),sx=Math.max(.15,z.width/a.width),sy=Math.max(.05,z.height/a.height),lift=60+Math.random()*60;
+  fl.push(f.animate([{transform:`rotate(${r}deg)`,opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-lift}px) rotate(${-r}deg) scale(1.08)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`,opacity:.35}],{duration:640,easing:'cubic-bezier(.45,0,.25,1)'}).finished.then(()=>{f.remove();e.style.visibility='';e.classList.remove('land');void e.offsetWidth;e.classList.add('land');done++;cnt.textContent=`Planning your month… ${done} of ${N}`}));
+  await wait(gap)}
+ await Promise.all(fl);all.forEach(e=>e.style.visibility='');pile.remove();cnt.textContent=`✓ ${N} posts on your calendar`;cnt.classList.add('ok');confetti(gr.left+gr.width/2,gr.top+30);
+ await wait(1700);cnt.animate([{opacity:1},{opacity:0,transform:'translate(-50%,-12px)'}],{duration:420,fill:'forwards'}).onfinish=()=>cnt.remove()}
 function closeGap(el){const par=el.parentNode;if(!par)return;const sib=[...par.children].filter(n=>n!==el),b=sib.map(n=>n.getBoundingClientRect());el.remove();
  sib.forEach((n,i)=>{const r=n.getBoundingClientRect(),dx=b[i].left-r.left,dy=b[i].top-r.top;if(dx||dy)n.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:440,easing:'cubic-bezier(.3,0,.2,1)'})})}
 function blocked(x,s,el){const cur=stg(x);if(s<=cur)return false;const miss=missing(x,cur,s);if(!miss.length)return false;
@@ -691,7 +715,7 @@ catch(e){toast(e?.code=='rate_limited'?'Claude is busy — try again in a minute
 const V={today,record:recordView,overview,posts:postsView,calendar,studio,sort:sorter,trends:trendsView,ideas,competitors,'plan-idea':()=>plan('plan-idea'),'plan-planned':()=>plan('plan-planned'),'plan-approved':()=>plan('plan-approved'),'plan-scheduled':()=>plan('plan-scheduled')};
 const ALIAS={'plan-script':'plan-planned','plan-film':'plan-planned','plan-edit':'plan-planned',home:'overview',analytics:'overview',instagram:'calendar',youtube:'calendar'};
 const cur=()=>{const h=location.hash.slice(1);return V[h]?h:ALIAS[h]||'overview'};
-let lastV='';function go(){const v=cur(),fresh=v!=lastV;lastV=v;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));if(ro){ro.disconnect();ro=null}V[v]();if(!fresh)main.firstElementChild?.classList.add('still');
+let lastV='';function go(){const v=cur(),fresh=v!=lastV;lastV=v;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));if(ro){ro.disconnect();ro=null}if(fresh&&v=='calendar')S.calFx=true;V[v]();if(!fresh)main.firstElementChild?.classList.add('still');
  /* opening a page: its cards spin in and pop into place, one after another */
  else if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const vw=main.firstElementChild;if(vw){vw.querySelectorAll('.pc,.card,.tile,.rec,.stagebar .sp,.board .col,.todaybar,.band,.wk,.fold,.roll').forEach((e,i)=>{e.style.setProperty('--k',Math.min(i,16));e.style.setProperty('--r',i%2?1:-1)});vw.classList.add('enterfx')}}
 const mcN=items().filter(x=>x.k=='mc'&&x.d>=iso(T0)).length,rc=$('reccnt');if(rc)rc.textContent=posts.filter(x=>x.batch&&stg(x)<2).length||'';document.querySelectorAll('[data-c]').forEach(s=>{const n=posts.filter(x=>stg(x)==+s.dataset.c).length+(s.dataset.c=='3'?mcN:0);s.textContent=n||''});
