@@ -265,6 +265,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <a href="#sort" data-v="sort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><path d="M3 15h18M3 19h12"/></svg>Sort my saves</a>
   <div class="ng">Library</div>
   <a href="#ideas" data-v="ideas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Format library</a>
+  <a href="#thumbs" data-v="thumbs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="16" cy="11" r="2.5"/><path d="M6 10h5M6 14h4"/></svg>Thumbnails</a>
   <a href="#competitors" data-v="competitors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4a3.5 3.5 0 0 1 0 7M18 14c2.5.6 4 2.6 4 6"/></svg>Competitors</a>
   <div class="next" id="next"></div>
 </nav>
@@ -323,7 +324,7 @@ const IDEAS=[
 {n:'Behind the scenes',pl:['ig'],ty:{ig:'Story'},pil:'Behind the scenes',what:'Sunday prep, study time, travel days, your team.',why:'It makes you feel human and keeps daily contact through Stories without a big production.',hooks:["What a pastor's Saturday actually looks like","How I prepare a sermon in 5 steps"]},
 {n:'Live prayer',pl:['ig','yt'],ty:{ig:'Live',yt:'Live'},pil:'Pray',what:'A weekly live prayer at a set time. Read requests from the comments by name.',why:'Viewers who go live with you comment and stay, and the replay keeps working after.',hooks:["Prayer tonight at 9pm ET — drop your request below","Live: praying over your finances"]}];
 
-let db=null,mcp=null,sample=null,posts=[],comps=[],stats=[],saves=[],stories=[],trends=[],recs=[],profile={},coachTxt='',coachBusy=false;
+let db=null,mcp=null,sample=null,posts=[],comps=[],stats=[],saves=[],stories=[],thumbs=[],trends=[],recs=[],profile={},coachTxt='',coachBusy=false;
 const L={evo:SNAP.evo,reels:SNAP.reels,feed:[],best:SNAP.best,sched:SNAP.sched.map(([d,tm,t,id])=>({d,tm,t,text:t,id:id||''})),live:false,at:null,err:''};
 const S={rng:7,calM:new Date(T0.getFullYear(),T0.getMonth(),1),cv:innerWidth<600?'week':'month',calW:monday(T0),pf:'all',sf:'all',sid:null,step:2,tab:'Write',resp:'',respKind:'',busy:false,sel:iso(T0)};
 const main=document.getElementById('main');let ro=null,ctl=null;
@@ -342,7 +343,7 @@ const b=L.feed.map(r=>({d:ymd(r[0]),t:first(r[1]),url:r[2],views:num(r[3]),reach
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?esc(u):'';
 
 /* storage */
-const COLS={posts:[()=>posts,a=>posts=a],comps:[()=>comps,a=>comps=a],stats:[()=>stats,a=>stats=a],saves:[()=>saves,a=>saves=a],recs:[()=>recs,a=>recs=a],stories:[()=>stories,a=>stories=a]};
+const COLS={posts:[()=>posts,a=>posts=a],comps:[()=>comps,a=>comps=a],stats:[()=>stats,a=>stats=a],saves:[()=>saves,a=>saves=a],recs:[()=>recs,a=>recs=a],stories:[()=>stories,a=>stories=a],thumbs:[()=>thumbs,a=>thumbs=a]};
 async function put(c,id,data,quiet){const[g,s]=COLS[c];s([...g().filter(x=>x.id!=id),{...data,id}]);if(!quiet)go();
   if(!db)return;try{await db.collection(c).doc(id).set(data)}catch(e){toast(e?.code=='quota_exceeded'?'Storage is full — delete some items.':'Couldn’t save that change. Try again.')}}
 async function del(c,id){const[g,s]=COLS[c];s(g().filter(x=>x.id!=id));go();if(!db)return;try{await db.collection(c).doc(id).delete()}catch(e){toast('Couldn’t delete. Try again.')}}
@@ -641,6 +642,70 @@ async function demo(){if(S.busy||queue.length)return;const T=$('thumbs');if(!T)r
 
 /* library + competitors */
 function ideas(){main.innerHTML=`<div class="view"><div class="head"><div><h1>Format library</h1><p class="sub">Formats that work for faith creators. Tap a hook to start a post from it.</p></div></div><div class="grid three">${IDEAS.map((i,ix)=>`<div class="card idea"><div class="row-btns" style="margin-bottom:10px">${i.pl.map(ptag).join('')}<span class="tag">${i.pil}</span></div><h3>${i.n}</h3><p>${i.what}</p><p><b style="color:var(--ink);font-weight:600">Why it works:</b> ${i.why}</p><ul style="list-style:none;padding:0">${i.hooks.map((h,j)=>`<li><button class="btn sm" style="white-space:normal;text-align:left;padding:6px 10px;width:100%" data-hook="${ix}:${j}">${esc(h)}</button></li>`).join('')}</ul></div>`).join('')}</div></div>`}
+/* Thumbnail designs live in `thumbs`. Your photo stays in this tab only; it is never saved. */
+const TPAL={navy:['#0c1730','#1d3b74','#f2c14e','#ffffff'],ember:['#160b07','#5c1f0f','#ffb23f','#ffffff'],storm:['#070d18','#233a57','#8fd3ff','#ffffff'],gold:['#1c1203','#6b4a0c','#ffd66b','#ffffff'],crimson:['#12070b','#4d0d1f','#ff4f5e','#ffffff'],light:['#fbf6ea','#ead9b0','#b8860b','#1b1408']};
+let tPhoto=null;const tPh={};
+/* a photo with its background removed (transparent corners) is drawn as a cutout in front of the graphics */
+function tCut(img){if(img._cut!=null)return img._cut;try{const k=document.createElement('canvas');k.width=40;k.height=40;const c=k.getContext('2d');c.drawImage(img,0,0,40,40);const d=c.getImageData(0,0,40,40).data,a=i=>d[i*4+3];img._cut=[0,39,1560,1599].some(i=>a(i)<200)}catch(e){img._cut=false}return img._cut}
+function tFit(c,lines,maxW,maxH,start){let fs=start;for(;fs>40;fs-=4){c.font=`800 ${fs}px "Plus Jakarta Sans", Arial, sans-serif`;if(lines.every(l=>c.measureText(l).width<=maxW)&&lines.length*fs*1.02<=maxH)break}return fs}
+function tSil(c,cx,W,H,acc,pose){c.save();c.globalAlpha=.16;c.fillStyle='#fff';c.beginPath();c.arc(cx,300,112,0,Math.PI*2);c.fill();c.beginPath();c.moveTo(cx-250,H);c.bezierCurveTo(cx-240,520,cx-150,450,cx,450);c.bezierCurveTo(cx+150,450,cx+240,520,cx+250,H);c.closePath();c.fill();c.restore();
+ c.save();c.setLineDash([14,10]);c.lineWidth=4;c.strokeStyle=acc;c.globalAlpha=.75;c.beginPath();c.arc(cx,300,112,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(cx-250,H-2);c.bezierCurveTo(cx-240,520,cx-150,450,cx,450);c.bezierCurveTo(cx+150,450,cx+240,520,cx+250,H-2);c.stroke();c.restore();
+ c.font='800 30px "Plus Jakarta Sans", Arial, sans-serif';const t='YOUR PHOTO',tw=c.measureText(t).width;c.fillStyle=acc;tRound(c,cx-tw/2-20,556,tw+40,50,25);c.fill();c.fillStyle='#111';c.textAlign='center';c.fillText(t,cx,592);
+ if(pose){c.font='600 22px "Plus Jakarta Sans", Arial, sans-serif';c.fillStyle='#ffffffd0';tWrap(c,pose,380).slice(0,2).forEach((l,i)=>c.fillText(l,cx,640+i*28))}c.textAlign='left'}
+function tWrap(c,t,w){const o=[];let l='';for(const x of String(t).split(/\s+/)){const tt=l?l+' '+x:x;if(c.measureText(tt).width>w&&l){o.push(l);l=x}else l=tt}if(l)o.push(l);return o}
+function tRound(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function tBack(c,x,acc,W,H,cx){const g=x.gfx;c.save();
+ if(g=='door'){const dw=300,dh=520,dx=cx-dw/2,dy=H-dh-40;const lg=c.createLinearGradient(0,dy,0,dy+dh);lg.addColorStop(0,'#fff8e0');lg.addColorStop(1,acc);c.shadowColor=acc;c.shadowBlur=90;c.fillStyle=lg;c.fillRect(dx,dy,dw,dh);c.shadowBlur=0;c.globalAlpha=.35;c.fillStyle=acc;c.beginPath();c.moveTo(dx,dy+dh);c.lineTo(dx+dw,dy+dh);c.lineTo(dx+dw+180,H);c.lineTo(dx-180,H);c.fill();c.globalAlpha=1;c.fillStyle='#00000055';c.beginPath();c.moveTo(dx+dw,dy);c.lineTo(dx+dw+70,dy+40);c.lineTo(dx+dw+70,dy+dh+30);c.lineTo(dx+dw,dy+dh);c.fill()}
+ if(g=='question'||g=='num'){c.font=`800 ${g=='num'?560:640}px "Plus Jakarta Sans", Arial, sans-serif`;c.textAlign='center';c.globalAlpha=.9;c.fillStyle=acc;c.shadowColor='#000a';c.shadowBlur=40;c.fillText(g=='num'?(x.num||'10'):'?',cx+(g=='num'?40:150)*(cx>640?1:-1),H-60);c.textAlign='left'}
+ if(g=='rays'||g=='cross'){const ox=cx,oy=g=='cross'?250:-40;for(let i=0;i<14;i++){const a=Math.PI*(i/13);c.globalAlpha=.10+.06*(i%2);c.fillStyle=acc;c.beginPath();c.moveTo(ox,oy);c.lineTo(ox+Math.cos(a)*1400-60,oy+Math.sin(a)*1400);c.lineTo(ox+Math.cos(a)*1400+60,oy+Math.sin(a)*1400);c.fill()}
+  const rg=c.createRadialGradient(ox,Math.max(oy,60),10,ox,Math.max(oy,60),420);rg.addColorStop(0,acc+'aa');rg.addColorStop(1,acc+'00');c.globalAlpha=1;c.fillStyle=rg;c.fillRect(0,0,W,H)}
+ if(g=='cross'){c.globalAlpha=1;c.shadowColor=acc;c.shadowBlur=50;c.strokeStyle='#fff6d8';c.lineWidth=18;c.strokeRect(cx-34,40,68,600);c.strokeRect(cx-190,170,380,68)}
+ if(g=='crack'){c.strokeStyle='#ffffff';c.lineCap='round';const P=[[0,140],[220,190],[300,120],[470,260],[560,230],[700,380],[820,350],[930,520],[1080,480],[1280,640]];c.globalAlpha=.85;c.lineWidth=7;c.shadowColor=acc;c.shadowBlur=24;c.beginPath();P.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b));c.stroke();c.lineWidth=3;c.globalAlpha=.5;[[470,260,430,360],[700,380,760,470],[930,520,880,640],[300,120,340,40]].forEach(([a,b,d,e])=>{c.beginPath();c.moveTo(a,b);c.lineTo(d,e);c.stroke()})}
+ c.restore()}
+function tFront(c,x,acc,W,H,R,tx,ty){const g=x.gfx;c.save();
+ if(g=='arrow'){const sx=R?640:640,dir=R?1:-1;c.strokeStyle=acc;c.fillStyle=acc;c.lineWidth=22;c.lineCap='round';c.shadowColor='#000a';c.shadowBlur=18;c.beginPath();c.moveTo(sx-dir*40,560);c.quadraticCurveTo(sx+dir*60,600,sx+dir*170,470);c.stroke();c.beginPath();c.translate(sx+dir*170,470);c.rotate(dir>0?-.9:-2.25);c.moveTo(34,0);c.lineTo(-24,-30);c.lineTo(-24,30);c.closePath();c.fill()}
+ if(g=='stamp'&&x.stamp){c.translate(tx+260,Math.min(ty+10,H-62));c.rotate(-.12);c.font='800 54px "Plus Jakarta Sans", Arial, sans-serif';const t=x.stamp.toUpperCase(),w=c.measureText(t).width+60;c.fillStyle='#000000aa';tRound(c,-w/2,-48,w,92,14);c.fill();c.lineWidth=8;c.strokeStyle=acc;tRound(c,-w/2,-48,w,92,14);c.stroke();c.fillStyle=acc;c.textAlign='center';c.fillText(t,0,18)}
+ c.restore()}
+function drawDesign(cv,x,img){const W=1280,H=720;cv.width=W;cv.height=H;const c=cv.getContext('2d');const[b1,b2,acc,ink]=TPAL[x.pal]||TPAL.navy,R=x.lay!='left',cx=R?W*.73:W*.27;
+ const g=c.createLinearGradient(R?0:W,0,R?W:0,H);g.addColorStop(0,b1);g.addColorStop(1,b2);c.fillStyle=g;c.fillRect(0,0,W,H);
+ const vg=c.createRadialGradient(cx,H*.45,60,cx,H*.45,700);vg.addColorStop(0,'#ffffff18');vg.addColorStop(1,'#00000000');c.fillStyle=vg;c.fillRect(0,0,W,H);
+ tBack(c,x,acc,W,H,cx);
+ if(img&&tCut(img)){const s=Math.min(W*.56/img.width,H*.98/img.height),iw=img.width*s,ih=img.height*s;c.save();c.shadowColor='#000';c.shadowBlur=40;c.drawImage(img,cx-iw/2,H-ih,iw,ih);c.restore()}
+ else if(img){const px=R?W*.44:0,pw=W*.56,s=Math.max(pw/img.width,H/img.height),iw=img.width*s,ih=img.height*s;c.save();c.beginPath();c.rect(px,0,pw,H);c.clip();c.drawImage(img,px+(pw-iw)/2,(H-ih)/2*.6,iw,ih);c.restore();
+  const fg=c.createLinearGradient(R?px:px+pw,0,R?px+260:px+pw-260,0);fg.addColorStop(0,b1);fg.addColorStop(1,b1+'00');c.fillStyle=fg;c.fillRect(R?px:px+pw-260,0,260,H)}
+ else tSil(c,cx,W,H,acc,x.pose);
+ const lines=(x.lines||[]).map(l=>String(l).toUpperCase()).filter(Boolean),chk=x.gfx=='checks',tx=R?64:W*.5,maxW=(R?W*.52:W*.47)-(chk?96:40),top=x.tag||x.badge?150:80;
+ const fs=tFit(c,lines,maxW,H-top-70,x.fs||150),lh=fs*1.02,th=lines.length*lh;let y=top+(H-top-50-th)/2+fs*.82;
+ lines.forEach((l,i)=>{const hl=(x.hl||[]).includes(i),lx=tx+(chk?96:0);c.font=`800 ${fs}px "Plus Jakarta Sans", Arial, sans-serif`;
+  if(chk){const bs=Math.min(70,fs*.8),by=y-fs*.72;c.lineWidth=7;c.strokeStyle='#ffffff';c.strokeRect(tx+6,by,bs,bs);if(hl){c.strokeStyle=acc;c.lineWidth=14;c.lineCap='round';c.beginPath();c.moveTo(tx+16,by+bs*.5);c.lineTo(tx+6+bs*.42,by+bs-10);c.lineTo(tx+bs+26,by-22);c.stroke()}else{c.strokeStyle='#ff5a5a';c.lineWidth=9;c.beginPath();c.moveTo(tx+18,by+12);c.lineTo(tx+bs-6,by+bs-12);c.moveTo(tx+bs-6,by+12);c.lineTo(tx+18,by+bs-12);c.stroke()}}
+  if(hl&&x.hlbox){const w=c.measureText(l).width;c.fillStyle=acc;c.fillRect(lx-14,y-fs*.8,w+28,fs*.98);c.fillStyle=b1;c.fillText(l,lx,y)}
+  else{c.lineJoin='round';c.lineWidth=fs*.12;c.strokeStyle='#000000';c.shadowColor='#000c';c.shadowBlur=22;c.strokeText(l,lx,y);c.shadowBlur=0;c.fillStyle=hl?acc:ink;c.fillText(l,lx,y)}
+  y+=lh});
+ c.font='800 26px "Plus Jakarta Sans", Arial, sans-serif';let bx=tx;[[x.tag,'#ffffff','#111'],[x.badge,acc,'#111']].forEach(([t,bg,fg])=>{if(!t)return;t=t.toUpperCase();const w=c.measureText(t).width+36;c.fillStyle=bg;tRound(c,bx,56,w,48,24);c.fill();c.fillStyle=fg;c.fillText(t,bx+18,89);bx+=w+12});
+ tFront(c,x,acc,W,H,R,tx,y)}
+
+function thumbsView(){const T=[...thumbs].sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999')||String(a.v).localeCompare(String(b.v)));
+main.innerHTML=`<div class="view"><div class="head"><div><h1>Thumbnails</h1><p class="sub">Two options for every YouTube episode. Add your photo, download the one you like, and upload it in YouTube Studio. Use YouTube's “Test & compare” to let your audience pick between A and B.</p></div><div class="row-btns"><label class="btn gold" for="tall" style="display:inline-flex;align-items:center;margin:0;color:var(--onGold)">${tPhoto?'Change your photo':'Add your photo'}</label><input type="file" id="tall" accept="image/*" hidden></div></div>
+<div class="safe" style="margin:0 0 16px"><b>Best results:</b> use a photo with the background removed. On iPhone, open the photo, press and hold on yourself, then tap <b>Share → Save Image</b>; that saves a cutout. Cutouts stand in front of the graphics. A regular photo also works and fades into the design. Your photo stays on this device and isn't saved to the dashboard.</div>
+${T.length?`<div class="grid tw2">${T.map(x=>{const p=posts.find(q=>q.id==x.pid);return `<div class="card"><canvas data-tcv="${esc(x.id)}" width="1280" height="720" style="width:100%;aspect-ratio:16/9;border-radius:12px;display:block;background:#0c1730"></canvas>
+<div class="bar2" style="margin:12px 0 2px"><b style="font-size:15px">${esc(x.title)}</b><span class="tag goalt">Option ${esc(x.v)}</span></div>
+<p class="mu" style="margin:0 0 4px;font-size:14px">${x.d?fd(pd(x.d))+' · ':''}${esc(x.why||'')}</p><p style="margin:0 0 10px;font-size:14px"><b>Your photo:</b> ${esc(x.pose||'')}</p>
+<div class="row-btns"><label class="btn sm" for="tp-${esc(x.id)}" style="display:inline-flex;align-items:center;margin:0;color:var(--ink)">${tPh[x.id]?'Change photo':'Different photo'}</label><input type="file" id="tp-${esc(x.id)}" data-tph="${esc(x.id)}" accept="image/*" hidden><button class="btn sm" data-ted="${esc(x.id)}">Edit words</button>${p?`<button class="btn sm" data-ed="${esc(p.id)}">Open episode</button>`:''}<button class="btn sm gold" data-tdl="${esc(x.id)}">Download PNG</button></div></div>`}).join('')}</div>`:'<div class="empty">No thumbnails yet.</div>'}</div>`;
+T.forEach(x=>{const cv=main.querySelector(`[data-tcv="${CSS.escape(x.id)}"]`);if(cv)drawDesign(cv,x,tPh[x.id]||tPhoto)});
+document.fonts.load('800 80px "Plus Jakarta Sans"').then(()=>T.forEach(x=>{const cv=main.querySelector(`[data-tcv="${CSS.escape(x.id)}"]`);if(cv)drawDesign(cv,x,tPh[x.id]||tPhoto)})).catch(()=>{});
+const rd=async f=>{try{return await createImageBitmap(f)}catch(e){toast('Couldn’t read that image.');return null}};
+$('tall').onchange=async e=>{const b=e.target.files[0]&&await rd(e.target.files[0]);if(b){tPhoto=b;go();toast('Your photo is on every thumbnail')}};
+main.querySelectorAll('[data-tph]').forEach(i=>i.onchange=async e=>{const b=e.target.files[0]&&await rd(e.target.files[0]);if(b){tPh[i.dataset.tph]=b;go()}})}
+function thumbForm(x){modal(`<h2>Edit thumbnail words</h2><p class="mu" style="margin:0">Keep it to 2–6 big words. One idea per line.</p>
+<label for="tl">Lines</label><textarea id="tl" rows="4">${esc((x.lines||[]).join('\n'))}</textarea>
+<label for="thl">Gold lines (numbers, e.g. 2 or 2,3)</label><input id="thl" value="${esc((x.hl||[]).map(n=>n+1).join(','))}">
+<div class="f2"><div><label for="ttag">Small label</label><input id="ttag" value="${esc(x.tag||'')}" maxlength="24"></div><div><label for="tbad">Badge</label><input id="tbad" value="${esc(x.badge||'')}" placeholder="e.g. Part 1" maxlength="18"></div></div>
+<div class="f2"><div><label for="tpal">Colors</label><select id="tpal">${[['navy','Navy & gold'],['ember','Ember'],['storm','Storm blue'],['gold','Gold light'],['crimson','Crimson']].map(([k2,l])=>`<option value="${k2}" ${x.pal==k2?'selected':''}>${l}</option>`).join('')}</select></div><div><label for="tlay">Photo side</label><select id="tlay"><option value="right" ${x.lay!='left'?'selected':''}>Right</option><option value="left" ${x.lay=='left'?'selected':''}>Left</option></select></div></div>
+<div class="mft"><button type="button" class="btn" data-x="1">Cancel</button><button class="btn pri">Save</button></div>`,()=>{const lines=$('tl').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,5);if(!lines.length)return;
+const hl=$('thl').value.split(/[^0-9]+/).map(Number).filter(n=>n>=1&&n<=lines.length).map(n=>n-1);close();put('thumbs',x.id,{...clean(x),lines,hl,tag:$('ttag').value.trim(),badge:$('tbad').value.trim(),pal:$('tpal').value,lay:$('tlay').value});toast('Thumbnail saved')})}
+async function dlDesign(id){const x=thumbs.find(t=>t.id==id);if(!x)return;let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
+if(!dl){toast('Downloads work when you open this page on claude.ai.');return}const cv=document.createElement('canvas');drawDesign(cv,x,tPh[id]||tPhoto);
+cv.toBlob(async b=>{try{await dl.save({filename:`thumbnail-${String(x.title).replace(/[^\w]+/g,'-').slice(0,40)}-${x.v}.png`,data:b});toast('Thumbnail saved')}catch(e){toast('Download was cancelled.')}},'image/png')}
 function competitors(){const L2=[...comps].sort((a,b)=>(num(b.f)||0)-(num(a.f)||0)),fm=Math.max(1,...L2.map(c=>num(c.f)||0));
 main.innerHTML=`<div class="view"><div class="head"><div><h1>Competitors</h1><p class="sub">${comps.length} creators tracked · public numbers, edit any time</p></div><button class="btn pri" data-cadd="1">+ Add</button></div>
 <div class="card" style="margin-bottom:14px"><h2>Instagram followers</h2>${L2.filter(c=>num(c.f)).map(c=>`<div class="row" style="grid-template-columns:150px minmax(0,1fr) 64px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</span><div class="bar" style="height:14px"><i style="width:${c.f/fm*100}%;background:var(--gold)"></i></div><span style="text-align:right">${k(c.f)}</span></div>`).join('')||'<div class="empty">No follower counts yet</div>'}</div>
@@ -716,7 +781,7 @@ const E=evo().slice(-30),C=content().slice(0,8),best=[...L.best].sort((a,b)=>b[1
 const data=`Last 30 days Instagram: ${sum(E,'v')} views, ${sum(E,'n')} posts, followers ${E.at(-1)?.f} (gained ${sum(E,'g')}, lost ${sum(E,'l')}).\nRecent posts (views/reach/interactions):\n${C.map(c=>`- ${c.d} ${c.kind} "${c.t}": ${c.views}/${c.reach}/${c.inter}`).join('\n')}\nBest time: ${DAYL[best[0]-1]} ${hr(best[2])}.\nComing up: ${upcoming(6).map(u=>u.d+' '+u.t).join('; ')||'nothing'}.\nIdeas in planner: ${posts.filter(p=>stg(p)==0).map(p=>p.t).slice(0,8).join('; ')||'none'}.\nTrends researched: ${trends.map(t=>t.title).slice(0,6).join('; ')||'none'}.`;
 try{const r=await sample(`${VOICE}\n\n${data}\n\nYou are his growth coach. In under 170 words: 1) one sentence on what the numbers say, 2) the next 3 posts he should make this week — for each: day, format, a scroll-stopping hook, and why it should grow the account. Plain text, short lines, no markdown symbols.`,{modelTier:'default',onText:({text})=>{coachTxt=text;const el=$('coach');if(el)el.textContent=text}});coachTxt=r.text}
 catch(e){toast(e?.code=='rate_limited'?'Claude is busy — try again in a minute.':'Claude couldn’t answer. Try again.')}coachBusy=false;go()}
-const V={today,record:recordView,overview,posts:postsView,calendar,studio,sort:sorter,trends:trendsView,ideas,competitors,'plan-idea':()=>plan('plan-idea'),'plan-planned':()=>plan('plan-planned'),'plan-approved':()=>plan('plan-approved'),'plan-scheduled':()=>plan('plan-scheduled')};
+const V={today,record:recordView,overview,posts:postsView,calendar,studio,sort:sorter,trends:trendsView,ideas,competitors,thumbs:thumbsView,'plan-idea':()=>plan('plan-idea'),'plan-planned':()=>plan('plan-planned'),'plan-approved':()=>plan('plan-approved'),'plan-scheduled':()=>plan('plan-scheduled')};
 const ALIAS={'plan-script':'plan-planned','plan-film':'plan-planned','plan-edit':'plan-planned',home:'overview',analytics:'overview',instagram:'calendar',youtube:'calendar'};
 const cur=()=>{const h=location.hash.slice(1);return V[h]?h:ALIAS[h]||'overview'};
 let lastV='';function go(){const v=cur(),fresh=v!=lastV;lastV=v;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));if(ro){ro.disconnect();ro=null}if(fresh&&v=='calendar')S.calFx=true;V[v]();if(!fresh)main.firstElementChild?.classList.add('still');
@@ -827,6 +892,7 @@ else if(d.mc)toast('This is a draft in Metricool. Open Metricool to edit or publ
 else if(d.cv){if(d.cv=='week'&&S.cv=='month')S.calW=S.calM.getMonth()==T0.getMonth()&&S.calM.getFullYear()==T0.getFullYear()?monday(T0):monday(S.calM);if(d.cv=='month'&&S.cv=='week')S.calM=new Date(S.calW.getFullYear(),S.calW.getMonth(),1);S.cv=d.cv;go()}
 else if(d.cm){if(S.cv=='week')S.calW=d.cm=='0'?monday(T0):add(S.calW,7*d.cm);else S.calM=d.cm=='0'?new Date(T0.getFullYear(),T0.getMonth(),1):new Date(S.calM.getFullYear(),S.calM.getMonth()+ +d.cm,1);go()}
 else if(d.hook){const[i,j]=d.hook.split(':').map(Number),I=IDEAS[i],p=I.pl[0];postForm(null,{p,ty:I.ty[p],pil:I.pil,t:I.hooks[j],c:I.n+' — '+I.what,ps:0})}
+else if(d.ted){const x=thumbs.find(t=>t.id==d.ted);if(x)thumbForm(x)}else if(d.tdl)dlDesign(d.tdl);
 else if(d.sday){S.sday=d.sday;go()}else if(d.story){const s=stories.find(x=>x.id==d.story);if(!s)return;put('posts',uid(),{p:'ig',ty:'Story',t:s.title,c:[s.txt?'On screen: '+s.txt:'',s.stk?'Sticker: '+s.stk:'',s.how||''].filter(Boolean).join('\n'),ps:0,d:'',pil:''});toast('Added to your ideas')}
 else if(d.promote){const s=saves.find(x=>x.id==d.promote);if(!s)return;put('posts',uid(),{p:'ig',ty:/carousel/i.test(s.kind)?'Carousel':'Reel',t:s.title,c:s.note||'',ps:+(d.st||0),d:'',pil:''});del('saves',s.id);toast('Added to your planner')}
 else if(d.unsave)del('saves',d.unsave);else if(d.clear){for(const s of saves.filter(x=>x.b=='letgo'))del('saves',s.id)}
@@ -849,7 +915,7 @@ watch('getBestTimeToPostByNetwork',{brandId:BRAND,fromDate:stamp(T0),toDate:stam
 if(!db){clearTimeout(timer);banner('Saving is off in this view. Open the dashboard on claude.ai while signed in to keep your changes.');return}
 const fail=e=>{clearTimeout(timer);banner(e?.code=='revoked'?'Saving was turned off for this view.':'Couldn’t reach your saved content. Changes may not be kept.')};
 const sub=(c,fn)=>db.collection(c).onSnapshot(s=>{fn(s.docs.map(x=>({...x.data(),id:x.id})));if(!s.metadata.fromCache){clearTimeout(timer);banner('')}if(!(S.busy&&cur()=='sort'))go()},fail);
-sub('posts',a=>posts=a);sub('comps',a=>comps=a);sub('stats',a=>stats=a);sub('saves',a=>saves=a);sub('trends',a=>trends=a);sub('recs',a=>recs=a);sub('stories',a=>stories=a);
+sub('posts',a=>posts=a);sub('comps',a=>comps=a);sub('stats',a=>stats=a);sub('saves',a=>saves=a);sub('trends',a=>trends=a);sub('recs',a=>recs=a);sub('stories',a=>stories=a);sub('thumbs',a=>thumbs=a);
 db.doc('settings/profile').onSnapshot(s=>{profile=s.exists?{...s.data()}:{};go()},fail)})();
 }
 </script>
