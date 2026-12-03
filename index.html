@@ -323,7 +323,7 @@ const IDEAS=[
 {n:'Behind the scenes',pl:['ig'],ty:{ig:'Story'},pil:'Behind the scenes',what:'Sunday prep, study time, travel days, your team.',why:'It makes you feel human and keeps daily contact through Stories without a big production.',hooks:["What a pastor's Saturday actually looks like","How I prepare a sermon in 5 steps"]},
 {n:'Live prayer',pl:['ig','yt'],ty:{ig:'Live',yt:'Live'},pil:'Pray',what:'A weekly live prayer at a set time. Read requests from the comments by name.',why:'Viewers who go live with you comment and stay, and the replay keeps working after.',hooks:["Prayer tonight at 9pm ET — drop your request below","Live: praying over your finances"]}];
 
-let db=null,mcp=null,sample=null,posts=[],comps=[],stats=[],saves=[],trends=[],recs=[],profile={},coachTxt='',coachBusy=false;
+let db=null,mcp=null,sample=null,posts=[],comps=[],stats=[],saves=[],stories=[],trends=[],recs=[],profile={},coachTxt='',coachBusy=false;
 const L={evo:SNAP.evo,reels:SNAP.reels,feed:[],best:SNAP.best,sched:SNAP.sched.map(([d,tm,t,id])=>({d,tm,t,text:t,id:id||''})),live:false,at:null,err:''};
 const S={rng:7,calM:new Date(T0.getFullYear(),T0.getMonth(),1),cv:innerWidth<600?'week':'month',calW:monday(T0),pf:'all',sf:'all',sid:null,step:2,tab:'Write',resp:'',respKind:'',busy:false,sel:iso(T0)};
 const main=document.getElementById('main');let ro=null,ctl=null;
@@ -342,7 +342,7 @@ const b=L.feed.map(r=>({d:ymd(r[0]),t:first(r[1]),url:r[2],views:num(r[3]),reach
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?esc(u):'';
 
 /* storage */
-const COLS={posts:[()=>posts,a=>posts=a],comps:[()=>comps,a=>comps=a],stats:[()=>stats,a=>stats=a],saves:[()=>saves,a=>saves=a],recs:[()=>recs,a=>recs=a]};
+const COLS={posts:[()=>posts,a=>posts=a],comps:[()=>comps,a=>comps=a],stats:[()=>stats,a=>stats=a],saves:[()=>saves,a=>saves=a],recs:[()=>recs,a=>recs=a],stories:[()=>stories,a=>stories=a]};
 async function put(c,id,data,quiet){const[g,s]=COLS[c];s([...g().filter(x=>x.id!=id),{...data,id}]);if(!quiet)go();
   if(!db)return;try{await db.collection(c).doc(id).set(data)}catch(e){toast(e?.code=='quota_exceeded'?'Storage is full — delete some items.':'Couldn’t save that change. Try again.')}}
 async function del(c,id){const[g,s]=COLS[c];s(g().filter(x=>x.id!=id));go();if(!db)return;try{await db.collection(c).doc(id).delete()}catch(e){toast('Couldn’t delete. Try again.')}}
@@ -509,7 +509,11 @@ function groupRows(i){const all=posts.filter(x=>stg(x)==i).map(x=>({x,d:x.d||''}
 function plan(v){const[i,t,d]=PLAN[v];const bank=i==0?saves.filter(s=>s.b=='bank'):[];if(!S.grp){try{S.grp=localStorage.getItem('grp')||'week'}catch(e){S.grp='week'}}
 main.innerHTML=`<div class="view">${stageBar(i)}<div class="head"><div><h1>${t}</h1><p class="sub">${d}</p></div><div class="row-btns"><div class="seg">${[['week','By week'],['type','By type']].map(([k2,l])=>`<button data-grp="${k2}" class="${S.grp==k2?'on':''}">${l}</button>`).join('')}</div>${i<3?`<button class="btn pri" data-new="1" data-st="${i}">+ Add</button>`:''}</div></div>
 ${groupRows(i)}
-${i==0?`<div class="card" style="margin-top:14px"><div class="bar2"><h2 style="margin:0">From your sorted saves</h2><a href="#sort" style="font-size:14px">Sort more →</a></div>${bank.map(s=>`<div class="li"><span class="t">${esc(s.title)}</span><span class="tag">${esc(s.kind||'')}</span><button class="btn sm" data-promote="${esc(s.id)}">+ Add to ideas</button></div>`).join('')||'<div class="empty">Screenshots you sort into the Idea bank show up here.</div>'}<p class="mu" style="margin:12px 0 0">Need a starting point? <a href="#ideas">Browse the format library</a>.</p></div>`:''}</div>`}
+${i==0?`<div class="card" style="margin-top:14px"><div class="bar2"><h2 style="margin:0">From your sorted saves</h2><a href="#sort" style="font-size:14px">Sort more →</a></div>${bank.map(s=>`<div class="li"><span class="t">${esc(s.title)}</span><span class="tag">${esc(s.kind||'')}</span><button class="btn sm" data-promote="${esc(s.id)}">+ Add to ideas</button></div>`).join('')||'<div class="empty">Screenshots you sort into the Idea bank show up here.</div>'}<p class="mu" style="margin:12px 0 0">Need a starting point? <a href="#ideas">Browse the format library</a>.</p></div>${storyBank()}`:''}</div>`}
+const SDAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun','Any day'];
+function storyBank(){if(!stories.length)return '';const td=DAYS[(T0.getDay()+6)%7],f=S.sday||'today',dd=f=='today'?td:f,A=stories.filter(s=>f=='all'||s.day==dd||(f=='today'&&s.day=='Any day')).sort((a,b)=>SDAYS.indexOf(a.day)-SDAYS.indexOf(b.day)||(a.o||0)-(b.o||0));
+return `<div class="card" style="margin-top:14px"><div class="bar2"><h2 style="margin:0">Story ideas for engagement</h2><span class="mu" style="font-size:14px">${stories.length} ideas · post these yourself</span></div><p class="mu" style="margin:6px 0 12px">Stickers get people tapping, and every tap tells Instagram to show them your next post. Reply to answers in DMs, then share the best ones back to your Story.</p><div class="seg" style="flex-wrap:wrap;margin-bottom:8px">${[['today','Today'],...SDAYS.map(d=>[d,d]),['all','All']].map(([k2,l])=>`<button data-sday="${k2}" class="${f==k2?'on':''}">${l}</button>`).join('')}</div>
+${A.map(s=>`<details class="li" style="display:block"><summary style="display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none"><span class="t" style="white-space:normal">${esc(s.title)}</span><span class="tag">${esc(s.stk||'')}</span><span class="tag">${esc(s.day||'')}</span></summary><div style="padding:8px 0 4px;font-size:15px;line-height:1.5">${s.txt?`<p style="margin:0 0 6px"><b>On screen:</b> ${esc(s.txt).replace(/\n/g,'<br>')}</p>`:''}${s.how?`<p class="mu" style="margin:0 0 8px">${esc(s.how)}</p>`:''}<button class="btn sm" data-story="${esc(s.id)}">+ Add to ideas</button></div></details>`).join('')||'<div class="empty">Nothing for this day. Try All.</div>'}</div>`}
 
 /* studio */
 const STEPS=[['brief','Brief'],['hook','Hook'],['script','Script'],['cap','Caption'],['shots','Shots'],['thumb','Thumbnail']];
@@ -823,6 +827,7 @@ else if(d.mc)toast('This is a draft in Metricool. Open Metricool to edit or publ
 else if(d.cv){if(d.cv=='week'&&S.cv=='month')S.calW=S.calM.getMonth()==T0.getMonth()&&S.calM.getFullYear()==T0.getFullYear()?monday(T0):monday(S.calM);if(d.cv=='month'&&S.cv=='week')S.calM=new Date(S.calW.getFullYear(),S.calW.getMonth(),1);S.cv=d.cv;go()}
 else if(d.cm){if(S.cv=='week')S.calW=d.cm=='0'?monday(T0):add(S.calW,7*d.cm);else S.calM=d.cm=='0'?new Date(T0.getFullYear(),T0.getMonth(),1):new Date(S.calM.getFullYear(),S.calM.getMonth()+ +d.cm,1);go()}
 else if(d.hook){const[i,j]=d.hook.split(':').map(Number),I=IDEAS[i],p=I.pl[0];postForm(null,{p,ty:I.ty[p],pil:I.pil,t:I.hooks[j],c:I.n+' — '+I.what,ps:0})}
+else if(d.sday){S.sday=d.sday;go()}else if(d.story){const s=stories.find(x=>x.id==d.story);if(!s)return;put('posts',uid(),{p:'ig',ty:'Story',t:s.title,c:[s.txt?'On screen: '+s.txt:'',s.stk?'Sticker: '+s.stk:'',s.how||''].filter(Boolean).join('\n'),ps:0,d:'',pil:''});toast('Added to your ideas')}
 else if(d.promote){const s=saves.find(x=>x.id==d.promote);if(!s)return;put('posts',uid(),{p:'ig',ty:/carousel/i.test(s.kind)?'Carousel':'Reel',t:s.title,c:s.note||'',ps:+(d.st||0),d:'',pil:''});del('saves',s.id);toast('Added to your planner')}
 else if(d.unsave)del('saves',d.unsave);else if(d.clear){for(const s of saves.filter(x=>x.b=='letgo'))del('saves',s.id)}
 else if(d.sortgo)sortAll();else if(d.addnotes){const t=$('notes').value.split('\n').map(s=>s.trim()).filter(Boolean);const ids=t.map(x=>{const id=uid();queue.push({id,text:x,th:''});return id});go();flyIn(ids)}
@@ -844,7 +849,7 @@ watch('getBestTimeToPostByNetwork',{brandId:BRAND,fromDate:stamp(T0),toDate:stam
 if(!db){clearTimeout(timer);banner('Saving is off in this view. Open the dashboard on claude.ai while signed in to keep your changes.');return}
 const fail=e=>{clearTimeout(timer);banner(e?.code=='revoked'?'Saving was turned off for this view.':'Couldn’t reach your saved content. Changes may not be kept.')};
 const sub=(c,fn)=>db.collection(c).onSnapshot(s=>{fn(s.docs.map(x=>({...x.data(),id:x.id})));if(!s.metadata.fromCache){clearTimeout(timer);banner('')}if(!(S.busy&&cur()=='sort'))go()},fail);
-sub('posts',a=>posts=a);sub('comps',a=>comps=a);sub('stats',a=>stats=a);sub('saves',a=>saves=a);sub('trends',a=>trends=a);sub('recs',a=>recs=a);
+sub('posts',a=>posts=a);sub('comps',a=>comps=a);sub('stats',a=>stats=a);sub('saves',a=>saves=a);sub('trends',a=>trends=a);sub('recs',a=>recs=a);sub('stories',a=>stories=a);
 db.doc('settings/profile').onSnapshot(s=>{profile=s.exists?{...s.data()}:{};go()},fail)})();
 }
 </script>
