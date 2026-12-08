@@ -41,6 +41,7 @@ const items=[
  ['bar-next-episode-mar4',{kick:'Faith Lab',label:'Next Month',main:`Who Is Jesus? ${gold('Part 1 of 2')}`,sub:`Thursday, Mar 4${dot}7 PM ET${dot}YouTube`}],
  ['bar-help-988',{kick:'24/7 · Free',label:'Need Help?',main:`Call or text ${gold('988')}`,sub:`Suicide &amp; Crisis Lifeline${dot}confidential`,q:'988'}],
  ['bar-help-domestic-violence',{kick:'24/7 · Free',label:'Not Safe?',main:`Call ${gold('1-800-799-7233')}`,sub:`National Domestic Violence Hotline${dot}thehotline.org`,q:'dv'}],
+  ['bar-salvation',{kick:'Romans 10:9',label:'Say Yes',main:`Ready to follow ${gold('Jesus')}? Pray with me.`,sub:`Then comment “YES”${dot}I’ll send your next steps`}],
 ];
 (async()=>{const br=await chromium.launch();const pg=await br.newPage({viewport:{width:1920,height:1080}});
  await pg.goto('file://'+__dirname+'/base.html');await pg.evaluate(()=>document.fonts.ready);
