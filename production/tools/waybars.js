@@ -25,7 +25,7 @@ const bar=({title,ways,qr})=>`
 const g=C.giving||{},s=C.social||{};const items=[];
 {const w=[];if(g.qr)w.push('SCAN THE CODE');if(g.text_keyword&&g.text_number)w.push(`${B('TEXT')} “${g.text_keyword}” TO ${g.text_number}`);
  if(g.website)w.push(`${B('VISIT')} ${g.website.toUpperCase()}`);for(const x of g.apps||[])w.push(`${B(x.name.toUpperCase())} ${x.handle}`);
- if(w.length)items.push(['bar-giving',{title:'Sow into <span style="font-style:italic;color:#e4c77e">Faith Lab</span>',ways:`${B('WAYS TO GIVE:')} `+w.join(sep),qr:g.qr}]);}
+ if(w.length)items.push(['bar-giving',{title:'Ways to <span style="font-style:italic;color:#e4c77e">Give</span>',ways:w.join(sep),qr:g.qr}]);}
 {const w=[];if(s.website)w.push(`${B('WEB')} ${s.website}`);for(const x of s.networks||[])w.push(`${B(x.name.toUpperCase())} ${x.handle}`);
  if(w.length)items.push(['bar-connect',{title:'Stay <span style="font-style:italic;color:#e4c77e">Connected</span>',ways:w.join(sep),qr:s.qr}]);}
 (async()=>{const br=await chromium.launch();const pg=await br.newPage({viewport:{width:1920,height:1080}});
