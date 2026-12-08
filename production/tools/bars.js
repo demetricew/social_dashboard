@@ -1,47 +1,52 @@
-// Wide "info bar" lower thirds (badge · big label · info lines · optional QR) for Faith Lab.
+// Faith Lab info bars: ink label panel with gold rays (slanted like the transition), cream paper body, optional QR.
+// Usage: node bars.js <outdir>   (needs base.html and qr.json next to this file)
 const {chromium}=require('playwright');const fs=require('fs');
 const QR=JSON.parse(fs.readFileSync(__dirname+'/qr.json','utf8'));
 const OUT=process.argv[2];
-const qr=k=>QR[k].replace(/width="[^"]+" height="[^"]+"/,'width="100%" height="100%"').replace('<path ','<path fill="#1a1308" ');
-const badge=`<div style="position:relative;width:210px;height:210px;flex:none">
- <svg viewBox="0 0 210 210" width="210" height="210" style="position:absolute;inset:0"><defs><path id="c" d="M105,105 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
- <circle cx="105" cy="105" r="101" fill="none" stroke="#e9c987" stroke-width="2.5"/><circle cx="105" cy="105" r="62" fill="none" stroke="#e9c987" stroke-width="1.5" opacity=".7"/>
- <text font-family="Plus Jakarta Sans" font-weight="800" font-size="17.5" letter-spacing="4.2" fill="#f3dcae"><textPath href="#c">FAITH LAB · WITH DEMETRICE WILLIAMS ·</textPath></text></svg>
- <div class="serif" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:66px;color:#f3dcae;letter-spacing:-.02em">F<span style="font-style:italic;color:#e0b75a">L</span></div></div>`;
-const veins=`<svg style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="none"><filter id="v" x="0" y="0" width="100%" height="100%">
- <feTurbulence type="fractalNoise" baseFrequency=".0016 .0042" numOctaves="6" seed="23"/>
- <feColorMatrix type="matrix" values="0 0 0 0 .89  0 0 0 0 .72  0 0 0 0 .33  1.6 0 0 0 -.3"/>
- <feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer></filter>
- <rect width="100%" height="100%" filter="url(#v)" opacity=".6"/></svg>`;
-const bar=(label,lines,qrKey,labelSize=128)=>`<div style="position:absolute;left:80px;right:80px;bottom:64px;height:270px;border-radius:34px;overflow:hidden;
-  background:radial-gradient(ellipse 60% 120% at 25% 30%,#3b2d13 0%,#21190b 55%,#140f06 100%);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 0 2px rgba(233,201,135,.35)">
- ${veins}
- <div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,240,200,.07) 0%,transparent 30%,transparent 70%,rgba(255,240,200,.05) 100%)"></div>
- <div style="position:absolute;inset:0;display:flex;align-items:center;gap:44px;padding:0 ${qrKey?'26px':'60px'} 0 38px">
-  ${badge}
-  <div class="cond" style="font-size:${labelSize}px;line-height:1;color:#f3dcae;white-space:nowrap;letter-spacing:.01em;text-shadow:0 2px 0 rgba(0,0,0,.25)">${label}</div>
-  <div style="flex:1;display:flex;flex-direction:column;gap:6px;min-width:0">${lines.map((l,i)=>`<div class="cond" style="font-size:${i==0?60:50}px;line-height:1.12;color:#f3dcae;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.6)">${l}</div>`).join('')}</div>
-  ${qrKey?`<div style="flex:none;width:226px;height:226px;background:#fff;border-radius:22px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.3)">${qr(qrKey)}</div>`:''}
- </div></div>`;
-const u=s=>`<span style="border-bottom:5px solid #e0b75a;padding-bottom:2px">${s}</span>`;
-const g=s=>`<span style="color:#e0b75a">${s}</span>`;
-const sep=g(' | ');
+const qr=k=>QR[k].replace(/width="[^"]+" height="[^"]+"/,'width="100%" height="100%"').replace('<path ','<path fill="#2a2110" ');
+const SKEW=18; // same angle as the gold transition
+const bar=({label,kick,main,sub,q})=>`
+<div style="position:absolute;left:100px;bottom:86px;height:210px;display:flex;filter:drop-shadow(0 16px 36px rgba(0,0,0,.38))">
+ <!-- ink label panel -->
+ <div style="position:relative;width:470px;height:210px;clip-path:polygon(0 0,100% 0,calc(100% - 68px) 100%,0 100%);
+   background:radial-gradient(ellipse 90% 120% at 30% 0%,#4a3815 0%,#241b0b 55%,#150f06 100%)">
+  <div style="position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 30% 0%,rgba(228,199,126,.11) 0deg 3deg,transparent 3deg 9deg)"></div>
+  <div style="position:absolute;left:46px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
+   <div class="ui" style="font-size:19px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:#e4c77e">${kick}</div>
+   <div class="serif" style="font-size:70px;line-height:1.02;font-style:italic;margin-top:6px;white-space:nowrap" ><span class="goldtxt" style="padding-right:8px">${label}</span></div>
+  </div>
+ </div>
+ <!-- cream paper body, tucked under the slant -->
+ <div style="position:relative;margin-left:-68px;height:210px;padding:0 ${q?'34px':'70px'} 0 118px;display:flex;align-items:center;gap:46px;
+   clip-path:polygon(68px 0,100% 0,100% 100%,0 100%);background:linear-gradient(180deg,#fffdf7,#fbf1da)">
+  <div style="position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#8a6a16,#e4c77e 40%,#c9a13b)"></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+   <div class="serif" style="font-size:62px;line-height:1.02;color:#2a2110;white-space:nowrap">${main}</div>
+   <div class="ui" style="font-size:21px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#7d6e4c;white-space:nowrap">${sub}</div>
+  </div>
+  ${q?`<div style="flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:8px">
+    <div style="width:140px;height:140px;padding:9px;background:#fff;border:2px solid #c9a13b;border-radius:14px">${qr(q)}</div>
+    <div class="ui" style="font-size:13px;font-weight:800;letter-spacing:.3em;color:#8a6a16">SCAN ME</div></div>`:''}
+  <div class="script" style="position:absolute;right:${q?'230px':'40px'};top:10px;font-size:38px;line-height:1;color:rgba(201,161,59,.6)">Faith Lab</div>
+ </div>
+</div>`;
+const dot='<span style="color:#c9a13b"> · </span>';
+const gold=s=>`<span style="color:#a8811f;font-style:italic">${s}</span>`;
 const items=[
- ['bar-study-notes',bar('STUDY NOTES',[`COMMENT “${u('LAB')}” FOR THE FREE PDF`,`EVERY SCRIPTURE WE READ${sep}NIV`,`LINK IN THE DESCRIPTION`])],
- ['bar-follow-instagram',bar('FOLLOW',[`INSTAGRAM ${u('@DEMETRICEMWILLIAMS')}`,`PRAYERS${sep}REELS${sep}SCRIPTURE`,`NEW POSTS EVERY WEEK`],'ig',120)],
- ['bar-subscribe',bar('SUBSCRIBE',[`FAITH LAB ON ${u('YOUTUBE')}`,`FIRST THURSDAY${sep}7 PM ET`,`TURN ON NOTIFICATIONS`])],
- ['bar-prayer',bar('PRAYER',[`WANT PRAYER ${u('BY NAME')}?`,`TYPE ONE WORD IN THE CHAT`,`I WILL PRAY OVER EVERY ONE`])],
- ['bar-next-episode-feb4',bar('NEXT MONTH',[`WHERE IS GOD ${u('WHEN IT HURTS?')}`,`THURSDAY, FEB 4${sep}7 PM ET`,`FAITH LAB ON YOUTUBE`],null,110)],
- ['bar-next-episode-mar4',bar('NEXT MONTH',[`${u('WHO IS JESUS?')} PART 1 OF 2`,`THURSDAY, MAR 4${sep}7 PM ET`,`FAITH LAB ON YOUTUBE`],null,110)],
- ['bar-help-988',bar('NEED HELP?',[`CALL OR TEXT ${u('988')}`,`SUICIDE &amp; CRISIS LIFELINE${sep}24/7`,`FREE${sep}CONFIDENTIAL${sep}988LIFELINE.ORG`],'988',110)],
- ['bar-help-domestic-violence',bar('NOT SAFE?',[`CALL ${u('1-800-799-7233')}`,`NATIONAL DOMESTIC VIOLENCE HOTLINE`,`24/7${sep}THEHOTLINE.ORG`],'dv',110)],
+ ['bar-study-notes',{kick:'Free PDF',label:'Study Notes',main:`Comment ${gold('“LAB”')} and I’ll send them`,sub:`Every Scripture we read${dot}NIV${dot}link in the description`}],
+ ['bar-follow-instagram',{kick:'Instagram',label:'Follow',main:`@demetricemwilliams`,sub:`Prayers${dot}Reels${dot}Scripture every week`,q:'ig'}],
+ ['bar-subscribe',{kick:'YouTube',label:'Subscribe',main:`New Faith Lab ${gold('every first Thursday')}`,sub:`7 PM ET${dot}turn on notifications`}],
+ ['bar-prayer',{kick:'By name',label:'Prayer',main:`Type ${gold('one word')} in the chat`,sub:`I will pray over every one`}],
+ ['bar-next-episode-feb4',{kick:'Faith Lab',label:'Next Month',main:`Where Is God ${gold('When It Hurts?')}`,sub:`Thursday, Feb 4${dot}7 PM ET${dot}YouTube`}],
+ ['bar-next-episode-mar4',{kick:'Faith Lab',label:'Next Month',main:`Who Is Jesus? ${gold('Part 1 of 2')}`,sub:`Thursday, Mar 4${dot}7 PM ET${dot}YouTube`}],
+ ['bar-help-988',{kick:'24/7 · Free',label:'Need Help?',main:`Call or text ${gold('988')}`,sub:`Suicide &amp; Crisis Lifeline${dot}confidential`,q:'988'}],
+ ['bar-help-domestic-violence',{kick:'24/7 · Free',label:'Not Safe?',main:`Call ${gold('1-800-799-7233')}`,sub:`National Domestic Violence Hotline${dot}thehotline.org`,q:'dv'}],
 ];
 (async()=>{const br=await chromium.launch();const pg=await br.newPage({viewport:{width:1920,height:1080}});
  await pg.goto('file://'+__dirname+'/base.html');await pg.evaluate(()=>document.fonts.ready);
- for(const [n,h] of items){
-  await pg.evaluate(h=>{const r=document.getElementById('root');r.className='f';r.style.width='1920px';r.style.height='1080px';r.innerHTML=h;return document.fonts.ready},h);
-  // shrink the info lines if anything overflows
-  await pg.evaluate(()=>{for(const col of document.querySelectorAll('.cond')){let s=parseFloat(col.style.fontSize);const p=col.parentElement;
-    while(p.scrollWidth>p.clientWidth+1&&s>30){s-=2;for(const c of p.children)c.style.fontSize=(parseFloat(c.style.fontSize)-2)+'px'}}});
+ for(const [n,o] of items){
+  await pg.evaluate(h=>{const r=document.getElementById('root');r.className='f';r.style.width='1920px';r.style.height='1080px';r.innerHTML=h;return document.fonts.ready},bar(o));
+  const w=await pg.evaluate(()=>document.querySelector('#root>div').getBoundingClientRect().right);
+  if(w>1820)console.warn('TOO WIDE',n,w);
   await pg.screenshot({path:`${OUT}/${n}.png`,omitBackground:true});}
  await br.close();console.log(items.length)})();
