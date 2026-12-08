@@ -1,4 +1,5 @@
 {
   "giving": {"qr": "", "text_keyword": "", "text_number": "", "website": "", "apps": []},
-  "social": {"qr": "", "website": "", "networks": [{"name": "Instagram", "handle": "@demetricemwilliams"}]}
+  "social": {"qr": "https://www.instagram.com/demetricemwilliams/", "website": "",
+    "networks": [{"name": "Instagram", "handle": "@demetricemwilliams"}, {"name": "YouTube", "handle": "Faith Lab · first Thursday, 7 PM ET"}]}
 }

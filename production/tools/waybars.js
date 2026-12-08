@@ -27,7 +27,8 @@ const g=C.giving||{},s=C.social||{};const items=[];
  if(g.website)w.push(`${B('VISIT')} ${g.website.toUpperCase()}`);for(const x of g.apps||[])w.push(`${B(x.name.toUpperCase())} ${x.handle}`);
  if(w.length)items.push(['bar-giving',{title:'Ways to <span style="font-style:italic;color:#e4c77e">Give</span>',ways:w.join(sep),qr:g.qr,sig:false}]);}
 {const w=[];if(s.website)w.push(`${B('WEB')} ${s.website}`);for(const x of s.networks||[])w.push(`${B(x.name.toUpperCase())} ${x.handle}`);
- if(w.length)items.push(['bar-connect',{title:'Stay <span style="font-style:italic;color:#e4c77e">Connected</span>',ways:w.join(sep),qr:s.qr}]);}
+ if(w.length)items.push(['bar-connect-two-tier',{title:'Stay <span style="font-style:italic;color:#e4c77e">Connected</span>',ways:w.join(sep),qr:s.qr}]);}
+items.push(['bar-salvation-two-tier',{title:'Say Yes to <span style="font-style:italic;color:#e4c77e">Jesus</span>',ways:`${B('ROMANS 10:9')}${sep}PRAY WITH ME${sep}THEN COMMENT ${B('“YES”')} AND I’LL SEND YOUR NEXT STEPS`,sig:false}]);
 (async()=>{const br=await chromium.launch();const pg=await br.newPage({viewport:{width:1920,height:1080}});
  await pg.goto('file://'+__dirname+'/base.html');await pg.evaluate(()=>document.fonts.ready);
  for(const [n,o] of items){
