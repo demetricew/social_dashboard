@@ -7,7 +7,7 @@ q=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,border=0,image
 print(q.make_image().to_string().decode())`,url]).toString().replace(/width="[^"]+" height="[^"]+"/,'width="100%" height="100%"').replace('<path ','<path fill="#2a2110" ');
 const B=s=>`<b style="color:#2a2110;font-weight:800">${s}</b>`;
 const sep='<span style="color:#c9a13b;padding:0 14px">|</span>';
-const bar=({title,ways,qr})=>`
+const bar=({title,ways,qr,sig=true})=>`
 <div style="position:absolute;left:96px;right:96px;bottom:74px;height:236px;filter:drop-shadow(0 16px 36px rgba(0,0,0,.4))">
  ${qr?`<div style="position:absolute;left:0;top:0;width:236px;height:236px;background:#fffcf4;border:3px solid #c9a13b;border-radius:20px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:4px">
    <div style="width:182px;height:182px">${qrSvg(qr)}</div><div class="ui" style="font-size:13px;font-weight:800;letter-spacing:.32em;color:#8a6a16">SCAN ME</div></div>`:''}
@@ -16,7 +16,7 @@ const bar=({title,ways,qr})=>`
   <div style="position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 25% 0%,rgba(228,199,126,.10) 0deg 3deg,transparent 3deg 9deg)"></div>
   <div style="position:absolute;left:44px;right:90px;top:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:30px">
    <div class="serif" style="font-size:88px;line-height:1;color:#fffcf4;white-space:nowrap">${title}</div>
-   <div style="display:flex;align-items:baseline;gap:12px;white-space:nowrap"><span class="ui" style="font-size:22px;font-weight:600;color:#e4c77e">with</span><span class="script goldtxt" style="font-size:70px;line-height:.9;padding:0 14px">Demetrice Williams</span></div>
+   ${sig?`<div style="display:flex;align-items:baseline;gap:12px;white-space:nowrap"><span class="ui" style="font-size:22px;font-weight:600;color:#e4c77e">with</span><span class="script goldtxt" style="font-size:70px;line-height:.9;padding:0 14px">Demetrice Williams</span></div>`:''}
   </div></div>
  <div style="position:absolute;left:${qr?262:0}px;right:46px;top:158px;height:78px;background:linear-gradient(180deg,#fffdf7,#fbf1da);border-top:4px solid #c9a13b;
    display:flex;align-items:center;padding:0 36px;overflow:hidden">
@@ -25,7 +25,7 @@ const bar=({title,ways,qr})=>`
 const g=C.giving||{},s=C.social||{};const items=[];
 {const w=[];if(g.qr)w.push('SCAN THE CODE');if(g.text_keyword&&g.text_number)w.push(`${B('TEXT')} “${g.text_keyword}” TO ${g.text_number}`);
  if(g.website)w.push(`${B('VISIT')} ${g.website.toUpperCase()}`);for(const x of g.apps||[])w.push(`${B(x.name.toUpperCase())} ${x.handle}`);
- if(w.length)items.push(['bar-giving',{title:'Ways to <span style="font-style:italic;color:#e4c77e">Give</span>',ways:w.join(sep),qr:g.qr}]);}
+ if(w.length)items.push(['bar-giving',{title:'Ways to <span style="font-style:italic;color:#e4c77e">Give</span>',ways:w.join(sep),qr:g.qr,sig:false}]);}
 {const w=[];if(s.website)w.push(`${B('WEB')} ${s.website}`);for(const x of s.networks||[])w.push(`${B(x.name.toUpperCase())} ${x.handle}`);
  if(w.length)items.push(['bar-connect',{title:'Stay <span style="font-style:italic;color:#e4c77e">Connected</span>',ways:w.join(sep),qr:s.qr}]);}
 (async()=>{const br=await chromium.launch();const pg=await br.newPage({viewport:{width:1920,height:1080}});
