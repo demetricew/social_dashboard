@@ -13,6 +13,7 @@ Everything for the Jan 7 and Feb 4 episodes, in the gold and cream brand style. 
 | `lower-thirds/` | Transparent PNGs: name, crisis lines (988, DV hotline), chat prompts (STAY or GO, ME, FREE, DONE, CLARITY, LAB, one word, heart, what are you carrying), subscribe, next month |
 | `lower-thirds/info-bars/` | Faith Lab info bars (ink-and-gold label with the same slant as the transition, cream paper body): Study Notes, Follow (QR to Instagram), Subscribe, Prayer, Next Month (Feb 4, Mar 4), Need Help 988 (QR), Not Safe DV hotline (QR). `_preview.png` shows them all |
 | `lower-thirds/by-episode/<ep>/` | Stay Connected and Salvation bars for each episode, 2 versions each (version 1 = two-tier, version 2 = slanted). Jan 7 is emerald, Feb 4 is navy. QR goes to Instagram |
+| `lower-thirds/forest/` | Forest set: Stay Connected and Salvation, 2 versions each, with an original forest-and-wildflowers scene behind the dark panels (`tools/forest.py` draws it) |
 | `scripture/<ep>/overlay/` | One transparent lower-third per Scripture reading (NIV), numbered in reading order |
 | `scripture/<ep>/fullscreen/` | The same verses as full-screen cards, for longer readings |
 | `music/` | Intro sting, a 64 s music bed that loops cleanly (for the prayer and outro; keep it far under your voice), transition whoosh. All original, synthesized for Faith Lab, so they're safe from copyright claims |
