@@ -1,8 +1,9 @@
+# Feb 4 uses emerald; Jan 7 uses the New Year set (tools/scene_bars.py newyear, copied into by-episode/jan7).
 # Re-renders the per-episode Stay Connected / Salvation bars in each episode's color.
 # Usage (from production/): python3 tools/themes.py <scratch dir>
 import os,shutil,subprocess,sys
 W=sys.argv[1]
-T={'jan7':('emerald',['#1f4f3c','#0e2b20','#06170f']),'feb4':('navy',['#22396a','#10203f','#070f22'])}
+T={'feb4':('emerald',['#1f4f3c','#0e2b20','#06170f'])}
 for ep,(name,(a,b,c)) in T.items():
     d=f'{W}/theme-{name}';os.makedirs(d+'/out',exist_ok=True)
     for f in ['base.html','qr.json','links.json']: shutil.copy('tools/'+f,d)
