@@ -27,6 +27,7 @@ Runs every morning at 6:13 AM ET. It fills the **Daily scan** tab of the Content
   - `marissafarrow`
   - `myrongolden`
   - `dhariusdaniels`
+  - `pastorypj` (added Dec 11)
 
 If Demetrice adds or removes a creator, update this list.
 
@@ -42,7 +43,7 @@ Use the Apify Instagram reel scraper. Make two runs:
   - resultsLimit 5
   - skipPinnedPosts true
 - **Competitors:**
-  - the 8 usernames above
+  - the 9 competitor usernames above
   - resultsLimit 5
   - skipPinnedPosts true
   - onlyPostsNewerThan "2 days"
@@ -51,10 +52,10 @@ Then fetch the dataset items with these fields:
 
 `ownerUsername,shortCode,timestamp,videoPlayCount,likesCount,commentsCount,videoDuration,caption,musicInfo.song_name,musicInfo.artist_name,musicInfo.uses_original_audio`
 
-Ignore items whose `ownerUsername` isn't one of the 9 accounts. Those are co-authored posts.
+Ignore items whose `ownerUsername` isn't one of the 10 accounts. Those are co-authored posts.
 
 ### 3. Followers
-Run the Apify Instagram profile scraper (`GET /?username=…`) once per account, 9 calls in total. The output is large and gets saved to a file. Read only `followersCount` and `postsCount` from the JSON `body`, using python.
+Run the Apify Instagram profile scraper (`GET /?username=…`) once per account, 10 calls in total. The output is large and gets saved to a file. Read only `followersCount` and `postsCount` from the JSON `body`, using python.
 
 ### 4. Trends
 Run 3 WebSearch calls in standard mode:
@@ -116,7 +117,7 @@ Use one ArtifactData `batch`:
     - dhariusdaniels → `dharius`
     - marissafarrow → `marissa`
     - omareltakrori → `omar`
-    - all others → the handle itself (`litwithprayer`, `mikemalagies`, `myrongolden`, `mannyarango`)
+    - all others → the handle itself (`litwithprayer`, `mikemalagies`, `myrongolden`, `mannyarango`, `pastorypj`)
 
 ### 7. Report (this becomes the morning email)
 End the run with a short morning brief in plain text, under 200 words. The run's summary is emailed and pushed to Demetrice's phone, so make it readable on its own:
