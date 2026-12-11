@@ -1,24 +1,24 @@
 # Daily growth scan: instructions for the scheduled run
 
-Runs every morning at 6:13 AM ET. It fills the **Daily scan** tab of the Content OS dashboard.
+Runs every morning at 6:05 AM ET. It fills the **Daily scan** tab of the Content OS dashboard.
 
 - Dashboard artifact: https://claude.ai/artifact/CxfyZLLmQQCFotjW169zw8
 - Database collection: `scans`. Each document's id is the scan date in ET (`YYYY-MM-DD`).
 - Account: @demetricemwilliams (Instagram).
 
 ## Rules
-- **Read only, except the dashboard database.**
+- **Read only, except the dashboard database.** Metricool is read only too.
   - Do not create, change or schedule anything in Metricool or on Instagram.
   - Do not edit the `posts`, `recs` or `trends` collections.
 - **Use NIV** for any Bible quote.
 - **Write plainly:** short sentences, no jargon, and numbers with commas.
 - **Don't send personal details** (name, email) to any outside service.
 - **Keep the cost low.** Use exactly the scraper calls below, once each. Never turn on transcripts, downloads or share counts.
-- **Don't commit to the repo.** Keep working files in the scratchpad.
+- **Don't commit to any repo.** Keep working files in the scratchpad.
 
 ## Accounts
 - Me: `demetricemwilliams`
-- Competitors (chosen by Demetrice):
+- Competitors:
   - `litwithprayer`
   - `pastorkeion`
   - `mannyarango`
@@ -27,17 +27,15 @@ Runs every morning at 6:13 AM ET. It fills the **Daily scan** tab of the Content
   - `marissafarrow`
   - `myrongolden`
   - `dhariusdaniels`
-  - `pastorypj` (added Dec 11)
-
-If Demetrice adds or removes a creator, update this list.
+  - `pastorypj`
 
 ## Steps
 
 ### 1. Read the last scan
-Use ArtifactData `query` on `scans`, with `order_by` `d` desc and `limit` 1. You need it for the day-over-day changes.
+Load the ArtifactData tool with ToolSearch first. Use ArtifactData `query` on `scans`, with `order_by` `d` desc and `limit` 1. You need it for the day-over-day changes.
 
 ### 2. Reels
-Use the Apify Instagram reel scraper. Make two runs:
+Use the Apify Instagram reel scraper tool (`mcp__Apify_Instagram__apify--instagram-reel-scraper`). Make two runs:
 - **My account:**
   - username `["demetricemwilliams"]`
   - resultsLimit 5
@@ -56,6 +54,20 @@ Ignore items whose `ownerUsername` isn't one of the 10 accounts. Those are co-au
 
 ### 3. Followers
 Run the Apify Instagram profile scraper (`GET /?username=…`) once per account, 10 calls in total. The output is large and gets saved to a file. Read only `followersCount` and `postsCount` from the JSON `body`, using python.
+
+### 3b. Latest post (Metricool, read only)
+Load the Metricool tools with ToolSearch. Call `getAnalyticsDataByMetrics` with brandId `3893266`, covering the last 7 days (ET):
+- **Instagram feed posts:**
+  `["IGPO02","IGPO03","IGPO06","IGPO07","IGPO28","IGPO14","IGPO13","IGPO08","IGPO27","IGPO15","IGPO29"]`
+  These are date-time, text, url, type, views, reach, likes, comments, shares, saves and follows.
+- **Instagram reels:** call `getAnalyticsAvailableMetrics` (network `instagram`, connector `reels`) once. Then request the reel fields for date-time, content, url, views, reach, likes, comments, shares, saves and follows.
+- **Facebook posts:**
+  `["FBPO02","FBPO03","FBPO06","FBPO11","FBPO12","FBPO13","FBPO08","FBPO14","FBPO23"]`
+  These are date-time, text, link, views (impressions), reach, reactions, comments, shares and clicks.
+
+Pick the newest Instagram item, feed post or reel. If there's none in 7 days, widen the window to 30 days. Match the Facebook cross-post by the same caption and date.
+
+If Metricool fails or isn't connected, leave `latest` out and say so in the brief.
 
 ### 4. Trends
 Run 3 WebSearch calls in standard mode:
@@ -88,8 +100,16 @@ Fields:
     - `c`: comments.
     - `dur`: seconds.
     - `dv`: views minus the same reel's `v` in the last scan, or omit it if the reel is new.
+- `latest`: the newest post, from step 3b. Fields:
+  - `d`: date.
+  - `t`: the first line of the caption.
+  - `ty`: "Carousel", "Photo" or "Reel".
+  - `url`.
+  - `ig`: `{views, reach, likes, comments, shares, saves, follows}`.
+  - `fb`: `{views, reach, reactions, comments, shares, clicks, url}`, or null.
+  - `note`: 1–2 sentences. What changed since yesterday and what it means.
 - `comps`: one entry per competitor, `{h, f, fd, new48, med, best}`:
-  - `h`: handle.
+  - `h`: handle without @.
   - `f`: followers.
   - `fd`: followers minus the last scan's value.
   - `new48`: reels posted in the last 48 hours.
@@ -107,12 +127,12 @@ Fields:
 - `sources`: `[{n, u}]` for the scrapers and every web page used.
 
 ### 6. Write
-Use one ArtifactData `batch`:
+Use one ArtifactData `batch` on the dashboard URL:
 - `set` `scans/<date>`. Write it to a local JSON file and pass it as `file_path`.
 - `update` `comps/<id>` with the new `f` and `src: "Daily scan (Apify), <Mon D YYYY>"`.
-  - Read `comps` first to get each document's version.
+  - Read `comps` first to get each document's version and pass it as `if_version`.
   - Doc ids:
-    - me → `me`
+    - demetricemwilliams → `me`
     - pastorkeion → `keion`
     - dhariusdaniels → `dharius`
     - marissafarrow → `marissa`
@@ -123,6 +143,7 @@ Use one ArtifactData `batch`:
 End the run with a short morning brief in plain text, under 200 words. The run's summary is emailed and pushed to Demetrice's phone, so make it readable on its own:
 
 - **Followers:** the count and the change since yesterday, plus how your newest reel did.
+- **Latest post:** Instagram views, reach, likes, comments, shares and saves, plus Facebook views and reach, with the change since yesterday.
 - **Do this today:** the moves, numbered.
 - **Working for others:** the top 2 wins. Give the handle, the views and the reason in one line each.
 - **Trending:** 2 topics and 2 sounds.
