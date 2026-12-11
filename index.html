@@ -325,7 +325,7 @@ const IDEAS=[
 {n:'Behind the scenes',pl:['ig'],ty:{ig:'Story'},pil:'Behind the scenes',what:'Sunday prep, study time, travel days, your team.',why:'It makes you feel human and keeps daily contact through Stories without a big production.',hooks:["What a pastor's Saturday actually looks like","How I prepare a sermon in 5 steps"]},
 {n:'Live prayer',pl:['ig','yt'],ty:{ig:'Live',yt:'Live'},pil:'Pray',what:'A weekly live prayer at a set time. Read requests from the comments by name.',why:'Viewers who go live with you comment and stay, and the replay keeps working after.',hooks:["Prayer tonight at 9pm ET — drop your request below","Live: praying over your finances"]}];
 
-let db=null,mcp=null,sample=null,posts=[],comps=[],stats=[],saves=[],stories=[],thumbs=[],trends=[],scans=[],recs=[],profile={},coachTxt='',coachBusy=false;
+let db=null,mcp=null,sample=null,posts=[],comps=[],stats=[],saves=[],stories=[],thumbs=[],trends=[],scans=[],pulse=[],recs=[],profile={},coachTxt='',coachBusy=false;
 const L={evo:SNAP.evo,reels:SNAP.reels,feed:[],best:SNAP.best,sched:SNAP.sched.map(([d,tm,t,id])=>({d,tm,t,text:t,id:id||''})),live:false,at:null,err:''};
 const S={rng:7,calM:new Date(T0.getFullYear(),T0.getMonth(),1),cv:innerWidth<600?'week':'month',calW:monday(T0),pf:'all',sf:'all',sid:null,step:2,tab:'Write',resp:'',respKind:'',busy:false,sel:iso(T0)};
 const main=document.getElementById('main');let ro=null,ctl=null;
@@ -863,14 +863,21 @@ return out.length?`<div class="grid eq" style="margin-bottom:14px">${out.join(''
 function tipOn(root){let t=$('ctip');if(!t){t=document.createElement('div');t.id='ctip';document.body.appendChild(t)}
 root.querySelectorAll('[data-tip]').forEach(el=>{el.onmousemove=e=>{t.textContent=el.dataset.tip;t.style.display='block';const w=t.offsetWidth;t.style.left=Math.min(innerWidth-w-8,e.clientX+12)+'px';t.style.top=(e.clientY+14)+'px'};el.onmouseleave=()=>t.style.display='none'})}
 
-function latestCard(x,A){const L2=x.latest;if(!L2)return '';const prev=A.find(a=>a.id<x.id&&a.latest&&a.latest.url==L2.url)?.latest,ig=L2.ig||{},fb=L2.fb||{},pi=prev?.ig||{},pf=prev?.fb||{};
+function spark(pts,lab){if(pts.length<2)return '';const v=pts.map(p=>p.v),lo=Math.min(...v),hi=Math.max(...v),pad=Math.max(1,(hi-lo)*.2),W2=300,H2=70,X=i=>i/(v.length-1)*W2,Y=n=>H2-(n-(lo-pad))/((hi+pad)-(lo-pad))*H2;
+return `<div><div class="mu" style="font-size:13px;margin-bottom:4px">${esc(lab)}: <b style="color:var(--ink)">${k(v[0])} → ${k(v.at(-1))}</b></div><svg class="sline" style="height:70px" viewBox="0 0 ${W2} ${H2}" preserveAspectRatio="none" role="img" aria-label="${esc(lab)} by hour"><path d="${v.map((n,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(n).toFixed(1)}`).join('')}" fill="none" stroke="var(--gold)" stroke-width="2" vector-effect="non-scaling-stroke"/>${v.map((n,i)=>`<rect x="${X(i)-W2/v.length/2}" y="0" width="${W2/v.length}" height="${H2}" fill="transparent" data-tip="${esc(pts[i].h)}: ${k(n)} ${esc(lab.toLowerCase())}"/>`).join('')}</svg><div class="colx" style="justify-content:space-between"><span style="flex:none">${esc(pts[0].h)}</span><span style="flex:none">${esc(pts.at(-1).h)}</span></div></div>`}
+function latestCard(x,A){let L2=x.latest;const PU=pulse.find(p=>p.id==x.id),pp=(Array.isArray(PU?.pts)?PU.pts:[]).filter(p=>p&&p.ig).sort((a,b)=>a.at-b.at),lastP=pp.at(-1);
+if(!L2&&lastP)L2={d:lastP.d,t:lastP.t,ty:lastP.ty,url:lastP.url};if(!L2)return '';
+const cur=lastP&&lastP.url==L2.url&&(+lastP.at>(+x.at||0))?lastP:null;if(cur)L2={...L2,ig:{...(L2.ig||{}),...cur.ig},fb:cur.fb?{...(L2.fb||{}),...cur.fb}:L2.fb};
+const hr2=t=>new Date(+t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),mine=pp.filter(p=>p.url==L2.url),igS=mine.filter(p=>num(p.ig?.views)!=null).map(p=>({h:hr2(p.at),v:num(p.ig.views)})),fbS=mine.filter(p=>num(p.fb?.views)!=null).map(p=>({h:hr2(p.at),v:num(p.fb.views)}));
+const hourly=igS.length>1||fbS.length>1?`<div style="margin-top:14px"><b style="font-size:14px">Hour by hour today</b><div class="grid eq" style="margin-top:8px">${spark(igS,'Instagram views')}${spark(fbS,'Facebook views')}</div></div>`:'';
+const upd=cur?`<span class="tag" style="margin-left:8px">Updated ${esc(hr2(cur.at))}</span>`:'';const prev=A.find(a=>a.id<x.id&&a.latest&&a.latest.url==L2.url)?.latest,ig=L2.ig||{},fb=L2.fb||{},pi=prev?.ig||{},pf=prev?.fb||{};
 const tile=(v,l,pv)=>`<div><b>${v==null?'—':k(v)} ${pv!=null&&v!=null&&v!=pv?dlt(v-pv):''}</b><span>${l}</span></div>`;
 const lk=(u,t)=>safeUrl(u)?`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${t}</a>`:t;
-return `<div class="card" style="margin-bottom:14px"><div class="bar2" style="margin:0 0 8px"><h2 style="margin:0">Latest post</h2><span class="mu">${esc(L2.ty||'')}${L2.d?' · posted '+esc(fd(pd(L2.d))):''}</span></div>
+return `<div class="card" style="margin-bottom:14px"><div class="bar2" style="margin:0 0 8px"><h2 style="margin:0">Latest post${upd}</h2><span class="mu">${esc(L2.ty||'')}${L2.d?' · posted '+esc(fd(pd(L2.d))):''}</span></div>
 <h3 style="margin:0 0 10px">${lk(L2.url,esc(first(L2.t||'')))}</h3>
 <p class="mu" style="margin:0 0 6px"><b style="color:var(--ink)">Instagram</b></p><div class="tstats">${tile(ig.views,'Views',pi.views)}${tile(ig.reach,'Accounts reached',pi.reach)}${tile(ig.likes,'Likes',pi.likes)}${tile(ig.comments,'Comments',pi.comments)}${tile(ig.shares,'Shares',pi.shares)}${tile(ig.saves,'Saves',pi.saves)}${tile(ig.follows,'Follows',pi.follows)}</div>
 ${L2.fb?`<p class="mu" style="margin:12px 0 6px"><b style="color:var(--ink)">Facebook</b> (cross-post)</p><div class="tstats">${tile(fb.views,'Views',pf.views)}${tile(fb.reach,'People reached',pf.reach)}${tile(fb.reactions,'Reactions',pf.reactions)}${tile(fb.comments,'Comments',pf.comments)}${tile(fb.shares,'Shares',pf.shares)}${tile(fb.clicks,'Clicks',pf.clicks)}</div>`:''}
-${L2.note?`<p class="tw" style="margin:12px 0 0">${esc(L2.note)}</p>`:''}<p class="mu" style="margin:8px 0 0">${prev?'Green and red numbers are the change since the last scan. ':''}From Metricool, which syncs a few times a day, so it can trail the Instagram app.</p></div>`}
+${hourly}${L2.note?`<p class="tw" style="margin:12px 0 0">${esc(L2.note)}</p>`:''}<p class="mu" style="margin:8px 0 0">${prev?'Green and red numbers are the change since the last scan. ':''}Checked every hour from Metricool, which syncs a few times a day, so it can trail the Instagram app.</p></div>`}
 function scanView(){const A=[...scans].sort((a,b)=>String(b.id).localeCompare(String(a.id)));
 if(!A.length){main.innerHTML=`<div class="view"><div class="head"><div><h1>Daily scan</h1><p class="sub">No scan yet. Claude scans every morning at 6:05 AM ET.</p></div></div><div class="card"><div class="empty">The first scan will show up here.</div></div></div>`;return}
 const x=A.find(a=>a.id==S.scanD)||A[0],me=x.me||{},R=Array.isArray(me.reels)?me.reels:[],CP=Array.isArray(x.comps)?[...x.comps].sort((a,b)=>(num(b.f)||0)-(num(a.f)||0)):[],W=Array.isArray(x.wins)?x.wins:[],SD=Array.isArray(x.sounds)?x.sounds:[],TP=Array.isArray(x.topics)?x.topics:[],MV=Array.isArray(x.moves)?x.moves:[],SR=Array.isArray(x.sources)?x.sources:[];
@@ -1098,7 +1105,7 @@ watch('getBestTimeToPostByNetwork',{brandId:BRAND,fromDate:stamp(T0),toDate:stam
 if(!db){clearTimeout(timer);banner('Saving is off in this view. Open the dashboard on claude.ai while signed in to keep your changes.');return}
 const fail=e=>{clearTimeout(timer);banner(e?.code=='revoked'?'Saving was turned off for this view.':'Couldn’t reach your saved content. Changes may not be kept.')};
 const sub=(c,fn)=>db.collection(c).onSnapshot(s=>{fn(s.docs.map(x=>({...x.data(),id:x.id})));if(!s.metadata.fromCache){clearTimeout(timer);banner('')}if(!(S.busy&&cur()=='sort'))go()},fail);
-sub('posts',a=>posts=a);sub('comps',a=>comps=a);sub('stats',a=>stats=a);sub('saves',a=>saves=a);sub('trends',a=>trends=a);sub('scans',a=>scans=a);sub('recs',a=>recs=a);sub('stories',a=>stories=a);sub('thumbs',a=>thumbs=a);
+sub('posts',a=>posts=a);sub('comps',a=>comps=a);sub('stats',a=>stats=a);sub('saves',a=>saves=a);sub('trends',a=>trends=a);sub('scans',a=>scans=a);sub('pulse',a=>pulse=a);sub('recs',a=>recs=a);sub('stories',a=>stories=a);sub('thumbs',a=>thumbs=a);
 db.doc('settings/profile').onSnapshot(s=>{profile=s.exists?{...s.data()}:{};go()},fail)})();
 }
 </script>
