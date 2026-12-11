@@ -118,10 +118,13 @@ Use one ArtifactData `batch`:
     - omareltakrori → `omar`
     - all others → the handle itself (`litwithprayer`, `mikemalagies`, `myrongolden`, `mannyarango`)
 
-### 7. Report
-End with a 3-line summary:
-1. Followers and the change.
-2. The top win.
-3. The first move.
+### 7. Report (this becomes the morning email)
+End the run with a short morning brief in plain text, under 200 words. The run's summary is emailed and pushed to Demetrice's phone, so make it readable on its own:
 
-If a scraper fails, still write the scan with what you have, and say in `sum` what's missing.
+- **Followers:** the count and the change since yesterday, plus how your newest reel did.
+- **Do this today:** the moves, numbered.
+- **Working for others:** the top 2 wins. Give the handle, the views and the reason in one line each.
+- **Trending:** 2 topics and 2 sounds.
+- **Dashboard:** end with the link https://claude.ai/artifact/CxfyZLLmQQCFotjW169zw8 (Daily scan tab).
+
+If a scraper fails, still write the scan with what you have, and say in `sum` and in the brief what's missing.
